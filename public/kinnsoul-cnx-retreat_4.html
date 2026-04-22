@@ -916,7 +916,8 @@
   .gallery-masonry {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    grid-auto-rows: 200px;
+    gap: 12px;
     margin-top: 60px;
   }
   .gallery-masonry-item {
@@ -925,10 +926,12 @@
     border-radius: 4px;
     cursor: pointer;
     transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
   }
   .gallery-masonry-item:hover {
     transform: scale(1.02);
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+    z-index: 5;
   }
   .gallery-masonry-item img {
     width: 100%;
@@ -942,6 +945,7 @@
   }
   .gallery-masonry-item.tall { grid-row: span 2; }
   .gallery-masonry-item.wide { grid-column: span 2; }
+  .gallery-masonry-item.tall.wide { grid-row: span 2; grid-column: span 2; }
   
   /* Gallery Lightbox */
   .cnx-lightbox {
@@ -1801,6 +1805,7 @@
     </div>
     
     <div class="gallery-masonry">
+      <!-- Row 1: tall + 2 regular + regular -->
       <div class="gallery-masonry-item tall" onclick="openCnxLightbox(0)">
         <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_38_50%20PM-VOElMGqpNwgGAT7t5J8mMpf5M15bhB.png" alt="Traditional Thai appetizer platter with spring rolls and Pad Thai in tropical garden setting" loading="lazy">
       </div>
@@ -1810,29 +1815,35 @@
       <div class="gallery-masonry-item" onclick="openCnxLightbox(2)">
         <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_23_29%20PM-Mp2PJoEepN6LCowW0WWxa2IgOzeBIm.png" alt="Guest relaxing by the waterfall with traditional banana leaf wrapped food" loading="lazy">
       </div>
-      <div class="gallery-masonry-item wide" onclick="openCnxLightbox(3)">
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_13_05%20PM-xNpdFwUiHMdRwJjuh8fHwhqoJ8o7v3.png" alt="Two friends exploring local Thai market with fresh coconuts" loading="lazy">
-      </div>
-      <div class="gallery-masonry-item" onclick="openCnxLightbox(4)">
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/FB_IMG_1757326519838-W5ymHrVur2MtdWFgOKOIWHfH2WDun5.jpg" alt="Fresh garden salad with rose petals in wooden bowl" loading="lazy">
-      </div>
-      <div class="gallery-masonry-item tall" onclick="openCnxLightbox(5)">
+      <div class="gallery-masonry-item tall" onclick="openCnxLightbox(3)">
         <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_39_51%20PM-4YIgKnuEKyQFtkCAYIudGxPJ9iRO6S.png" alt="Bamboo basket with colorful spring rolls and fresh flowers" loading="lazy">
       </div>
-      <div class="gallery-masonry-item" onclick="openCnxLightbox(6)">
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_41_42%20PM-KtlgCfTu6PubgmyO6jXNqRRyfCL99d.png" alt="Fresh mango cubes with spicy Thai dipping sauce" loading="lazy">
+      <!-- Row 2 continuation -->
+      <div class="gallery-masonry-item" onclick="openCnxLightbox(4)">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_13_05%20PM-xNpdFwUiHMdRwJjuh8fHwhqoJ8o7v3.png" alt="Two friends exploring local Thai market with fresh coconuts" loading="lazy">
       </div>
-      <div class="gallery-masonry-item" onclick="openCnxLightbox(7)">
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251228_111049-d3vWjWqLUL5vZg2ODqlYFkDn3rh2I8.jpg" alt="Quinoa salad with fresh vegetables and pink roses" loading="lazy">
+      <div class="gallery-masonry-item" onclick="openCnxLightbox(5)">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/FB_IMG_1757326519838-W5ymHrVur2MtdWFgOKOIWHfH2WDun5.jpg" alt="Fresh garden salad with rose petals in wooden bowl" loading="lazy">
       </div>
-      <div class="gallery-masonry-item wide" onclick="openCnxLightbox(8)">
+      <!-- Row 3: wide + 2 regular -->
+      <div class="gallery-masonry-item wide" onclick="openCnxLightbox(6)">
         <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_51_02%20PM-drBv1eQff2NhJRUsGEb66xZ9FTTmID.png" alt="Stir-fried asparagus with pork in savory Thai sauce" loading="lazy">
       </div>
+      <div class="gallery-masonry-item" onclick="openCnxLightbox(7)">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_41_42%20PM-KtlgCfTu6PubgmyO6jXNqRRyfCL99d.png" alt="Fresh mango cubes with spicy Thai dipping sauce" loading="lazy">
+      </div>
+      <div class="gallery-masonry-item" onclick="openCnxLightbox(8)">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251228_111049-d3vWjWqLUL5vZg2ODqlYFkDn3rh2I8.jpg" alt="Quinoa salad with fresh vegetables and pink roses" loading="lazy">
+      </div>
+      <!-- Row 4: 2 regular + wide -->
       <div class="gallery-masonry-item" onclick="openCnxLightbox(9)">
         <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_43_08%20PM-d2i1F0MxiZNICy9vapO2jMk2GUiUdZ.png" alt="Traditional Thai Larb salad topped with fresh mint" loading="lazy">
       </div>
       <div class="gallery-masonry-item" onclick="openCnxLightbox(10)">
         <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251120_142652-4qOVWXfcGJr6qDgcpWik8GnEVBLsaq.jpg" alt="Tofu caprese with yellow tomatoes and honey citrus jar" loading="lazy">
+      </div>
+      <div class="gallery-masonry-item wide" onclick="openCnxLightbox(11)">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_36_39%20PM-BUUYRj3tYD1xDuZfqUtvTkmuxShA7G.png" alt="Thai herbal compress with kaffir lime and orchids" loading="lazy">
       </div>
     </div>
   </div>
@@ -2014,19 +2025,20 @@
     'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_28_37%20PM-4C0TlxtPr3uI5fhObdTTp7TTr561Ei.png'
   ];
 
-  // Journey Gallery Lightbox
+  // Journey Gallery Lightbox - reordered to match new grid layout
   const cnxGalleryImages = [
     'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_38_50%20PM-VOElMGqpNwgGAT7t5J8mMpf5M15bhB.png',
     'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_27_20%20PM-PmReu2fR82FecORx5WNQm8P3tXJurB.png',
     'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_23_29%20PM-Mp2PJoEepN6LCowW0WWxa2IgOzeBIm.png',
+    'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_39_51%20PM-4YIgKnuEKyQFtkCAYIudGxPJ9iRO6S.png',
     'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_13_05%20PM-xNpdFwUiHMdRwJjuh8fHwhqoJ8o7v3.png',
     'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/FB_IMG_1757326519838-W5ymHrVur2MtdWFgOKOIWHfH2WDun5.jpg',
-    'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_39_51%20PM-4YIgKnuEKyQFtkCAYIudGxPJ9iRO6S.png',
+    'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_51_02%20PM-drBv1eQff2NhJRUsGEb66xZ9FTTmID.png',
     'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_41_42%20PM-KtlgCfTu6PubgmyO6jXNqRRyfCL99d.png',
     'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251228_111049-d3vWjWqLUL5vZg2ODqlYFkDn3rh2I8.jpg',
-    'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_51_02%20PM-drBv1eQff2NhJRUsGEb66xZ9FTTmID.png',
     'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_43_08%20PM-d2i1F0MxiZNICy9vapO2jMk2GUiUdZ.png',
-    'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251120_142652-4qOVWXfcGJr6qDgcpWik8GnEVBLsaq.jpg'
+    'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251120_142652-4qOVWXfcGJr6qDgcpWik8GnEVBLsaq.jpg',
+    'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_36_39%20PM-BUUYRj3tYD1xDuZfqUtvTkmuxShA7G.png'
   ];
 
   let cnxCurrentIndex = 0;

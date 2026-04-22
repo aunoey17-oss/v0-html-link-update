@@ -1340,6 +1340,81 @@ nav {
 
 .chip:hover { background: var(--moss); color: var(--cream); border-color: var(--moss); }
 
+/* COLLAPSIBLE SECTIONS */
+.collapsible-section {
+  border-bottom: 1px solid rgba(107, 155, 107, 0.2);
+}
+.collapsible-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 0;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.collapsible-header:hover {
+  opacity: 0.8;
+}
+.collapsible-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.collapsible-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.collapsible-title {
+  font-family: var(--ff-display);
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 400;
+  color: var(--deep);
+  line-height: 1.3;
+}
+.collapsible-title em {
+  font-style: italic;
+  color: var(--jungle);
+}
+.collapsible-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--jungle);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+  flex-shrink: 0;
+}
+.collapsible-toggle:hover {
+  background: var(--forest-deep);
+}
+.collapsible-toggle svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--cream);
+  transition: transform 0.3s;
+}
+.collapsible-header.active .collapsible-toggle svg {
+  transform: rotate(180deg);
+}
+.collapsible-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-out;
+}
+.collapsible-content.expanded {
+  max-height: 3000px;
+  transition: max-height 0.6s ease-in;
+}
+.collapsible-inner {
+  padding-bottom: 48px;
+}
+
 /* MINI GALLERY */
 .mini-gallery-section {
   background: var(--jungle);
@@ -2032,21 +2107,19 @@ footer {
   </div>
 </section>
 
-<section class="section pillars-section">
-  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <path d="M40 100 Q60 70 100 60 Q140 50 170 90 Q180 120 150 140 Q110 160 70 150 Q30 130 40 100 Z" fill="none" stroke="#3B6B48" stroke-width="2"/>
-  </svg>
-
+<section class="section pillars-section collapsible-section" id="pillars">
   <div class="section-inner">
-    <div class="pillars-header">
-      <div class="section-eyebrow">
-        <div class="section-eyebrow-line"></div>
-        <span>What makes this different</span>
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      <div class="collapsible-title-group">
+        <span class="collapsible-eyebrow">What You'll Experience</span>
+        <h2 class="collapsible-title">Thai healing wisdom, <em>brought to your doorstep.</em></h2>
       </div>
-      <h2 class="section-title">Thai healing wisdom,<br><em>brought to your doorstep.</em></h2>
-      <p class="section-intro" style="margin: 0 auto">Not a generic spa weekend. Every element is drawn from Northern Thai traditions — practical, ancient, and designed to travel home with you.</p>
+      <button class="collapsible-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
     </div>
-
+    <div class="collapsible-content">
+      <div class="collapsible-inner">
     <div class="pillars-grid">
       <div class="pillar-card">
         <div class="pillar-num">01</div>
@@ -2088,23 +2161,24 @@ footer {
         <h3 class="pillar-title">Holistic approach</h3>
         <p class="pillar-desc">Body, mind, and emotional wellbeing — held together, as one.</p>
       </div>
-    </div>
+      </div><!-- end collapsible-inner -->
+    </div><!-- end collapsible-content -->
   </div>
 </section>
 
-<section class="section itinerary-section" id="itinerary">
-  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <path d="M100 20 Q130 40 140 80 Q150 120 120 160 Q100 180 80 160 Q50 120 60 80 Q70 40 100 20 Z M100 20 L100 180" fill="none" stroke="#6B9B6B" stroke-width="2"/>
-  </svg>
-
+<section class="section itinerary-section collapsible-section" id="itinerary">
   <div class="section-inner">
-    <div class="section-eyebrow">
-      <div class="section-eyebrow-line"></div>
-      <span>Your journey</span>
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      <div class="collapsible-title-group">
+        <span class="collapsible-eyebrow">Your journey</span>
+        <h2 class="collapsible-title">Three days that change <em>how you feel.</em></h2>
+      </div>
+      <button class="collapsible-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
     </div>
-    <h2 class="section-title">Three days that change<br>how you <em>feel — and live.</em></h2>
-    <p class="section-intro">A gentle unfolding. Each day is designed to move you from arrival, through deep immersion, to integration — so the experience comes home with you.</p>
-
+    <div class="collapsible-content">
+      <div class="collapsible-inner">
     <div class="days-grid">
       <div class="day-card">
         <div class="day-header">
@@ -2282,24 +2356,24 @@ footer {
           <div class="intimate-text">Every retreat is limited to twelve guests — keeping the experience personal, connected, and deeply nourishing. Once spaces are full, that date closes.</div>
         </div>
       </div>
-    </div>
+      </div><!-- end collapsible-inner -->
+    </div><!-- end collapsible-content -->
   </div>
 </section>
 
-<section class="section forwho-section">
-  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <path d="M40 100 Q60 70 100 60 Q140 50 170 90 Q180 120 150 140 Q110 160 70 150 Q30 130 40 100 Z" fill="none" stroke="#3B6B48" stroke-width="2"/>
-  </svg>
-
+<section class="section forwho-section collapsible-section">
   <div class="section-inner">
-    <div class="forwho-header">
-      <div class="section-eyebrow">
-        <div class="section-eyebrow-line"></div>
-        <span>This retreat is for you if...</span>
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      <div class="collapsible-title-group">
+        <span class="collapsible-eyebrow">This retreat is for you if...</span>
+        <h2 class="collapsible-title">You recognise yourself <em>in these words.</em></h2>
       </div>
-      <h2 class="section-title">You recognise yourself<br><em>in these words.</em></h2>
+      <button class="collapsible-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
     </div>
-
+    <div class="collapsible-content">
+      <div class="collapsible-inner">
     <div class="forwho-grid">
       <div class="forwho-item">
         <div class="forwho-icon">
@@ -2338,25 +2412,24 @@ footer {
         <span class="forwho-text">You crave a genuine community of people on the same journey</span>
       </div>
     </div>
+      </div><!-- end collapsible-inner -->
+    </div><!-- end collapsible-content -->
   </div>
 </section>
 
-<section class="section takeaways-section">
-  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <path d="M100 20 Q130 40 140 80 Q150 120 120 160 Q100 180 80 160 Q50 120 60 80 Q70 40 100 20 Z M100 20 L100 180" fill="none" stroke="#3B6B48" stroke-width="2"/>
-  </svg>
-
+<section class="section takeaways-section collapsible-section">
   <div class="section-inner">
-    <div class="takeaways-layout">
-      <div>
-        <div class="section-eyebrow">
-          <div class="section-eyebrow-line"></div>
-          <span>What you'll take home</span>
-        </div>
-        <h2 class="section-title">More than memory.<br>A <em>practice.</em></h2>
-        <p class="section-intro">You don't just leave refreshed — you leave with practical, repeatable rituals and wisdom you can weave into daily life from day one.</p>
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      <div class="collapsible-title-group">
+        <span class="collapsible-eyebrow">What you'll take home</span>
+        <h2 class="collapsible-title">More than memory. <em>A practice.</em></h2>
       </div>
-
+      <button class="collapsible-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="collapsible-content">
+      <div class="collapsible-inner">
       <div class="takeaways-list">
         <div class="takeaway-item">
           <div class="takeaway-num">01</div>
@@ -2387,21 +2460,24 @@ footer {
           </div>
         </div>
       </div>
-    </div>
+      </div><!-- end collapsible-inner -->
+    </div><!-- end collapsible-content -->
   </div>
 </section>
 
-<section class="section locations-section" id="locations">
+<section class="section locations-section collapsible-section" id="locations">
   <div class="section-inner">
-    <div class="locations-layout">
-      <div>
-        <div class="section-eyebrow">
-          <div class="section-eyebrow-line"></div>
-          <span>Where we gather</span>
-        </div>
-        <h2 class="section-title">Peaceful settings<br><em>across UK & Europe.</em></h2>
-        <p class="section-intro">Each venue is chosen for its quiet, nurturing environment — so you can fully unwind and let the experience do its work.</p>
-
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      <div class="collapsible-title-group">
+        <span class="collapsible-eyebrow">Where we gather</span>
+        <h2 class="collapsible-title">Peaceful settings <em>across UK & Europe.</em></h2>
+      </div>
+      <button class="collapsible-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="collapsible-content">
+      <div class="collapsible-inner">
         <div class="location-chips">
           <span class="chip">Croyde Upcott Farm, Devon</span>
           <span class="chip">Hunter's Inn, Exmoor</span>
@@ -2428,7 +2504,8 @@ footer {
           <div class="location-accent-text">Across seasons, each with its own character.</div>
         </div>
       </div>
-    </div>
+      </div><!-- end collapsible-inner -->
+    </div><!-- end collapsible-content -->
   </div>
 </section>
 
@@ -2571,6 +2648,20 @@ footer {
 </footer>
 
 <script>
+// Collapsible Sections Toggle
+function toggleCollapsible(header) {
+  const content = header.nextElementSibling;
+  const isExpanded = content.classList.contains('expanded');
+  
+  if (isExpanded) {
+    content.classList.remove('expanded');
+    header.classList.remove('active');
+  } else {
+    content.classList.add('expanded');
+    header.classList.add('active');
+  }
+}
+
 // Mini Gallery Lightbox
 const miniGalleryImages = [
   'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_41_42%20PM-pRq8PCIaJ0Iu27mgxRBlEVNT5ZClxB.png',
