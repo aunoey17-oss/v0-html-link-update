@@ -1415,6 +1415,27 @@ nav {
   padding-bottom: 48px;
 }
 
+/* Hosts Section */
+.hosts-section {
+  background: var(--cream);
+}
+.hosts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+.host-card {
+  background: rgba(107, 155, 107, 0.08);
+  border-radius: 8px;
+  padding: 32px;
+  border: 1px solid rgba(107, 155, 107, 0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.host-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(43, 36, 29, 0.1);
+}
+
 /* MINI GALLERY */
 .mini-gallery-section {
   background: var(--jungle);
@@ -2078,19 +2099,19 @@ footer {
   </div>
 </div>
 
-<section class="section story-section" id="story">
-  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <path d="M100 20 Q130 40 140 80 Q150 120 120 160 Q100 180 80 160 Q50 120 60 80 Q70 40 100 20 Z" fill="none" stroke="#3B6B48" stroke-width="2"/>
-    <path d="M100 20 L100 180 M100 60 L80 75 M100 80 L75 95 M100 100 L73 115 M100 120 L77 130 M100 60 L120 75 M100 80 L125 95 M100 100 L127 115 M100 120 L123 130" stroke="#3B6B48" stroke-width="1.5" fill="none"/>
-  </svg>
-
+<section class="section story-section collapsible-section" id="story">
   <div class="section-inner">
-    <div class="section-eyebrow">
-      <div class="section-eyebrow-line"></div>
-      <span>The KinnSoul philosophy</span>
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      <div class="collapsible-title-group">
+        <span class="collapsible-eyebrow">Our philosophy</span>
+        <h2 class="collapsible-title">Food eco-tourism, <em>rooted in place and purpose.</em></h2>
+      </div>
+      <button class="collapsible-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
     </div>
-    <h2 class="section-title">A gentle reset for body,<br>mind & <em>soul.</em></h2>
-
+    <div class="collapsible-content">
+      <div class="collapsible-inner">
     <div class="story-layout">
       <div class="story-text">
         <p>Step away from the noise of everyday life and into a space of calm, nourishment, and reconnection. The KinnSoul Mini Retreat is a thoughtfully curated 3-day immersion inspired by the healing traditions of Northern Thailand.</p>
@@ -2098,12 +2119,48 @@ footer {
         <blockquote class="story-quote">At KinnSoul, we believe true wellbeing comes from living in harmony with nature, food, and self-awareness.</blockquote>
         <p>This isn't a holiday. It's a recalibration.</p>
       </div>
-
-<div class="story-visual">
-<div class="story-image-main"></div>
-<div class="story-image-accent"></div>
-</div>
+      <div class="story-visual">
+        <div class="story-image-main"></div>
+        <div class="story-image-accent"></div>
+      </div>
     </div>
+      </div><!-- end collapsible-inner -->
+    </div><!-- end collapsible-content -->
+  </div>
+</section>
+
+<!-- HOSTS SECTION -->
+<section class="section hosts-section collapsible-section" id="hosts">
+  <div class="section-inner">
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      <div class="collapsible-title-group">
+        <span class="collapsible-eyebrow">Your hosts</span>
+        <h2 class="collapsible-title">Held by hands that know <em>this work intimately.</em></h2>
+      </div>
+      <button class="collapsible-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="collapsible-content">
+      <div class="collapsible-inner">
+    <div class="hosts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px;">
+      <div class="host-card" style="background: rgba(107, 155, 107, 0.08); border-radius: 8px; padding: 32px; border: 1px solid rgba(107, 155, 107, 0.15);">
+        <div class="host-icon" style="width: 64px; height: 64px; background: var(--jungle); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--cream)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>
+        </div>
+        <h3 style="font-family: var(--ff-display); font-size: 20px; color: var(--deep); margin-bottom: 12px;">Natalie (Tong)</h3>
+        <p style="color: var(--deep); opacity: 0.8; font-size: 15px; line-height: 1.6;">Born in Northern Thailand, Tong grew up surrounded by traditional herbal medicine and farm-to-table cooking. She brings decades of ancestral wisdom, warmth, and a genuine passion for sharing Thai healing culture.</p>
+      </div>
+      <div class="host-card" style="background: rgba(107, 155, 107, 0.08); border-radius: 8px; padding: 32px; border: 1px solid rgba(107, 155, 107, 0.15);">
+        <div class="host-icon" style="width: 64px; height: 64px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--deep)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>
+        </div>
+        <h3 style="font-family: var(--ff-display); font-size: 20px; color: var(--deep); margin-bottom: 12px;">Guest Practitioners</h3>
+        <p style="color: var(--deep); opacity: 0.8; font-size: 15px; line-height: 1.6;">Depending on the retreat, we invite local yoga teachers, massage therapists, and wellness experts who align with the KinnSoul ethos — grounded, skilled, and heart-centred.</p>
+      </div>
+    </div>
+      </div><!-- end collapsible-inner -->
+    </div><!-- end collapsible-content -->
   </div>
 </section>
 
@@ -2161,6 +2218,16 @@ footer {
         <h3 class="pillar-title">Holistic approach</h3>
         <p class="pillar-desc">Body, mind, and emotional wellbeing — held together, as one.</p>
       </div>
+      <div class="pillar-card">
+        <div class="pillar-num">06</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 44 44"><path d="M22 8c-8 0-14 6-14 14s6 14 14 14 14-6 14-14-6-14-14-14z"/><path d="M16 22h12M22 16v12"/></svg>
+        </div>
+        <h3 class="pillar-title">Community & connection</h3>
+        <p class="pillar-desc">Intimate groups sharing deep conversation, laughter, and meaningful bonds that last.</p>
+      </div>
+    </div>
+    <p class="section-intro" style="margin-top: 40px; text-align: center;">Not a generic spa weekend. Every element is drawn from Northern Thai traditions — practical, ancient, and designed to travel home with you.</p>
       </div><!-- end collapsible-inner -->
     </div><!-- end collapsible-content -->
   </div>
@@ -2171,7 +2238,7 @@ footer {
     <div class="collapsible-header" onclick="toggleCollapsible(this)">
       <div class="collapsible-title-group">
         <span class="collapsible-eyebrow">Your journey</span>
-        <h2 class="collapsible-title">Three days that change <em>how you feel.</em></h2>
+        <h2 class="collapsible-title">Three days that change <em>how you feel — and live.</em></h2>
       </div>
       <button class="collapsible-toggle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
@@ -2179,6 +2246,7 @@ footer {
     </div>
     <div class="collapsible-content">
       <div class="collapsible-inner">
+    <p class="section-intro" style="margin-bottom: 40px;">A gentle unfolding. Each day is designed to move you from arrival, through deep immersion, to integration — so the experience comes home with you.</p>
     <div class="days-grid">
       <div class="day-card">
         <div class="day-header">
@@ -2430,6 +2498,7 @@ footer {
     </div>
     <div class="collapsible-content">
       <div class="collapsible-inner">
+      <p class="section-intro" style="margin-bottom: 40px;">You don't just leave refreshed — you leave with practical, repeatable rituals and wisdom you can weave into daily life from day one.</p>
       <div class="takeaways-list">
         <div class="takeaway-item">
           <div class="takeaway-num">01</div>
@@ -2478,6 +2547,7 @@ footer {
     </div>
     <div class="collapsible-content">
       <div class="collapsible-inner">
+        <p class="section-intro" style="margin-bottom: 40px;">Each venue is chosen for its quiet, nurturing environment — so you can fully unwind and let the experience do its work.</p>
         <div class="location-chips">
           <span class="chip">Croyde Upcott Farm, Devon</span>
           <span class="chip">Hunter's Inn, Exmoor</span>
