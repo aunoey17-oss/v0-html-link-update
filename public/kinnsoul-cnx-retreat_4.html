@@ -289,15 +289,35 @@
   bottom: 0; right: 0;
   background:
   linear-gradient(135deg, rgba(184, 98, 61, 0.15), rgba(184, 98, 61, 0.25)),
-  url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_28_37%20PM-4C0TlxtPr3uI5fhObdTTp7TTr561Ei.png") center/cover;
+  url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_15_34%20PM-RJ9etk5qUO06hWgHHg28RZdZZDyPP0.png") center/cover;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .hero-card-2:hover {
+  transform: scale(1.02);
+  box-shadow: 0 40px 80px rgba(28, 42, 33, 0.25);
   }
   .hero-card-3 {
     width: 34%; height: 34%;
     top: 32%; right: 5%;
     background:
       linear-gradient(135deg, rgba(200, 154, 58, 0.10), rgba(42, 61, 47, 0.20)),
-      url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_15_34%20PM-RJ9etk5qUO06hWgHHg28RZdZZDyPP0.png") center/cover;
+      url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_28_37%20PM-4C0TlxtPr3uI5fhObdTTp7TTr561Ei.png") center/cover;
     border: 6px solid var(--cream);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .hero-card-3:hover {
+    transform: scale(1.02);
+    box-shadow: 0 30px 60px rgba(28, 42, 33, 0.3);
+  }
+  .hero-card-1 {
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .hero-card-1:hover {
+    transform: scale(1.02);
+    box-shadow: 0 40px 80px rgba(28, 42, 33, 0.25);
   }
 
   .hero-badge {
@@ -316,8 +336,16 @@
 
   @media (max-width: 920px) {
     .hero-grid { grid-template-columns: 1fr; gap: 50px; }
-    .hero-visual { height: 420px; max-width: 500px; }
+    .hero-visual { height: 420px; max-width: 500px; margin: 0 auto; }
     .hero-badge { display: none; }
+    .hero-card-1 { width: 100%; height: 60%; top: 0; left: 0; border-radius: 8px; }
+    .hero-card-2 { width: 55%; height: 45%; bottom: 0; right: 0; border-radius: 8px; }
+    .hero-card-3 { width: 50%; height: 35%; top: auto; bottom: 30%; left: 0; right: auto; border-radius: 8px; }
+  }
+  @media (max-width: 560px) {
+    .hero-visual { height: 300px; max-width: 100%; }
+    .hero-card-1 { width: 100%; height: 100%; border-radius: 8px; }
+    .hero-card-2, .hero-card-3 { display: none; }
   }
 
   /* ============ INVITATION ============ */
@@ -511,13 +539,56 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-  .day-tag {
-    font-size: 0.72rem;
-    padding: 5px 12px;
-    background: rgba(212, 185, 104, 0.10);
-    color: var(--gold-soft);
-    border-radius: 999px;
-    letter-spacing: 0.05em;
+.day-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--jungle);
+    color: var(--cream);
+    border-radius: 40px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  /* Collapsible Itinerary */
+  .itinerary-collapsible {
+    margin-top: 40px;
+  }
+  .itinerary-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 32px;
+    background: var(--jungle);
+    color: var(--cream);
+    border: none;
+    border-radius: 50px;
+    font-family: var(--ff-display);
+    font-size: 16px;
+    cursor: pointer;
+    margin: 0 auto 32px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .itinerary-toggle:hover {
+    background: var(--forest-deep);
+    transform: translateY(-2px);
+  }
+  .itinerary-toggle-icon {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s;
+  }
+  .itinerary-toggle.active .itinerary-toggle-icon {
+    transform: rotate(180deg);
+  }
+  .itinerary-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s ease-out;
+  }
+  .itinerary-content.expanded {
+    max-height: 8000px;
+    transition: max-height 0.8s ease-in;
   }
 
   @media (max-width: 720px) {
@@ -643,6 +714,12 @@
     linear-gradient(to top, rgba(28, 42, 33, 0.25), transparent),
     url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_19_58%20PM-9IOraGgmbAWFprCt0jPBfXuxvajoV2.png") center/cover;
   border-radius: 2px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .setting-visual-main:hover {
+  transform: scale(1.02);
+  box-shadow: 0 30px 60px rgba(28, 42, 33, 0.2);
   }
   .setting-visual-sub {
     width: 48%; height: 42%;
@@ -653,6 +730,12 @@
       url("https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_16_26%20PM-abzCXEWDbqAr2xOssll18Vvo2bTYAU.png") center/cover;
     border-radius: 2px;
     border: 8px solid var(--cream);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .setting-visual-sub:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 50px rgba(28, 42, 33, 0.2);
   }
 
   @media (max-width: 920px) {
@@ -1313,10 +1396,20 @@
         <h2>A carefully paced arc from arrival to integration.</h2>
       </div>
       <div class="section-head-text">
-        <p>The retreat unfolds in three movements — Arrival &amp; Settling, Deepening, Integration. Each day has its own texture, but the overall rhythm is unhurried and cumulative. You will feel the change by day four.</p>
+        <p>Three movements — Arrival, Deepening, Integration. Each day has its own texture, the rhythm unhurried and cumulative.</p>
       </div>
     </div>
 
+    <div class="itinerary-collapsible">
+      <button class="itinerary-toggle" onclick="toggleItinerary()" id="itineraryToggle">
+        <span>View Full 12-Day Itinerary</span>
+        <svg class="itinerary-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="itinerary-content" id="itineraryContent">
     <div class="itinerary-timeline">
       <div class="timeline-line"></div>
 
@@ -1488,6 +1581,7 @@
         </div>
       </div>
     </div>
+    </div><!-- end itinerary-content -->
   </div>
 </section>
 
@@ -1896,6 +1990,30 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+  // Itinerary Toggle
+  function toggleItinerary() {
+    const content = document.getElementById('itineraryContent');
+    const toggle = document.getElementById('itineraryToggle');
+    const isExpanded = content.classList.contains('expanded');
+    
+    if (isExpanded) {
+      content.classList.remove('expanded');
+      toggle.classList.remove('active');
+      toggle.querySelector('span').textContent = 'View Full 12-Day Itinerary';
+    } else {
+      content.classList.add('expanded');
+      toggle.classList.add('active');
+      toggle.querySelector('span').textContent = 'Hide Itinerary';
+    }
+  }
+
+  // Hero Images for Lightbox (indices 11-13 in gallery)
+  const heroImages = [
+    'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_17_58%20PM-p4z20tL2smG3rtoufb6XGmxiJVfmiE.png',
+    'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_15_34%20PM-RJ9etk5qUO06hWgHHg28RZdZZDyPP0.png',
+    'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_28_37%20PM-4C0TlxtPr3uI5fhObdTTp7TTr561Ei.png'
+  ];
+
   // Journey Gallery Lightbox
   const cnxGalleryImages = [
     'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_38_50%20PM-VOElMGqpNwgGAT7t5J8mMpf5M15bhB.png',
@@ -1948,6 +2066,24 @@
   document.getElementById('cnxLightbox').addEventListener('click', (e) => {
     if (e.target.id === 'cnxLightbox') closeCnxLightbox();
   });
+
+  // Hero Card Click Handlers - open lightbox with hero images
+  document.querySelector('.hero-card-1')?.addEventListener('click', () => {
+    cnxGalleryImages.unshift(...heroImages.filter(img => !cnxGalleryImages.includes(img)));
+    openCnxLightbox(cnxGalleryImages.indexOf(heroImages[0]));
+  });
+  document.querySelector('.hero-card-2')?.addEventListener('click', () => {
+    if (!cnxGalleryImages.includes(heroImages[1])) cnxGalleryImages.unshift(...heroImages);
+    openCnxLightbox(cnxGalleryImages.indexOf(heroImages[1]));
+  });
+  document.querySelector('.hero-card-3')?.addEventListener('click', () => {
+    if (!cnxGalleryImages.includes(heroImages[2])) cnxGalleryImages.unshift(...heroImages);
+    openCnxLightbox(cnxGalleryImages.indexOf(heroImages[2]));
+  });
+
+  // Setting Visual Click Handlers
+  document.querySelector('.setting-visual-main')?.addEventListener('click', () => openCnxLightbox(0));
+  document.querySelector('.setting-visual-sub')?.addEventListener('click', () => openCnxLightbox(1));
 </script>
 
 </body>
