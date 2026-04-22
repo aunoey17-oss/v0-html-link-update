@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinnsoul CNX · A 12-Day Immersive Retreat in Chiang Mai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --jungle: #0D2B1A;
+    --jungle-mid: #1A4228;
+    --jungle-soft: #2D6644;
+    --leaf: #3D8C5A;
+    --leaf-light: #5BAF78;
+    --leaf-pale: #A8D5B5;
+    --gold: #C9A84C;
+    --gold-light: #E8C87A;
+    --gold-pale: #F5E9C4;
+    --cream: #FAF5EC;
+    --cream-warm: #F5EDDD;
+    --sand: #E8DCC4;
+    --sand-dark: #D4C4A3;
+    --terracotta: #B8623D;
+    --terracotta-soft: #D49374;
+    --clay-pale: #F0E0D0;
+    --bark: #1C1008;
+    --charcoal: #2B241D;
+    --text-dark: #1C1008;
+    --text-mid: #4A4038;
+    --text-soft: #7A6F64;
+    --border-soft: #E5DCC8;
+    --ff-display: 'Playfair Display', serif;
+    --ff-body: 'Jost', sans-serif;
+
+    --forest: #2B241D;
+    --forest-deep: #1C1008;
+    --clay: #D49374;
+    --linen: #F5EDDD;
+    --gold-soft: #E8C87A;
+    --turmeric: #C9A84C;
+    --charcoal-soft: #4A4038;
+    --border: #E5DCC8;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Jost', -apple-system, sans-serif;
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'Jost', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+    font-weight: 400;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle grain texture overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.14 0 0 0 0 0.11 0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+  .narrow { max-width: 820px; margin: 0 auto; }
+
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; color: var(--forest-deep); }
+  h1 { font-size: clamp(3rem, 7.5vw, 6.25rem); line-height: 0.98; font-weight: 300; }
+  h2 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1.05; font-weight: 300; }
+  h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.2; font-weight: 400; }
+  .italic { font-style: italic; font-weight: 300; }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    display: inline-block;
+  }
+
+  .eyebrow::before {
+    content: "—— ";
+    letter-spacing: 0;
+    color: var(--terracotta);
+  }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 12px 32px;
+    background: var(--charcoal);
+    border-bottom: 1px solid rgba(232, 220, 196, 0.12);
+    transition: padding 0.3s ease, background 0.3s ease;
+  }
+  nav.scrolled { padding: 10px 32px; background: var(--charcoal); }
+  .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-family: var(--ff-display);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+  }
+  .logo img {
+    height: 40px;
+    width: auto;
+    display: block;
+    transition: height 0.3s ease;
+  }
+  nav.scrolled .logo img { height: 36px; }
+  .logo-text { line-height: 1; }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--sand);
+    font-size: 0.88rem;
+    font-weight: 400;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    padding: 10px 24px;
+    background: var(--gold) !important;
+    color: var(--charcoal) !important;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    letter-spacing: 0.06em !important;
+    transition: background 0.25s ease;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--charcoal) !important; }
+  .menu-toggle { display: none; background: none; border: none; color: var(--gold-light); font-size: 1.4rem; cursor: pointer; }
+
+  @media (max-width: 840px) {
+    .nav-links { display: none; }
+    .menu-toggle { display: block; }
+    .logo img { height: 38px; }
+    .logo { font-size: 20px; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    padding: 170px 32px 80px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at top right, rgba(200, 154, 58, 0.10), transparent 55%),
+      radial-gradient(ellipse at bottom left, rgba(42, 61, 47, 0.10), transparent 50%),
+      var(--cream);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: 10%; right: -120px;
+    width: 400px; height: 400px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100 30 Q140 50, 150 100 Q140 150, 100 170 Q60 150, 50 100 Q60 50, 100 30' fill='none' stroke='%232a3d2f' stroke-width='0.6' opacity='0.15'/%3E%3Cpath d='M100 30 L100 170 M70 50 L130 150 M130 50 L70 150' stroke='%232a3d2f' stroke-width='0.4' opacity='0.12'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hero-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-text .eyebrow { margin-bottom: 28px; }
+  .brand-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.95rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-tagline::before {
+    content: "";
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .hero h1 { margin-bottom: 32px; }
+  .hero h1 .accent { color: var(--terracotta); font-style: italic; font-weight: 300; }
+  .hero-lede {
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--charcoal-soft);
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-meta > div { display: flex; flex-direction: column; gap: 4px; }
+  .hero-meta-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    opacity: 0.7;
+  }
+  .hero-meta-value { font-family: var(--serif); font-size: 1.2rem; color: var(--forest-deep); }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    font-family: var(--sans);
+  }
+  .btn-primary {
+    background: var(--forest);
+    color: var(--cream);
+  }
+  .btn-primary:hover { background: var(--forest-deep); transform: translateY(-2px); box-shadow: 0 12px 24px rgba(28, 42, 33, 0.22); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--forest-deep);
+    border: 1px solid var(--forest);
+  }
+  .btn-secondary:hover { background: var(--forest); color: var(--cream); }
+  .btn-arrow { transition: transform 0.3s ease; }
+  .btn-primary:hover .btn-arrow, .btn-secondary:hover .btn-arrow { transform: translateX(4px); }
+
+  /* Hero visual — layered botanical composition */
+  .hero-visual {
+    position: relative;
+    height: 560px;
+  }
+  .hero-card {
+    position: absolute;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(28, 42, 33, 0.18);
+  }
+  .hero-card-1 {
+    width: 58%; height: 72%;
+    top: 0; left: 0;
+    background:
+      linear-gradient(135deg, rgba(42, 61, 47, 0.35), rgba(42, 61, 47, 0.55)),
+      url("https://images.unsplash.com/photo-1545389336-cf090694435e?w=800&q=80") center/cover;
+  }
+  .hero-card-2 {
+    width: 52%; height: 55%;
+    bottom: 0; right: 0;
+    background:
+      linear-gradient(135deg, rgba(184, 98, 61, 0.20), rgba(184, 98, 61, 0.30)),
+      url("https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&q=80") center/cover;
+  }
+  .hero-card-3 {
+    width: 34%; height: 34%;
+    top: 32%; right: 5%;
+    background:
+      linear-gradient(135deg, rgba(200, 154, 58, 0.15), rgba(42, 61, 47, 0.25)),
+      url("https://images.unsplash.com/photo-1514995669114-6081e934b693?w=500&q=80") center/cover;
+    border: 6px solid var(--cream);
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 45%;
+    left: -30px;
+    transform: rotate(-90deg) translateX(50%);
+    transform-origin: left center;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    opacity: 0.6;
+    z-index: 3;
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 50px; }
+    .hero-visual { height: 420px; max-width: 500px; }
+    .hero-badge { display: none; }
+  }
+
+  /* ============ INVITATION ============ */
+  .invitation {
+    padding: 140px 32px;
+    background: var(--cream-warm);
+    position: relative;
+  }
+  .invitation-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+  .invitation .eyebrow { margin-bottom: 40px; }
+  .invitation-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+    line-height: 1.35;
+    font-weight: 300;
+    color: var(--forest-deep);
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+  .invitation-quote .accent { color: var(--terracotta); font-style: normal; font-weight: 400; }
+  .invitation-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--charcoal-soft);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .invitation-ornament {
+    display: block;
+    margin: 0 auto 40px;
+    width: 50px;
+    height: 50px;
+    opacity: 0.5;
+  }
+
+  /* ============ PILLARS ============ */
+  .pillars {
+    padding: 140px 32px;
+    background: var(--cream);
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 80px;
+  }
+  .section-head-text p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--charcoal-soft);
+  }
+  .section-head h2 { margin-top: 18px; }
+
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .pillar {
+    background: var(--cream);
+    padding: 48px 36px;
+    transition: background 0.35s ease;
+    cursor: default;
+    position: relative;
+  }
+  .pillar:hover { background: var(--cream-warm); }
+  .pillar-num {
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    color: var(--terracotta);
+    letter-spacing: 0.15em;
+    margin-bottom: 28px;
+    display: block;
+  }
+  .pillar-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 24px;
+    stroke: var(--forest);
+    stroke-width: 1.2;
+    fill: none;
+  }
+  .pillar h3 { margin-bottom: 16px; font-size: 1.45rem; }
+  .pillar p { font-size: 0.95rem; line-height: 1.7; color: var(--charcoal-soft); }
+
+  @media (max-width: 880px) {
+    .section-head { grid-template-columns: 1fr; gap: 20px; }
+    .pillar-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ ITINERARY ============ */
+  .itinerary {
+    padding: 140px 32px;
+    background: var(--forest-deep);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .itinerary::before {
+    content: "";
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(184, 98, 61, 0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .itinerary h2 { color: var(--cream); }
+  .itinerary .eyebrow { color: var(--terracotta-soft); }
+  .itinerary .section-head-text p { color: rgba(244, 238, 228, 0.7); }
+
+  .itinerary-timeline {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .timeline-line {
+    position: absolute;
+    left: 80px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(200, 154, 58, 0.4), rgba(200, 154, 58, 0.4), transparent);
+  }
+  .day {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 40px;
+    padding: 36px 0;
+    border-bottom: 1px solid rgba(244, 238, 228, 0.08);
+    position: relative;
+  }
+  .day:last-child { border-bottom: none; }
+  .day::before {
+    content: "";
+    position: absolute;
+    left: 76px;
+    top: 50px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    box-shadow: 0 0 0 4px var(--forest-deep), 0 0 12px rgba(212, 185, 104, 0.4);
+  }
+  .day-label {
+    font-family: var(--serif);
+    padding-top: 4px;
+  }
+  .day-num {
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold-soft);
+    line-height: 1;
+    font-style: italic;
+  }
+  .day-word {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(244, 238, 228, 0.5);
+    margin-top: 6px;
+  }
+  .day-content h3 {
+    color: var(--cream);
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+  }
+  .day-theme {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta-soft);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .day-content p {
+    color: rgba(244, 238, 228, 0.75);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    max-width: 620px;
+  }
+  .day-highlights {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .day-tag {
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    background: rgba(212, 185, 104, 0.10);
+    color: var(--gold-soft);
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 720px) {
+    .day { grid-template-columns: 90px 1fr; gap: 20px; padding: 28px 0; }
+    .day-num { font-size: 2.2rem; }
+    .timeline-line { left: 44px; }
+    .day::before { left: 40px; top: 42px; }
+  }
+
+  /* ============ WHO THIS IS FOR ============ */
+  .audience {
+    padding: 140px 32px;
+    background: var(--cream);
+  }
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+  }
+  .audience-card {
+    padding: 44px 32px;
+    background: var(--cream-warm);
+    border-radius: 2px;
+    position: relative;
+    border-top: 2px solid var(--terracotta);
+  }
+  .audience-card h4 {
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+    color: var(--forest-deep);
+  }
+  .audience-card-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 20px;
+    display: block;
+    font-weight: 500;
+  }
+  .audience-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--charcoal-soft);
+  }
+
+  @media (max-width: 880px) {
+    .audience-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ INCLUSIONS ============ */
+  .inclusions {
+    padding: 140px 32px;
+    background: var(--cream-warm);
+    position: relative;
+  }
+  .inclusions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .inclusion {
+    background: var(--cream-warm);
+    padding: 36px 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .inclusion-icon {
+    width: 36px; height: 36px;
+    flex-shrink: 0;
+    stroke: var(--terracotta);
+    stroke-width: 1.3;
+    fill: none;
+    margin-top: 2px;
+  }
+  .inclusion h4 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    color: var(--forest-deep);
+  }
+  .inclusion p {
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: var(--charcoal-soft);
+  }
+
+  @media (max-width: 720px) {
+    .inclusions-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ SETTING ============ */
+  .setting {
+    padding: 140px 32px;
+    background: var(--cream);
+  }
+  .setting-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .setting-text h2 { margin-bottom: 28px; }
+  .setting-text p {
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: var(--charcoal-soft);
+    margin-bottom: 20px;
+  }
+  .setting-visual {
+    position: relative;
+    height: 540px;
+  }
+  .setting-visual-main {
+    width: 85%; height: 90%;
+    position: absolute;
+    top: 0; right: 0;
+    background:
+      linear-gradient(135deg, rgba(42, 61, 47, 0.15), rgba(42, 61, 47, 0.35)),
+      url("https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&q=80") center/cover;
+    border-radius: 2px;
+  }
+  .setting-visual-sub {
+    width: 48%; height: 42%;
+    position: absolute;
+    bottom: 0; left: 0;
+    background:
+      linear-gradient(135deg, rgba(184, 98, 61, 0.15), rgba(184, 98, 61, 0.35)),
+      url("https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600&q=80") center/cover;
+    border-radius: 2px;
+    border: 8px solid var(--cream);
+  }
+
+  @media (max-width: 920px) {
+    .setting-grid { grid-template-columns: 1fr; gap: 50px; }
+    .setting-visual { height: 400px; }
+  }
+
+  /* ============ GUIDES ============ */
+  .guides {
+    padding: 140px 32px;
+    background: var(--cream-warm);
+  }
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    margin-top: 60px;
+  }
+  .guide {
+    text-align: left;
+  }
+  .guide-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--clay), var(--terracotta-soft));
+    border-radius: 2px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .guide-photo::after {
+    content: "[PHOTO]";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    color: var(--cream);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    opacity: 0.6;
+  }
+  .guide-name { font-family: var(--serif); font-size: 1.4rem; color: var(--forest-deep); margin-bottom: 6px; }
+  .guide-role { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 14px; }
+  .guide-bio { font-size: 0.92rem; line-height: 1.7; color: var(--charcoal-soft); }
+
+  @media (max-width: 880px) {
+    .guides-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+  }
+
+  /* ============ INVESTMENT / PRICING ============ */
+  .investment {
+    padding: 140px 32px;
+    background: var(--forest);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .investment::before {
+    content: "";
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200, 154, 58, 0.08), transparent 70%);
+  }
+  .investment h2 { color: var(--cream); }
+  .investment .eyebrow { color: var(--terracotta-soft); }
+
+  .pricing-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .pricing-label { margin-bottom: 28px; }
+  .pricing-main {
+    margin: 50px 0;
+    padding: 60px 40px;
+    background: rgba(244, 238, 228, 0.05);
+    border: 1px solid rgba(244, 238, 228, 0.12);
+    border-radius: 2px;
+    position: relative;
+  }
+  .pricing-amount {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .pricing-amount .currency {
+    font-size: 0.5em;
+    vertical-align: super;
+    color: var(--gold-soft);
+    margin-right: 6px;
+  }
+  .pricing-sub {
+    font-size: 0.95rem;
+    color: rgba(244, 238, 228, 0.6);
+    margin-bottom: 24px;
+  }
+  .pricing-note {
+    font-size: 0.85rem;
+    color: rgba(244, 238, 228, 0.5);
+    font-style: italic;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .pricing-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .pricing-opt {
+    padding: 24px 20px;
+    border: 1px solid rgba(244, 238, 228, 0.15);
+    border-radius: 2px;
+    text-align: center;
+  }
+  .pricing-opt-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 8px;
+  }
+  .pricing-opt-detail {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--cream);
+  }
+
+  .pricing-cta {
+    margin-top: 50px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .investment .btn-primary {
+    background: var(--terracotta);
+    color: var(--cream);
+  }
+  .investment .btn-primary:hover { background: var(--terracotta-soft); }
+  .investment .btn-secondary {
+    color: var(--cream);
+    border-color: rgba(244, 238, 228, 0.3);
+  }
+  .investment .btn-secondary:hover { background: var(--cream); color: var(--forest-deep); border-color: var(--cream); }
+
+  @media (max-width: 720px) {
+    .pricing-options { grid-template-columns: 1fr; }
+  }
+
+  /* ============ TESTIMONIAL ============ */
+  .testimonial {
+    padding: 140px 32px;
+    background: var(--cream);
+    text-align: center;
+  }
+  .testimonial-inner { max-width: 820px; margin: 0 auto; }
+  .testimonial-mark {
+    font-family: var(--serif);
+    font-size: 5rem;
+    color: var(--terracotta);
+    line-height: 0.5;
+    margin-bottom: 30px;
+    opacity: 0.5;
+  }
+  .testimonial-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--forest-deep);
+    margin-bottom: 40px;
+  }
+  .testimonial-author {
+    font-size: 0.88rem;
+    color: var(--charcoal-soft);
+    letter-spacing: 0.05em;
+  }
+  .testimonial-author strong {
+    font-weight: 500;
+    color: var(--forest-deep);
+    display: block;
+    font-family: var(--serif);
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  /* ============ FAQ ============ */
+  .faq {
+    padding: 140px 32px;
+    background: var(--cream-warm);
+  }
+  .faq-list { max-width: 820px; margin: 60px auto 0; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-q {
+    width: 100%;
+    padding: 28px 0;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--forest-deep);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-weight: 400;
+    transition: color 0.25s ease;
+  }
+  .faq-q:hover { color: var(--terracotta); }
+  .faq-toggle {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 1.6rem;
+    color: var(--terracotta);
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .faq-item.open .faq-a { max-height: 400px; padding-bottom: 28px; }
+  .faq-a p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--charcoal-soft);
+    max-width: 720px;
+  }
+
+  /* ============ FINAL CTA ============ */
+  .final-cta {
+    padding: 160px 32px;
+    background: var(--forest-deep);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .final-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(184, 98, 61, 0.18), transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(200, 154, 58, 0.12), transparent 50%);
+    pointer-events: none;
+  }
+  .final-cta-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .final-cta .eyebrow { color: var(--terracotta-soft); margin-bottom: 30px; }
+  .final-cta h2 {
+    color: var(--cream);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    margin-bottom: 30px;
+    font-weight: 300;
+  }
+  .final-cta h2 .accent { color: var(--terracotta-soft); font-style: italic; }
+  .final-cta p {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: rgba(244, 238, 228, 0.75);
+    margin-bottom: 50px;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .final-cta .btn-primary {
+    background: var(--terracotta);
+    padding: 20px 44px;
+    font-size: 1rem;
+  }
+  .final-cta .btn-primary:hover { background: var(--terracotta-soft); }
+  .final-note {
+    margin-top: 40px;
+    font-size: 0.85rem;
+    color: rgba(244, 238, 228, 0.5);
+    font-style: italic;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--charcoal);
+    color: rgba(244, 238, 228, 0.7);
+    padding: 80px 32px 40px;
+  }
+  .footer-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(244, 238, 228, 0.1);
+  }
+  .footer-brand .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 28px;
+    color: var(--gold-light);
+  }
+  .footer-brand .logo img {
+    height: 60px;
+    width: auto;
+    margin-bottom: 0;
+  }
+  .footer-brand .logo .logo-text {
+    font-family: var(--ff-display);
+    font-size: 28px;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .footer-brand .brand-tagline-footer {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-soft);
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+  }
+  .footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    max-width: 320px;
+  }
+  .footer-col h5 {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--terracotta-soft);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    color: rgba(244, 238, 228, 0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+  }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 40px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.82rem;
+    color: rgba(244, 238, 228, 0.5);
+  }
+
+  @media (max-width: 880px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="kinnsoul-home.html" class="logo" aria-label="Kinnsoul — Wellness rooted in nature, lived with intention">
+      <img src="kinnsoul-logo.png" alt="KinnSoul logo">
+      <span class="logo-text">KinnSoul</span>
+    </a>
+    <div class="nav-links">
+      <a href="#journey">The Journey</a>
+      <a href="#experience">Experience</a>
+      <a href="#included">Included</a>
+      <a href="#investment">Investment</a>
+      <a href="#book" class="nav-cta">Reserve Your Space</a>
+    </div>
+    <button class="menu-toggle">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Chiang Mai · Northern Thailand</div>
+  <div class="hero-grid">
+    <div class="hero-text reveal">
+      <div class="brand-tagline">Wellness rooted in nature, lived with intention.</div>
+      <span class="eyebrow">A 12-Day Immersive Retreat</span>
+      <h1>Return to yourself,<br>in the <span class="accent">forests</span> of the North.</h1>
+      <p class="hero-lede">
+        A nourishing journey through mindfulness, yoga, conscious cooking, and the living herbal traditions of the Far East — held in the quiet cultural landscape of Chiang Mai.
+      </p>
+      <div class="hero-meta">
+        <div>
+          <span class="hero-meta-label">Duration</span>
+          <span class="hero-meta-value">12 days, 11 nights</span>
+        </div>
+        <div>
+          <span class="hero-meta-label">Group size</span>
+          <span class="hero-meta-value">Intimate · 12 guests</span>
+        </div>
+        <div>
+          <span class="hero-meta-label">Next cohort</span>
+          <span class="hero-meta-value">6 – 17 Nov 2026</span>
+        </div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#book" class="btn-primary">Reserve your space <span class="btn-arrow">→</span></a>
+        <a href="#journey" class="btn-secondary">Read the journey</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card hero-card-1"></div>
+      <div class="hero-card hero-card-2"></div>
+      <div class="hero-card hero-card-3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INVITATION -->
+<section class="invitation">
+  <div class="invitation-inner reveal">
+    <svg class="invitation-ornament" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25 5 Q30 20, 25 25 Q20 20, 25 5 Z" fill="none" stroke="#b8623d" stroke-width="0.8"/>
+      <path d="M25 45 Q30 30, 25 25 Q20 30, 25 45 Z" fill="none" stroke="#b8623d" stroke-width="0.8"/>
+      <path d="M5 25 Q20 30, 25 25 Q20 20, 5 25 Z" fill="none" stroke="#b8623d" stroke-width="0.8"/>
+      <path d="M45 25 Q30 30, 25 25 Q30 20, 45 25 Z" fill="none" stroke="#b8623d" stroke-width="0.8"/>
+      <circle cx="25" cy="25" r="2" fill="#b8623d"/>
+    </svg>
+    <span class="eyebrow">An Invitation</span>
+    <p class="invitation-quote">
+      For twelve days, step out of the noise <span class="accent">—</span> and into a slower, wiser rhythm. Wake to mountain light. Move your body in open air. Cook with villagers. Walk among healing plants. <span class="accent">Come home a little closer to yourself.</span>
+    </p>
+    <p class="invitation-body">
+      Kinnsoul CNX is a complete wellness immersion — not a luxury vacation dressed as a retreat. Twelve days of intentional living in Chiang Mai, rooted in Thai Buddhist mindfulness, Lanna culinary wisdom, and the herbal traditions that have healed this region for centuries. Whether this is your first retreat or your twentieth, you will be met where you are.
+    </p>
+  </div>
+</section>
+
+<!-- PILLARS / EXPERIENCE -->
+<section class="pillars" id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">What You'll Experience</span>
+        <h2>Six pillars, woven into every day.</h2>
+      </div>
+      <div class="section-head-text">
+        <p>The days are designed — not packed. Each pillar is a living practice you'll return to throughout the twelve days, moving from curiosity to understanding to something you carry home.</p>
+      </div>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar reveal">
+        <span class="pillar-num">01</span>
+        <svg class="pillar-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6l-12 12"/><circle cx="12" cy="12" r="4"/></svg>
+        <h3>Mindfulness &amp; Yoga</h3>
+        <p>Daily yoga with experienced local instructors. Guided meditation drawn from Thai Buddhist traditions. Forest breathwork for mental clarity and grounding.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="pillar-num">02</span>
+        <svg class="pillar-icon" viewBox="0 0 24 24"><path d="M12 2v6M8 6l4-4 4 4M4 12h16v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8z"/><path d="M8 12v-2a4 4 0 018 0v2"/></svg>
+        <h3>Conscious Cooking</h3>
+        <p>Hands-on sessions in Northern Thai and broader Far East cuisine. Fermented dishes, herbal soups, medicinal teas, plant-based Lanna recipes — flavor as medicine.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="pillar-num">03</span>
+        <svg class="pillar-icon" viewBox="0 0 24 24"><path d="M12 3c-1 4-4 6-4 10a4 4 0 008 0c0-4-3-6-4-10z"/><path d="M12 13v8M9 21h6"/></svg>
+        <h3>Herbal Traditions</h3>
+        <p>Guided walks to discover indigenous herbs. Turmeric, galangal, gotu kola, pandan, ginger flower — and the tonics, teas and tinctures built from them.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="pillar-num">04</span>
+        <svg class="pillar-icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M10 10h4"/></svg>
+        <h3>Cultural Immersion</h3>
+        <p>Village visits. Cooking beside community elders. Stories behind the ingredients, the rituals, the seasons. Meaningful contact, not tourism.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="pillar-num">05</span>
+        <svg class="pillar-icon" viewBox="0 0 24 24"><path d="M3 18c4-2 7-8 9-14 2 6 5 12 9 14M3 22h18"/></svg>
+        <h3>Nature &amp; Forest</h3>
+        <p>Forest bathing. Herbal foraging. Quiet mornings beside the water. The Northern Thai landscape is not scenery — it is the teacher.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="pillar-num">06</span>
+        <svg class="pillar-icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9c0-1-1-1-2 0a7 7 0 11-7-7c1-1 1-2 0-2z"/></svg>
+        <h3>Rest &amp; Restoration</h3>
+        <p>Unhurried days. Long afternoons. Deep sleep. Space to do nothing. Restoration is not the reward at the end — it is the practice itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARY / JOURNEY -->
+<section class="itinerary" id="journey">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">The 12-Day Journey</span>
+        <h2>A carefully paced arc from arrival to integration.</h2>
+      </div>
+      <div class="section-head-text">
+        <p>The retreat unfolds in three movements — Arrival &amp; Settling, Deepening, Integration. Each day has its own texture, but the overall rhythm is unhurried and cumulative. You will feel the change by day four.</p>
+      </div>
+    </div>
+
+    <div class="itinerary-timeline">
+      <div class="timeline-line"></div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">01</div><div class="day-word">Arrival</div></div>
+        <div class="day-content">
+          <span class="day-theme">Arrival &amp; Settling</span>
+          <h3>Welcome to the North</h3>
+          <p>Arrive in Chiang Mai. Transfer to the retreat setting. A welcome herbal tea ceremony, a quiet orientation, and an early dinner of Lanna home cooking. No pressure, no program — just rest.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Airport transfer</span>
+            <span class="day-tag">Welcome ceremony</span>
+            <span class="day-tag">Lanna dinner</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">02</div><div class="day-word">Ground</div></div>
+        <div class="day-content">
+          <span class="day-theme">Arrival &amp; Settling</span>
+          <h3>Landing in the Body</h3>
+          <p>Your first morning yoga at sunrise. Guided forest breathwork. An intention-setting circle. Afternoon: a gentle walking tour of the surrounding land and the herbs growing on it.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Sunrise yoga</span>
+            <span class="day-tag">Breathwork</span>
+            <span class="day-tag">Intention circle</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">03</div><div class="day-word">Taste</div></div>
+        <div class="day-content">
+          <span class="day-theme">Arrival &amp; Settling</span>
+          <h3>Food as Medicine — The First Lesson</h3>
+          <p>A holistic nutrition workshop. How Far East cuisines balance flavor, function and season. Hands-on cooking: your first Northern Thai herbal soup. Evening meditation.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Nutrition workshop</span>
+            <span class="day-tag">Cooking class</span>
+            <span class="day-tag">Meditation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">04</div><div class="day-word">Forage</div></div>
+        <div class="day-content">
+          <span class="day-theme">Deepening</span>
+          <h3>Into the Living Pharmacy</h3>
+          <p>Morning farm visit with a community herbalist. Learn turmeric, galangal, lemongrass, pandan, gotu kola — not from a book, but from the earth they grew in. Herbal tea blending in the afternoon.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Farm visit</span>
+            <span class="day-tag">Foraging walk</span>
+            <span class="day-tag">Tea blending</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">05</div><div class="day-word">Village</div></div>
+        <div class="day-content">
+          <span class="day-theme">Deepening</span>
+          <h3>Cooking With Elders</h3>
+          <p>A full day with a village community. Cook a traditional Lanna meal with the women of the household. Hear the stories — what grows when, why this spice, whose grandmother taught this dish.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Village immersion</span>
+            <span class="day-tag">Elders' kitchen</span>
+            <span class="day-tag">Cultural exchange</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">06</div><div class="day-word">Still</div></div>
+        <div class="day-content">
+          <span class="day-theme">Deepening</span>
+          <h3>A Day of Silence (Optional)</h3>
+          <p>A gentle day of noble silence for those who choose it. Morning yoga in silence, a simple nourishing meal, afternoon rest. A Thai Buddhist monk leads an evening dhamma talk and meditation.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Silent practice</span>
+            <span class="day-tag">Monk-led meditation</span>
+            <span class="day-tag">Rest</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">07</div><div class="day-word">Move</div></div>
+        <div class="day-content">
+          <span class="day-theme">Deepening</span>
+          <h3>Longer Practice, Deeper Breath</h3>
+          <p>An extended morning yoga and pranayama session. Workshop on anti-inflammatory spices and functional eating. A sound healing session as the light fades.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Extended yoga</span>
+            <span class="day-tag">Pranayama</span>
+            <span class="day-tag">Sound healing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">08</div><div class="day-word">Nature</div></div>
+        <div class="day-content">
+          <span class="day-theme">Deepening</span>
+          <h3>Forest, Water, Breath</h3>
+          <p>A guided forest-bathing experience in an old-growth area. Wild swimming or a waterfall visit (weather dependent). Evening: a storytelling circle under the stars.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Forest bathing</span>
+            <span class="day-tag">Water immersion</span>
+            <span class="day-tag">Story circle</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">09</div><div class="day-word">Craft</div></div>
+        <div class="day-content">
+          <span class="day-theme">Integration</span>
+          <h3>Your Wellness Apothecary</h3>
+          <p>A hands-on herbal remedy workshop. Make the teas, tonics and balms you'll take home. Afternoon: a fermentation masterclass — kimchi, kombucha, miso roots.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Remedy making</span>
+            <span class="day-tag">Fermentation</span>
+            <span class="day-tag">Take-home kit</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">10</div><div class="day-word">Choose</div></div>
+        <div class="day-content">
+          <span class="day-theme">Integration</span>
+          <h3>A Day Shaped by You</h3>
+          <p>A flexible day. Choose a Thai massage, a one-to-one with a teacher, a quiet temple visit, or simply rest. The program holds space — you choose the shape.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Thai massage</span>
+            <span class="day-tag">1:1 session</span>
+            <span class="day-tag">Free rest</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">11</div><div class="day-word">Carry</div></div>
+        <div class="day-content">
+          <span class="day-theme">Integration</span>
+          <h3>Bringing It Home</h3>
+          <p>An integration workshop: the morning routine, the kitchen practices, the micro-habits. Build the simple daily rhythm you'll keep when you leave. A closing Lanna feast in the evening.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Habit design</span>
+            <span class="day-tag">Personal blueprint</span>
+            <span class="day-tag">Closing feast</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day reveal">
+        <div class="day-label"><div class="day-num">12</div><div class="day-word">Return</div></div>
+        <div class="day-content">
+          <span class="day-theme">Integration</span>
+          <h3>Farewell, &amp; Onward</h3>
+          <p>A final sunrise practice. A closing circle and blessing. A slow breakfast. Airport transfers for onward journeys — with a small apothecary of your own making, tucked in your bag.</p>
+          <div class="day-highlights">
+            <span class="day-tag">Closing circle</span>
+            <span class="day-tag">Blessing</span>
+            <span class="day-tag">Departure</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Who This Is For</span>
+        <h2>Three kinds of travelers find their way here.</h2>
+      </div>
+      <div class="section-head-text">
+        <p>You don't need to have done a retreat before. You don't need to be flexible, vegetarian, or already meditating every morning. You only need to be ready to slow down enough to notice.</p>
+      </div>
+    </div>
+
+    <div class="audience-grid">
+      <div class="audience-card reveal">
+        <span class="audience-card-label">First-time retreat-goers</span>
+        <h4>The Curious Beginner</h4>
+        <p>You've been wellness-curious for a while — saving yoga reels, drinking better tea, wondering what a real reset feels like. Kinnsoul CNX is a gentle, fully-held first retreat. You will never feel behind, and you will never be pushed past where you want to go.</p>
+      </div>
+      <div class="audience-card reveal">
+        <span class="audience-card-label">Established practitioners</span>
+        <h4>The Deepening Seeker</h4>
+        <p>You already have a practice. You're looking for depth, lineage, and the specific wisdom of a place. Our teachers are rooted in Thai Buddhist and Lanna traditions, and the herbal work draws directly from Far East materia medica. There is real substance here to learn from.</p>
+      </div>
+      <div class="audience-card reveal">
+        <span class="audience-card-label">Professionals in need of a real reset</span>
+        <h4>The Tired Giver</h4>
+        <p>You've been running on fumes for too long. You don't need a spa weekend — you need twelve full days where nothing is demanded of you except to show up. This retreat is structured enough to carry you, and soft enough to let you land. Come home a different person.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUSIONS -->
+<section class="inclusions" id="included">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">What's Included</span>
+        <h2>Everything is thought through.<br>You only arrive.</h2>
+      </div>
+      <div class="section-head-text">
+        <p>Kinnsoul CNX is a full-inclusion experience. Your only decisions from arrival to departure are the ones that serve your wellbeing.</p>
+      </div>
+    </div>
+
+    <div class="inclusions-grid">
+      <div class="inclusion reveal">
+        <svg class="inclusion-icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>
+        <div>
+          <h4>11 nights of accommodation</h4>
+          <p>Thoughtfully chosen stay in a serene Chiang Mai setting, surrounded by nature. Private and shared options available.</p>
+        </div>
+      </div>
+      <div class="inclusion reveal">
+        <svg class="inclusion-icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg>
+        <div>
+          <h4>All meals, every day</h4>
+          <p>Three nourishing meals daily, prepared with organic and locally sourced ingredients. Herbal teas, tonics and snacks throughout the day.</p>
+        </div>
+      </div>
+      <div class="inclusion reveal">
+        <svg class="inclusion-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        <div>
+          <h4>Daily yoga &amp; meditation</h4>
+          <p>Twice-daily practice with experienced local instructors. All levels welcome — mats, bolsters, blankets provided.</p>
+        </div>
+      </div>
+      <div class="inclusion reveal">
+        <svg class="inclusion-icon" viewBox="0 0 24 24"><path d="M12 3c-1 4-4 6-4 10a4 4 0 008 0c0-4-3-6-4-10z"/></svg>
+        <div>
+          <h4>Herbal &amp; nutrition workshops</h4>
+          <p>All cooking classes, nutrition sessions, herbal walks, tea blending, fermentation and remedy workshops. All materials included.</p>
+        </div>
+      </div>
+      <div class="inclusion reveal">
+        <svg class="inclusion-icon" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+        <div>
+          <h4>Cultural immersions &amp; excursions</h4>
+          <p>Village cooking day, farm visits, forest bathing, temple visits, and all local transport for program activities.</p>
+        </div>
+      </div>
+      <div class="inclusion reveal">
+        <svg class="inclusion-icon" viewBox="0 0 24 24"><path d="M12 3v18M6 6l6-3 6 3v12l-6 3-6-3z"/></svg>
+        <div>
+          <h4>Take-home apothecary kit</h4>
+          <p>The teas, tonics, balms and recipes you create during the retreat — yours to continue the practice at home.</p>
+        </div>
+      </div>
+      <div class="inclusion reveal">
+        <svg class="inclusion-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <div>
+          <h4>One signature Thai massage</h4>
+          <p>A complimentary traditional Thai massage during your integration days. Additional treatments bookable on-site.</p>
+        </div>
+      </div>
+      <div class="inclusion reveal">
+        <svg class="inclusion-icon" viewBox="0 0 24 24"><path d="M4 12l8-8 8 8M4 12v8h16v-8M10 20v-6h4v6"/></svg>
+        <div>
+          <h4>Airport transfers, both ways</h4>
+          <p>Private transfers to and from Chiang Mai International Airport (CNX) on arrival and departure days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SETTING -->
+<section class="setting">
+  <div class="container">
+    <div class="setting-grid">
+      <div class="setting-text reveal">
+        <span class="eyebrow">The Setting</span>
+        <h2>Chiang Mai is not a backdrop.<br>It is part of the medicine.</h2>
+        <p>For over seven hundred years, the North of Thailand has been a quiet place of temples, forests, farmers, healers, and slow-cooked food. It holds something most places have forgotten how to hold: time. Unhurried time.</p>
+        <p>Kinnsoul CNX is set outside the city, in a landscape of working farmland, forest and mountain — close enough to feel the culture, far enough to hear the cicadas at dusk. The venue itself is a [VENUE DESCRIPTION PLACEHOLDER] — intimate, natural, and designed for rest.</p>
+        <p>You will eat food grown within a few kilometers of where you sleep. You will meet the people who grow it. You will walk paths that have been walked for generations. This is not manufactured wellness. It is a place doing what it has always done, with you invited in.</p>
+      </div>
+      <div class="setting-visual reveal">
+        <div class="setting-visual-main"></div>
+        <div class="setting-visual-sub"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section class="guides">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Your Guides</span>
+        <h2>Held by teachers who live this work.</h2>
+      </div>
+      <div class="section-head-text">
+        <p>Every practitioner on this retreat is rooted in the traditions they teach. No touring gurus, no wellness influencers. Just quiet, experienced teachers from the region itself.</p>
+      </div>
+    </div>
+
+    <div class="guides-grid">
+      <div class="guide reveal">
+        <div class="guide-photo"></div>
+        <div class="guide-name">[TEACHER NAME]</div>
+        <div class="guide-role">Lead Yoga &amp; Mindfulness</div>
+        <p class="guide-bio">[Short bio placeholder — lineage, years of practice, particular approach to the work. Keep to 2–3 sentences for scannability.]</p>
+      </div>
+      <div class="guide reveal">
+        <div class="guide-photo"></div>
+        <div class="guide-name">[CHEF / NUTRITIONIST NAME]</div>
+        <div class="guide-role">Culinary &amp; Nutrition</div>
+        <p class="guide-bio">[Short bio placeholder — background in Northern Thai cuisine, approach to food as medicine, signature dishes or philosophy.]</p>
+      </div>
+      <div class="guide reveal">
+        <div class="guide-photo"></div>
+        <div class="guide-name">[HERBALIST NAME]</div>
+        <div class="guide-role">Herbal &amp; Healing Traditions</div>
+        <p class="guide-bio">[Short bio placeholder — lineage in Thai / Far East herbal medicine, farm or foraging practice, teaching philosophy.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT / PRICING -->
+<section class="investment" id="investment">
+  <div class="container">
+    <div class="pricing-inner">
+      <div class="reveal">
+        <span class="eyebrow pricing-label">Investment</span>
+        <h2>One price. Everything included.<br>Nothing to worry about, once you arrive.</h2>
+      </div>
+
+      <div class="pricing-main reveal">
+        <div class="pricing-amount"><span class="currency">£</span>1,995</div>
+        <div class="pricing-sub">per person · 12 days · all-inclusive</div>
+        <p class="pricing-note">Pricing reflects accommodation, all meals, all program activities, teachers, excursions, materials, airport transfers, and one Thai massage.</p>
+      </div>
+
+      <div class="pricing-options reveal">
+        <div class="pricing-opt">
+          <div class="pricing-opt-title">Shared room</div>
+          <div class="pricing-opt-detail">£1,995</div>
+        </div>
+        <div class="pricing-opt">
+          <div class="pricing-opt-title">Private room</div>
+          <div class="pricing-opt-detail">[PRICE]</div>
+        </div>
+        <div class="pricing-opt">
+          <div class="pricing-opt-title">Couples / double</div>
+          <div class="pricing-opt-detail">[PRICE]</div>
+        </div>
+      </div>
+
+      <div class="pricing-cta reveal" id="book">
+        <a href="#" class="btn-primary">Reserve your space <span class="btn-arrow">→</span></a>
+        <a href="#" class="btn-secondary">Request the full brochure</a>
+      </div>
+
+      <p class="pricing-note reveal" style="margin-top: 30px;">A £350 deposit secures your place. Balance due 30 days before arrival. Payment plans available on request.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testimonial-inner reveal">
+    <div class="testimonial-mark">"</div>
+    <p class="testimonial-quote">
+      [A powerful testimonial quote from a past guest will go here. Keep it emotional, specific, and under three lines. Ideally it speaks to transformation, not just the view.]
+    </p>
+    <div class="testimonial-author">
+      <strong>[GUEST NAME]</strong>
+      [GUEST CITY / PROFESSION]
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Before You Book</span>
+        <h2>The questions guests ask most.</h2>
+      </div>
+      <div class="section-head-text">
+        <p>If your question isn't here, write to us. A real person responds, usually within a day.</p>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">I've never done a retreat before. Will I be okay here?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><p>Yes — genuinely. Around half of every Kinnsoul CNX cohort is first-time retreat-goers. The program is structured to be clear without being rigid. You will always know what's next, nothing is compulsory, and the teachers are experienced at meeting guests where they are. You'll arrive a stranger and leave with a small circle of people you genuinely know.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">I'm not flexible / I don't meditate. Is yoga really for me?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><p>The yoga and meditation on this retreat are taught for real human bodies and real untrained minds. No handstands. No lotus pose required. Our teachers modify for every level every single day. If you can breathe, you can practice here.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need to be vegetarian? What about dietary needs?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><p>The retreat menu is plant-forward and predominantly plant-based, but not exclusively vegetarian. We accommodate vegan, gluten-free, nut allergies, and most dietary restrictions with advance notice. Please flag any requirements at booking.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How do I get there? Do you help with flights?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><p>You'll fly into Chiang Mai International Airport (CNX). We arrange private airport transfers for you on arrival and departure days — these are included. We don't book flights directly, but we'll send a clear arrival window and can recommend routing if helpful.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What's the cancellation policy?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><p>[CANCELLATION POLICY PLACEHOLDER — e.g., "Full refund minus deposit up to 60 days before arrival. 50% refund between 60 and 30 days. No refund within 30 days, but your place can be transferred to another guest or to a future cohort."] We also recommend travel insurance for every guest.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is this a silent retreat?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><p>No. Kinnsoul CNX is a spoken, warm, community-oriented retreat. We do offer one optional day of noble silence around the midpoint for guests who want to experience it, but talking, laughing, and connecting with other guests is part of the experience.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I come with a partner or a friend?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><p>Absolutely. Many guests come with a partner or friend. Double/twin rooms are available. You'll share the program together but also have space for individual practice and reflection.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What's the group size?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><p>Cohorts are intentionally small — 12 guests maximum. Small enough to be truly held by the teachers; large enough to form a real community over twelve days.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <span class="eyebrow">The Next Cohort</span>
+    <h2>Twelve days.<br>An <span class="accent">intimate</span> circle.<br>Your place is still open.</h2>
+    <p>Cohorts fill quietly, usually months in advance. Reserve your space with a deposit today — the rest of the details will flow to you over email, and we'll be there at CNX to welcome you in.</p>
+    <a href="#" class="btn-primary">Reserve your space <span class="btn-arrow">→</span></a>
+    <p class="final-note">Or email <a href="mailto:[EMAIL]" style="color: inherit; text-decoration: underline;">[EMAIL]</a> — we'll answer personally.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" aria-label="Kinnsoul">
+        <img src="kinnsoul-logo.png" alt="KinnSoul logo">
+        <span class="logo-text">KinnSoul</span>
+      </a>
+      <div class="brand-tagline-footer">Wellness rooted in nature, lived with intention.</div>
+      <p>A 12-day immersive wellness retreat in Chiang Mai, Northern Thailand. Mindfulness, yoga, conscious cooking, and Far Eastern herbal traditions — held with care.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#journey">The Journey</a></li>
+        <li><a href="#included">What's Included</a></li>
+        <li><a href="#investment">Investment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:[EMAIL]">[EMAIL]</a></li>
+        <li><a href="tel:[PHONE]">[PHONE]</a></li>
+        <li><a href="#">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Follow</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Kinnsoul. All rights reserved.</div>
+    <div><a href="#" style="color: inherit;">Privacy</a> · <a href="#" style="color: inherit;">Terms</a> · <a href="#" style="color: inherit;">Cancellation Policy</a></div>
+  </div>
+</footer>
+
+<script>
+  // Nav scrolled state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      q.parentElement.classList.toggle('open');
+    });
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

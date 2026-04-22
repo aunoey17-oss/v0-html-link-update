@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KinnSoul — A Thai Wellness Retreat</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --jungle: #0D2B1A;
+  --jungle-mid: #1A4228;
+  --jungle-soft: #2D6644;
+  --leaf: #3D8C5A;
+  --leaf-light: #5BAF78;
+  --leaf-pale: #A8D5B5;
+  --gold: #C9A84C;
+  --gold-light: #E8C87A;
+  --gold-pale: #F5E9C4;
+  --cream: #FAF5EC;
+  --cream-warm: #F5EDDD;
+  --sand: #E8DCC4;
+  --sand-dark: #D4C4A3;
+  --terracotta: #B8623D;
+  --terracotta-soft: #D49374;
+  --clay-pale: #F0E0D0;
+  --mist: #EEF5EE;
+  --mist-warm: #F4FAF4;
+  --orchid: #7B3F6E;
+  --bark: #1C1008;
+  --charcoal: #2B241D;
+  --text-dark: #1C1008;
+  --text-mid: #4A4038;
+  --text-soft: #7A6F64;
+  --border-soft: #E5DCC8;
+  --border-green: #C2DEC8;
+  --ff-display: 'Playfair Display', serif;
+  --ff-body: 'Jost', sans-serif;
+
+  --deep: #2B241D;
+  --moss: #3D8C5A;
+  --fern: #C2DEC8;
+  --palm-mist: #F5EDDD;
+  --gold-warm: #C9A84C;
+  --coral-soft: #D49374;
+  --text-deep: #1C1008;
+  --text-body: #4A4038;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--text-deep);
+  overflow-x: hidden;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* DECORATIVE LEAF SVG — reusable botanical element */
+.leaf-decoration {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.15;
+  z-index: 1;
+}
+
+/* NAVIGATION */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--charcoal);
+  border-bottom: 1px solid rgba(232, 220, 196, 0.12);
+  padding: 12px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--gold-light);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.nav-logo-text {
+  display: inline-block;
+  line-height: 1;
+  color: var(--gold-light);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--sand);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+
+.nav-cta {
+  background: var(--gold-warm);
+  color: var(--deep) !important;
+  padding: 11px 26px;
+  border-radius: 100px;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  transition: background 0.3s, transform 0.3s !important;
+}
+
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* HERO — full bleed tropical immersion */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top right, rgba(107, 155, 107, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(30, 74, 50, 0.4) 0%, transparent 60%),
+    linear-gradient(180deg, var(--jungle) 0%, var(--deep) 100%);
+  padding: 140px 48px 100px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(59, 107, 72, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(184, 140, 63, 0.15) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-leaf-1 {
+  top: 8%;
+  right: -60px;
+  width: 340px;
+  height: 340px;
+  opacity: 0.12;
+  transform: rotate(15deg);
+}
+
+.hero-leaf-2 {
+  bottom: -40px;
+  left: -80px;
+  width: 400px;
+  height: 400px;
+  opacity: 0.1;
+  transform: rotate(-25deg);
+}
+
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content {
+  color: var(--cream);
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.hero-eyebrow-ornament {
+  width: 48px;
+  height: 1px;
+  background: var(--gold-warm);
+  position: relative;
+}
+
+.hero-eyebrow-ornament::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-warm);
+}
+
+.hero-eyebrow span {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(48px, 6.5vw, 84px);
+  font-weight: 300;
+  line-height: 1.02;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  margin-bottom: 36px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+  font-weight: 400;
+}
+
+.hero-body {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--leaf-pale);
+  max-width: 460px;
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--gold-warm);
+  color: var(--deep);
+  padding: 18px 38px;
+  border: none;
+  border-radius: 100px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(184, 140, 63, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(184, 140, 63, 0.4);
+}
+
+.btn-primary svg { width: 16px; height: 16px; }
+
+.btn-ghost-light {
+  color: var(--leaf-pale);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(180, 203, 168, 0.3);
+  font-weight: 400;
+  transition: all 0.3s;
+}
+
+.btn-ghost-light:hover { color: var(--gold-light); border-color: var(--gold-warm); }
+
+.hero-visual {
+  position: relative;
+  height: 540px;
+}
+
+.hero-card {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, var(--moss) 0%, var(--jungle) 100%);
+  border-radius: 200px 200px 12px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(180, 203, 168, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 50% 30%, rgba(235, 201, 121, 0.1) 0%, transparent 50%);
+}
+
+.hero-card-inner {
+  text-align: center;
+  color: var(--leaf-pale);
+  padding: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-card-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  opacity: 0.5;
+}
+
+.hero-card-icon svg { width: 100%; height: 100%; stroke: var(--leaf-pale); fill: none; stroke-width: 1; }
+
+.hero-card-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.hero-badge {
+  position: absolute;
+  bottom: 32px;
+  left: -24px;
+  background: var(--cream-warm);
+  padding: 20px 28px;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(10, 31, 19, 0.3);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-badge-dots {
+  display: flex;
+  gap: -6px;
+}
+
+.hero-badge-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--cream-warm);
+  background: var(--moss);
+  margin-left: -8px;
+}
+
+.hero-badge-dot:first-child { margin-left: 0; }
+.hero-badge-dot:nth-child(2) { background: var(--terracotta); }
+.hero-badge-dot:nth-child(3) { background: var(--gold-warm); }
+
+.hero-badge-text {
+  font-size: 12px;
+  color: var(--text-body);
+  line-height: 1.4;
+}
+
+.hero-badge-text strong {
+  display: block;
+  font-weight: 500;
+  color: var(--jungle);
+  margin-bottom: 2px;
+}
+
+/* TRUST STRIP */
+.trust-strip {
+  background: var(--deep);
+  padding: 28px 48px;
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid rgba(107, 155, 107, 0.15);
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--leaf-pale);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.trust-item svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--gold-warm);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* SECTION BASE */
+.section {
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-eyebrow-line {
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-eyebrow span {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+  color: var(--text-deep);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--moss);
+  font-weight: 300;
+}
+
+.section-intro {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-body);
+  max-width: 640px;
+  font-weight: 300;
+}
+
+/* STORY / PHILOSOPHY */
+.story-section {
+  background: var(--cream);
+  padding: 120px 48px 100px;
+}
+
+.story-section .leaf-decoration {
+  top: 60px;
+  right: -100px;
+  width: 380px;
+  height: 380px;
+  opacity: 0.08;
+}
+
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 60px;
+}
+
+.story-text p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-body);
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.story-quote {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--moss);
+  border-left: 2px solid var(--gold-warm);
+  padding-left: 24px;
+  margin: 32px 0;
+  font-weight: 400;
+}
+
+.story-visual {
+  position: relative;
+  height: 540px;
+}
+
+.story-image-main {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 75%;
+  height: 70%;
+  background: linear-gradient(135deg, var(--moss) 0%, var(--jungle-mid) 100%);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-image-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 55%;
+  height: 50%;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--coral-soft) 100%);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 6px solid var(--cream);
+}
+
+.story-image-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.7;
+  padding: 20px;
+  text-align: center;
+}
+
+.story-image-accent .story-image-label { color: var(--deep); opacity: 0.8; }
+
+/* PILLARS — 5 pillars with botanical styling */
+.pillars-section {
+  background: var(--palm-mist);
+  padding: 120px 48px;
+  position: relative;
+}
+
+.pillars-section .leaf-decoration {
+  top: -80px;
+  left: -80px;
+  width: 380px;
+  height: 380px;
+  opacity: 0.1;
+  transform: rotate(45deg);
+}
+
+.pillars-header {
+  max-width: 720px;
+  margin: 0 auto 72px;
+  text-align: center;
+}
+
+.pillars-header .section-eyebrow { justify-content: center; }
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pillar-card {
+  background: var(--cream-warm);
+  border: 1px solid rgba(107, 155, 107, 0.2);
+  border-radius: 16px;
+  padding: 36px 24px 32px;
+  text-align: left;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gold-warm);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--moss);
+  box-shadow: 0 20px 40px rgba(19, 53, 36, 0.08);
+}
+
+.pillar-card:hover::before { transform: scaleX(1); }
+
+.pillar-num {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  color: var(--moss);
+}
+
+.pillar-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.3; }
+
+.pillar-title {
+  font-family: var(--ff-display);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--text-deep);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.pillar-desc {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ITINERARY — deep jungle section */
+.itinerary-section {
+  background:
+    radial-gradient(ellipse at top, rgba(59, 107, 72, 0.25) 0%, transparent 60%),
+    linear-gradient(180deg, var(--deep) 0%, var(--jungle) 100%);
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.itinerary-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(184, 140, 63, 0.08) 0%, transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(107, 155, 107, 0.12) 0%, transparent 30%);
+  pointer-events: none;
+}
+
+.itinerary-section .leaf-decoration {
+  top: 10%;
+  right: -100px;
+  width: 420px;
+  height: 420px;
+  opacity: 0.08;
+  transform: rotate(30deg);
+}
+
+.itinerary-section .section-eyebrow-line { background: var(--gold-warm); }
+.itinerary-section .section-eyebrow span { color: var(--gold-warm); }
+.itinerary-section .section-title { color: var(--cream); }
+.itinerary-section .section-title em { color: var(--gold-light); }
+.itinerary-section .section-intro { color: var(--leaf-pale); }
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 72px;
+}
+
+.day-card {
+  background: rgba(19, 53, 36, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(180, 203, 168, 0.15);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.day-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold-warm);
+  background: rgba(30, 74, 50, 0.6);
+}
+
+.day-header {
+  padding: 32px 32px 24px;
+  border-bottom: 1px solid rgba(180, 203, 168, 0.1);
+  position: relative;
+}
+
+.day-number-large {
+  font-family: var(--ff-display);
+  font-size: 96px;
+  font-weight: 300;
+  line-height: 0.85;
+  color: var(--gold-warm);
+  font-style: italic;
+  opacity: 0.4;
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  letter-spacing: -0.03em;
+}
+
+.day-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.day-title {
+  font-family: var(--ff-display);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.day-theme {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--leaf-pale);
+  position: relative;
+  z-index: 2;
+}
+
+.day-body { padding: 28px 32px 32px; }
+
+.day-item {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(180, 203, 168, 0.15);
+  align-items: flex-start;
+}
+
+.day-item:last-child { border-bottom: none; }
+
+.day-time {
+  font-family: var(--ff-display);
+  font-size: 12px;
+  color: var(--gold-warm);
+  letter-spacing: 0.06em;
+  min-width: 54px;
+  padding-top: 2px;
+  font-style: italic;
+}
+
+.day-activity {
+  font-size: 13.5px;
+  color: var(--leaf-pale);
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+/* PRICING — elegant cards with warmth */
+.pricing-section {
+  background: var(--cream-warm);
+  padding: 120px 48px;
+  position: relative;
+}
+
+.pricing-section .leaf-decoration {
+  bottom: -60px;
+  left: -60px;
+  width: 340px;
+  height: 340px;
+  opacity: 0.1;
+  transform: rotate(-20deg);
+}
+
+.pricing-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 56px;
+  margin-top: 72px;
+  align-items: start;
+}
+
+.pricing-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.price-card {
+  background: var(--cream);
+  border: 1px solid var(--fern);
+  border-radius: 20px;
+  padding: 36px 32px 32px;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.price-card:hover {
+  border-color: var(--moss);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(19, 53, 36, 0.08);
+}
+
+.price-card.featured {
+  background: linear-gradient(160deg, var(--jungle) 0%, var(--deep) 100%);
+  border-color: var(--gold-warm);
+  color: var(--cream);
+}
+
+.price-badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: var(--gold-warm);
+  color: var(--deep);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  padding: 6px 14px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.price-type {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--moss);
+  margin-bottom: 20px;
+}
+
+.price-card.featured .price-type { color: var(--gold-light); }
+
+.price-amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.price-amount {
+  font-family: var(--ff-display);
+  font-size: 56px;
+  font-weight: 300;
+  color: var(--text-deep);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.price-card.featured .price-amount { color: var(--cream); }
+
+.price-was {
+  font-size: 20px;
+  color: var(--text-soft);
+  text-decoration: line-through;
+  font-family: var(--ff-display);
+  font-style: italic;
+}
+
+.price-card.featured .price-was { color: var(--leaf-pale); opacity: 0.6; }
+
+.price-note {
+  font-size: 13px;
+  color: var(--text-soft);
+  margin-bottom: 28px;
+}
+
+.price-card.featured .price-note { color: var(--leaf-pale); }
+
+.price-features {
+  list-style: none;
+  margin-bottom: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--fern);
+}
+
+.price-card.featured .price-features { border-top-color: rgba(180, 203, 168, 0.15); }
+
+.price-features li {
+  font-size: 13.5px;
+  color: var(--text-body);
+  padding: 10px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.price-card.featured .price-features li { color: var(--leaf-pale); }
+
+.check-icon {
+  width: 16px;
+  height: 16px;
+  stroke: var(--moss);
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.price-card.featured .check-icon { stroke: var(--gold-warm); }
+
+.btn-book {
+  width: 100%;
+  padding: 16px 24px;
+  border: 1px solid var(--text-deep);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--text-deep);
+  font-family: var(--ff-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-book:hover { background: var(--text-deep); color: var(--cream); }
+
+.price-card.featured .btn-book {
+  background: var(--gold-warm);
+  color: var(--deep);
+  border-color: var(--gold-warm);
+}
+
+.price-card.featured .btn-book:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+.pricing-side {}
+
+.addons-panel {
+  background: var(--cream);
+  border: 1px solid var(--fern);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.addons-header {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--fern);
+  background: var(--palm-mist);
+}
+
+.addons-title {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--moss);
+}
+
+.addon-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  border-bottom: 1px dashed var(--fern);
+}
+
+.addon-row:last-child { border-bottom: none; }
+.addon-name { font-size: 13.5px; color: var(--text-body); }
+.addon-price { font-family: var(--ff-display); font-size: 17px; color: var(--moss); font-weight: 500; }
+
+.intimate-box {
+  background: linear-gradient(160deg, var(--moss) 0%, var(--jungle-mid) 100%);
+  border-radius: 20px;
+  padding: 32px 28px;
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.intimate-box::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(235, 201, 121, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.intimate-num {
+  font-family: var(--ff-display);
+  font-size: 72px;
+  font-weight: 300;
+  color: var(--gold-light);
+  line-height: 1;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.intimate-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-warm);
+  margin-bottom: 16px;
+}
+
+.intimate-text {
+  font-size: 13.5px;
+  color: var(--leaf-pale);
+  line-height: 1.6;
+  font-weight: 300;
+  position: relative;
+  z-index: 2;
+}
+
+/* FOR WHO */
+.forwho-section {
+  background: var(--palm-mist);
+  padding: 120px 48px;
+  position: relative;
+}
+
+.forwho-section .leaf-decoration {
+  top: -60px;
+  right: -60px;
+  width: 360px;
+  height: 360px;
+  opacity: 0.1;
+}
+
+.forwho-header { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+.forwho-header .section-eyebrow { justify-content: center; }
+
+.forwho-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.forwho-item {
+  background: var(--cream-warm);
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+
+.forwho-item:hover {
+  border-color: var(--moss);
+  transform: translateY(-3px);
+}
+
+.forwho-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--palm-mist);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.forwho-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--moss);
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.forwho-text {
+  font-size: 14px;
+  color: var(--text-body);
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+/* TAKEAWAYS — what you'll leave with */
+.takeaways-section {
+  background: var(--cream);
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.takeaways-section .leaf-decoration {
+  top: 40px;
+  left: -80px;
+  width: 340px;
+  height: 340px;
+  opacity: 0.08;
+  transform: rotate(60deg);
+}
+
+.takeaways-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.takeaways-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.takeaway-item {
+  display: flex;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--fern);
+  align-items: flex-start;
+}
+
+.takeaway-item:last-child { border-bottom: none; }
+
+.takeaway-num {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--gold-warm);
+  font-weight: 300;
+  min-width: 48px;
+  line-height: 1;
+}
+
+.takeaway-content h4 {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-deep);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.takeaway-content p {
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* LOCATIONS — botanical layout */
+.locations-section {
+  background: var(--cream-warm);
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.locations-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(135deg, transparent 0%, rgba(202, 223, 193, 0.3) 100%);
+  pointer-events: none;
+}
+
+.locations-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.locations-visual {
+  position: relative;
+  height: 480px;
+}
+
+.location-card-main {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 90%;
+  height: 320px;
+  background: linear-gradient(160deg, var(--moss) 0%, var(--jungle-mid) 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 32px;
+  color: var(--cream);
+  border: 1px solid rgba(180, 203, 168, 0.15);
+}
+
+.location-card-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 20%, rgba(235, 201, 121, 0.2) 0%, transparent 50%);
+}
+
+.location-card-content { position: relative; z-index: 2; }
+
+.location-tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+}
+
+.location-card-title {
+  font-family: var(--ff-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.location-card-sub {
+  font-size: 13px;
+  color: var(--leaf-pale);
+  font-weight: 300;
+}
+
+.location-card-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60%;
+  height: 200px;
+  background: var(--cream);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid var(--fern);
+  box-shadow: 0 20px 40px rgba(19, 53, 36, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.location-accent-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.location-accent-number {
+  font-family: var(--ff-display);
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--moss);
+  line-height: 0.9;
+  font-style: italic;
+}
+
+.location-accent-text {
+  font-family: var(--ff-display);
+  font-size: 15px;
+  color: var(--text-body);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.location-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.chip {
+  background: var(--cream);
+  border: 1px solid var(--fern);
+  border-radius: 100px;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--moss);
+  font-weight: 400;
+  transition: all 0.3s;
+}
+
+.chip:hover { background: var(--moss); color: var(--cream); border-color: var(--moss); }
+
+/* TESTIMONIAL */
+.testimonial-section {
+  background:
+    radial-gradient(ellipse at center, rgba(59, 107, 72, 0.4) 0%, transparent 70%),
+    linear-gradient(180deg, var(--jungle) 0%, var(--deep) 100%);
+  padding: 140px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-section .leaf-decoration:nth-of-type(1) {
+  top: 40px;
+  left: -80px;
+  width: 340px;
+  height: 340px;
+  opacity: 0.08;
+}
+
+.testimonial-section .leaf-decoration:nth-of-type(2) {
+  bottom: 40px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  opacity: 0.1;
+  transform: rotate(180deg);
+}
+
+.testimonial-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.quote-mark {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 140px;
+  line-height: 0.5;
+  color: var(--gold-warm);
+  opacity: 0.4;
+  display: block;
+  margin-bottom: 32px;
+}
+
+.quote-text {
+  font-family: var(--ff-display);
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.45;
+  margin-bottom: 40px;
+  letter-spacing: -0.01em;
+}
+
+.quote-text em {
+  font-style: normal;
+  color: var(--gold-light);
+}
+
+.quote-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--leaf-pale);
+}
+
+.quote-author-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold-warm);
+  border-radius: 50%;
+}
+
+.quote-author-name {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* FINAL CTA */
+.final-cta-section {
+  background: linear-gradient(135deg, var(--coral-soft) 0%, var(--gold-light) 100%);
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(201, 111, 75, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(244, 228, 184, 0.4) 0%, transparent 40%);
+}
+
+.final-cta-section .leaf-decoration {
+  bottom: -80px;
+  right: -80px;
+  width: 420px;
+  height: 420px;
+  opacity: 0.15;
+  transform: rotate(-15deg);
+}
+
+.final-cta-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.final-cta-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.final-cta-eyebrow-line { width: 40px; height: 1px; background: var(--deep); }
+.final-cta-eyebrow span {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--deep);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.final-cta-title {
+  font-family: var(--ff-display);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--deep);
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+.final-cta-title em {
+  font-style: italic;
+  color: var(--jungle);
+}
+
+.final-cta-body {
+  font-size: 17px;
+  color: var(--deep);
+  opacity: 0.85;
+  line-height: 1.65;
+  max-width: 480px;
+  font-weight: 300;
+}
+
+.final-cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.btn-dark {
+  background: var(--deep);
+  color: var(--cream);
+  padding: 20px 32px;
+  border: none;
+  border-radius: 100px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s;
+  box-shadow: 0 10px 30px rgba(10, 31, 19, 0.3);
+}
+
+.btn-dark:hover {
+  background: var(--jungle);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(10, 31, 19, 0.4);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--deep);
+  padding: 20px 32px;
+  border: 1.5px solid var(--deep);
+  border-radius: 100px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.btn-outline-dark:hover { background: var(--deep); color: var(--cream); }
+
+.cta-microcopy {
+  font-size: 12px;
+  color: var(--deep);
+  opacity: 0.7;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* FOOTER */
+footer {
+  background: var(--deep);
+  padding: 72px 48px 32px;
+  color: var(--leaf-pale);
+  border-top: 1px solid rgba(107, 155, 107, 0.15);
+}
+
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 56px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(107, 155, 107, 0.15);
+}
+
+.footer-brand {
+  font-family: var(--ff-display);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+}
+
+.footer-brand em { font-style: italic; }
+
+.footer-tagline {
+  font-size: 14px;
+  color: var(--leaf-pale);
+  line-height: 1.6;
+  max-width: 320px;
+  font-weight: 300;
+}
+
+.footer-col h5 {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-warm);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li { margin-bottom: 12px; }
+
+.footer-col a {
+  font-size: 14px;
+  color: var(--leaf-pale);
+  text-decoration: none;
+  font-weight: 300;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--gold-light); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+}
+
+.footer-socials { display: flex; gap: 16px; }
+
+.footer-socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(180, 203, 168, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.footer-socials a:hover { background: var(--gold-warm); }
+
+.footer-socials svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--leaf-pale);
+}
+
+.footer-socials a:hover svg { fill: var(--deep); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content > * { animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-eyebrow { animation-delay: 0.1s; }
+.hero-title { animation-delay: 0.25s; }
+.hero-body { animation-delay: 0.4s; }
+.hero-ctas { animation-delay: 0.55s; }
+.hero-visual { animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  nav { padding: 16px 24px; }
+  .nav-links { gap: 20px; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  .section { padding: 80px 24px; }
+  .hero { padding: 120px 24px 80px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .hero-visual { height: 400px; }
+  .story-layout, .locations-layout, .takeaways-layout, .final-cta-inner, .pricing-layout { grid-template-columns: 1fr; gap: 48px; }
+  .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+  .days-grid { grid-template-columns: 1fr; }
+  .pricing-cards { grid-template-columns: 1fr; }
+  .forwho-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .trust-strip { gap: 24px; padding: 20px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="kinnsoul-home.html" class="nav-logo">
+    <img src="kinnsoul-logo.png" alt="KinnSoul logo" class="nav-logo-img">
+    <span class="nav-logo-text">KinnSoul</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#story">The journey</a></li>
+    <li><a href="#itinerary">Itinerary</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#pricing" class="nav-cta">Reserve place</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <svg class="leaf-decoration hero-leaf-1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 20 Q130 40 140 80 Q150 120 120 160 Q100 180 80 160 Q50 120 60 80 Q70 40 100 20 Z M100 20 L100 180" fill="none" stroke="#6B9B6B" stroke-width="2"/>
+    <path d="M100 50 L75 70 M100 80 L70 100 M100 110 L73 130 M100 50 L125 70 M100 80 L130 100 M100 110 L127 130" stroke="#6B9B6B" stroke-width="1.5" fill="none"/>
+  </svg>
+  <svg class="leaf-decoration hero-leaf-2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 100 Q60 70 100 60 Q140 50 170 90 Q180 120 150 140 Q110 160 70 150 Q30 130 40 100 Z" fill="none" stroke="#6B9B6B" stroke-width="2"/>
+    <path d="M60 100 L90 90 M80 120 L110 105 M100 130 L130 115 M140 110 L155 100" stroke="#6B9B6B" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-ornament"></div>
+        <span>A 3-day Thai wellness retreat</span>
+      </div>
+      <h1 class="hero-title">Slow down.<br>Return to <em>yourself.</em></h1>
+      <p class="hero-body">Deep in the lush countryside — a gentle immersion into Thai herbal wisdom, food as medicine, and the kind of stillness that finally lets you rest.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn-primary">
+          Reserve your place
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#story" class="btn-ghost-light">Discover the journey</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 56 56"><path d="M28 8 Q38 16 42 28 Q46 42 32 48 Q28 50 24 48 Q10 42 14 28 Q18 16 28 8 Z M28 8 L28 48 M28 20 L20 24 M28 28 L18 32 M28 20 L36 24 M28 28 L38 32"/></svg>
+          </div>
+          <div class="hero-card-label">Hero imagery placeholder</div>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-dots">
+          <div class="hero-badge-dot"></div>
+          <div class="hero-badge-dot"></div>
+          <div class="hero-badge-dot"></div>
+        </div>
+        <div class="hero-badge-text">
+          <strong>12 guests only</strong>
+          Intimate by design
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2 L14 8 L20 8 L15 12 L17 18 L12 14 L7 18 L9 12 L4 8 L10 8 Z"/></svg>
+    <span>Northern Thai tradition</span>
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <span>3 restorative days</span>
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2 C8 6 6 10 6 14 C6 18 8 22 12 22 C16 22 18 18 18 14 C18 10 16 6 12 2 Z"/></svg>
+    <span>Fresh herbal medicine</span>
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+    <span>Food as medicine</span>
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="3"/><path d="M6 21v-2 a6 6 0 0 1 12 0 v2"/></svg>
+    <span>Expert-led workshops</span>
+  </div>
+</div>
+
+<section class="section story-section" id="story">
+  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 20 Q130 40 140 80 Q150 120 120 160 Q100 180 80 160 Q50 120 60 80 Q70 40 100 20 Z" fill="none" stroke="#3B6B48" stroke-width="2"/>
+    <path d="M100 20 L100 180 M100 60 L80 75 M100 80 L75 95 M100 100 L73 115 M100 120 L77 130 M100 60 L120 75 M100 80 L125 95 M100 100 L127 115 M100 120 L123 130" stroke="#3B6B48" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <div class="section-inner">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>The KinnSoul philosophy</span>
+    </div>
+    <h2 class="section-title">A gentle reset for body,<br>mind & <em>soul.</em></h2>
+
+    <div class="story-layout">
+      <div class="story-text">
+        <p>Step away from the noise of everyday life and into a space of calm, nourishment, and reconnection. The KinnSoul Mini Retreat is a thoughtfully curated 3-day immersion inspired by the healing traditions of Northern Thailand.</p>
+        <p>Over three days, you'll cook food that heals, learn Thai herbal medicine you can use for life, move gently, and rest more deeply than you have in months. It's a taster of the full KinnSoul journey — powerful, accessible, and designed for modern life.</p>
+        <blockquote class="story-quote">At KinnSoul, we believe true wellbeing comes from living in harmony with nature, food, and self-awareness.</blockquote>
+        <p>This isn't a holiday. It's a recalibration.</p>
+      </div>
+
+      <div class="story-visual">
+        <div class="story-image-main">
+          <div class="story-image-label">Lifestyle imagery<br>— add photo here —</div>
+        </div>
+        <div class="story-image-accent">
+          <div class="story-image-label">Detail shot<br>— add photo —</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pillars-section">
+  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 100 Q60 70 100 60 Q140 50 170 90 Q180 120 150 140 Q110 160 70 150 Q30 130 40 100 Z" fill="none" stroke="#3B6B48" stroke-width="2"/>
+  </svg>
+
+  <div class="section-inner">
+    <div class="pillars-header">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span>What makes this different</span>
+      </div>
+      <h2 class="section-title">Thai healing wisdom,<br><em>brought to your doorstep.</em></h2>
+      <p class="section-intro" style="margin: 0 auto">Not a generic spa weekend. Every element is drawn from Northern Thai traditions — practical, ancient, and designed to travel home with you.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-num">01</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 44 44"><path d="M22 6 Q30 12 32 22 Q34 32 24 38 Q22 39 20 38 Q10 32 12 22 Q14 12 22 6 Z M22 6 L22 38 M22 14 L16 18 M22 22 L14 26 M22 14 L28 18 M22 22 L30 26"/></svg>
+        </div>
+        <h3 class="pillar-title">Thai herbal wisdom</h3>
+        <p class="pillar-desc">Ancient remedies for digestion, sleep, and daily balance — taught hands-on.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">02</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 44 44"><path d="M22 8v7M14 15h16M12 22h20M14 30h16M18 37h8"/></svg>
+        </div>
+        <h3 class="pillar-title">Food as medicine</h3>
+        <p class="pillar-desc">Cook and eat Thai dishes designed to heal gently from within.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">03</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 44 44"><circle cx="22" cy="14" r="6"/><path d="M10 36 v-4 a12 12 0 0 1 24 0 v4"/><path d="M22 26 v10"/></svg>
+        </div>
+        <h3 class="pillar-title">Mind-body rest</h3>
+        <p class="pillar-desc">Gentle yoga, breathwork, and nervous-system-deep restoration.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">04</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 44 44"><rect x="10" y="14" width="24" height="20" rx="2"/><path d="M15 34v4M29 34v4M10 20h24"/></svg>
+        </div>
+        <h3 class="pillar-title">Hands-on creation</h3>
+        <p class="pillar-desc">Blend your own teas, compresses, and herbal rituals to take home.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">05</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="14"/><path d="M22 12v10l6 4"/></svg>
+        </div>
+        <h3 class="pillar-title">Holistic approach</h3>
+        <p class="pillar-desc">Body, mind, and emotional wellbeing — held together, as one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section itinerary-section" id="itinerary">
+  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 20 Q130 40 140 80 Q150 120 120 160 Q100 180 80 160 Q50 120 60 80 Q70 40 100 20 Z M100 20 L100 180" fill="none" stroke="#6B9B6B" stroke-width="2"/>
+  </svg>
+
+  <div class="section-inner">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Your journey</span>
+    </div>
+    <h2 class="section-title">Three days that change<br>how you <em>feel — and live.</em></h2>
+    <p class="section-intro">A gentle unfolding. Each day is designed to move you from arrival, through deep immersion, to integration — so the experience comes home with you.</p>
+
+    <div class="days-grid">
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-number-large">01</div>
+          <div class="day-eyebrow">Day one</div>
+          <h3 class="day-title">Arrival<br>& grounding</h3>
+          <div class="day-theme">Arrive, exhale, begin to slow</div>
+        </div>
+        <div class="day-body">
+          <div class="day-item">
+            <span class="day-time">3 pm</span>
+            <span class="day-activity">Welcome herbal tea & light nourishment</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">4 pm</span>
+            <span class="day-activity">Grounding ritual & gentle movement</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">5 pm</span>
+            <span class="day-activity">Introduction to Thai wellness philosophy</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">7 pm</span>
+            <span class="day-activity">Nourishing Thai dinner together</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">9 pm</span>
+            <span class="day-activity">Yoga nidra & guided deep rest</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-number-large">02</div>
+          <div class="day-eyebrow">Day two</div>
+          <h3 class="day-title">Nourish<br>& awaken</h3>
+          <div class="day-theme">Immerse in healing & herbal tradition</div>
+        </div>
+        <div class="day-body">
+          <div class="day-item">
+            <span class="day-time">7 am</span>
+            <span class="day-activity">Morning yoga & breathwork</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">9 am</span>
+            <span class="day-activity">Thai wellness breakfast</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">10 am</span>
+            <span class="day-activity">Workshop — Thai herbs for everyday health</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">12 pm</span>
+            <span class="day-activity">Hands-on Thai cooking class & lunch</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">3 pm</span>
+            <span class="day-activity">Herbal remedies — teas, compress & infusions</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">7 pm</span>
+            <span class="day-activity">Shared dinner & reflection circle</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-number-large">03</div>
+          <div class="day-eyebrow">Day three</div>
+          <h3 class="day-title">Integrate<br>& return</h3>
+          <div class="day-theme">Take the experience home with you</div>
+        </div>
+        <div class="day-body">
+          <div class="day-item">
+            <span class="day-time">7 am</span>
+            <span class="day-activity">Morning meditation or mindful movement</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">9 am</span>
+            <span class="day-activity">Nourishing breakfast together</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">10 am</span>
+            <span class="day-activity">Workshop — simple daily rituals for balance</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">12 pm</span>
+            <span class="day-activity">Closing circle & intention setting</span>
+          </div>
+          <div class="day-item">
+            <span class="day-time">1 pm</span>
+            <span class="day-activity">Take-home herbal kit, recipes & departure</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing-section" id="pricing">
+  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 20 Q130 40 140 80 Q150 120 120 160 Q100 180 80 160 Q50 120 60 80 Q70 40 100 20 Z" fill="none" stroke="#3B6B48" stroke-width="2"/>
+  </svg>
+
+  <div class="section-inner">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Investment</span>
+    </div>
+    <h2 class="section-title">Choose your<br><em>experience.</em></h2>
+    <p class="section-intro">Every price is fully inclusive — accommodation, all meals, workshops, and materials. Early bird rates are available while spaces remain.</p>
+
+    <div class="pricing-layout">
+      <div class="pricing-cards">
+        <div class="price-card featured">
+          <div class="price-badge">Most popular</div>
+          <div class="price-type">Shared room</div>
+          <div class="price-amount-row">
+            <span class="price-amount">£495</span>
+            <span class="price-was">£545</span>
+          </div>
+          <div class="price-note">per person · early bird pricing</div>
+          <ul class="price-features">
+            <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Twin/shared accommodation</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>All meals — breakfast, lunch & dinner</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>All workshops & materials included</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Take-home herbal kit</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Recipe cards & wellness guide</li>
+          </ul>
+          <button class="btn-book">Book shared — £495</button>
+        </div>
+
+        <div class="price-card">
+          <div class="price-type">Private room</div>
+          <div class="price-amount-row">
+            <span class="price-amount">£645</span>
+            <span class="price-was">£695</span>
+          </div>
+          <div class="price-note">per person · early bird pricing</div>
+          <ul class="price-features">
+            <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Private room & en-suite</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>All meals — breakfast, lunch & dinner</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>All workshops & materials included</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Take-home herbal kit</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Recipe cards & wellness guide</li>
+          </ul>
+          <button class="btn-book">Book private — £645</button>
+        </div>
+      </div>
+
+      <div class="pricing-side">
+        <div class="addons-panel">
+          <div class="addons-header">
+            <div class="addons-title">Optional add-ons</div>
+          </div>
+          <div class="addon-row">
+            <span class="addon-name">Traditional Thai massage (60 min)</span>
+            <span class="addon-price">£60–90</span>
+          </div>
+          <div class="addon-row">
+            <span class="addon-name">1:1 wellness consultation</span>
+            <span class="addon-price">£75</span>
+          </div>
+          <div class="addon-row">
+            <span class="addon-name">Herbal products & blends</span>
+            <span class="addon-price">£15–40</span>
+          </div>
+        </div>
+
+        <div class="intimate-box">
+          <div class="intimate-num">12</div>
+          <div class="intimate-label">Guests only</div>
+          <div class="intimate-text">Every retreat is limited to twelve guests — keeping the experience personal, connected, and deeply nourishing. Once spaces are full, that date closes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section forwho-section">
+  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 100 Q60 70 100 60 Q140 50 170 90 Q180 120 150 140 Q110 160 70 150 Q30 130 40 100 Z" fill="none" stroke="#3B6B48" stroke-width="2"/>
+  </svg>
+
+  <div class="section-inner">
+    <div class="forwho-header">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span>This retreat is for you if...</span>
+      </div>
+      <h2 class="section-title">You recognise yourself<br><em>in these words.</em></h2>
+    </div>
+
+    <div class="forwho-grid">
+      <div class="forwho-item">
+        <div class="forwho-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <span class="forwho-text">You feel tired, overwhelmed, or persistently out of balance</span>
+      </div>
+      <div class="forwho-item">
+        <div class="forwho-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18M12 5l7 7-7 7"/></svg>
+        </div>
+        <span class="forwho-text">You want a meaningful weekend reset — not just a holiday</span>
+      </div>
+      <div class="forwho-item">
+        <div class="forwho-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2 C8 6 6 10 6 14 C6 18 8 22 12 22 C16 22 18 18 18 14 C18 10 16 6 12 2 Z"/></svg>
+        </div>
+        <span class="forwho-text">You're curious about natural healing & Thai herbal remedies</span>
+      </div>
+      <div class="forwho-item">
+        <div class="forwho-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3v4M8 7h8M7 11h10M9 15h6"/></svg>
+        </div>
+        <span class="forwho-text">You love food & want to explore cooking for your wellbeing</span>
+      </div>
+      <div class="forwho-item">
+        <div class="forwho-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <span class="forwho-text">You're considering a longer retreat & want to experience KinnSoul first</span>
+      </div>
+      <div class="forwho-item">
+        <div class="forwho-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 17l-6.5 3.5 2-7L2 9h7z"/></svg>
+        </div>
+        <span class="forwho-text">You crave a genuine community of people on the same journey</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section takeaways-section">
+  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 20 Q130 40 140 80 Q150 120 120 160 Q100 180 80 160 Q50 120 60 80 Q70 40 100 20 Z M100 20 L100 180" fill="none" stroke="#3B6B48" stroke-width="2"/>
+  </svg>
+
+  <div class="section-inner">
+    <div class="takeaways-layout">
+      <div>
+        <div class="section-eyebrow">
+          <div class="section-eyebrow-line"></div>
+          <span>What you'll take home</span>
+        </div>
+        <h2 class="section-title">More than memory.<br>A <em>practice.</em></h2>
+        <p class="section-intro">You don't just leave refreshed — you leave with practical, repeatable rituals and wisdom you can weave into daily life from day one.</p>
+      </div>
+
+      <div class="takeaways-list">
+        <div class="takeaway-item">
+          <div class="takeaway-num">01</div>
+          <div class="takeaway-content">
+            <h4>Simple wellness rituals for daily life</h4>
+            <p>Small, powerful daily practices that take 5 minutes and change how you feel.</p>
+          </div>
+        </div>
+        <div class="takeaway-item">
+          <div class="takeaway-num">02</div>
+          <div class="takeaway-content">
+            <h4>Working knowledge of Thai & local herbs</h4>
+            <p>Learn which herbs address which concerns — and how to prepare them at home.</p>
+          </div>
+        </div>
+        <div class="takeaway-item">
+          <div class="takeaway-num">03</div>
+          <div class="takeaway-content">
+            <h4>Confidence to cook food that heals</h4>
+            <p>Nourishing Thai recipes designed for real life — simple, delicious, restorative.</p>
+          </div>
+        </div>
+        <div class="takeaway-item">
+          <div class="takeaway-num">04</div>
+          <div class="takeaway-content">
+            <h4>A renewed sense of calm, clarity & energy</h4>
+            <p>The feeling itself — settled, rested, reconnected to who you actually are.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section locations-section" id="locations">
+  <div class="section-inner">
+    <div class="locations-layout">
+      <div>
+        <div class="section-eyebrow">
+          <div class="section-eyebrow-line"></div>
+          <span>Where we gather</span>
+        </div>
+        <h2 class="section-title">Peaceful settings<br><em>across UK & Europe.</em></h2>
+        <p class="section-intro">Each venue is chosen for its quiet, nurturing environment — so you can fully unwind and let the experience do its work.</p>
+
+        <div class="location-chips">
+          <span class="chip">Croyde Upcott Farm, Devon</span>
+          <span class="chip">Hunter's Inn, Exmoor</span>
+          <span class="chip">Teignmouth, South Devon</span>
+          <span class="chip">Roseland &amp; Falmouth</span>
+          <span class="chip">Reading / Berkshire</span>
+          <span class="chip">Ireland</span>
+          <span class="chip">Azores, Portugal</span>
+          <span class="chip">Florence, Italy</span>
+        </div>
+      </div>
+
+      <div class="locations-visual">
+        <div class="location-card-main">
+          <div class="location-card-content">
+            <span class="location-tag">Featured · Spring 2026</span>
+            <h3 class="location-card-title">Croyde Upcott Farm<br>— North Devon —</h3>
+            <p class="location-card-sub">A peaceful countryside estate, perfectly suited for intimate gatherings and deep rest.</p>
+          </div>
+        </div>
+        <div class="location-card-accent">
+          <div class="location-accent-label">Retreats per year</div>
+          <div class="location-accent-number">6+</div>
+          <div class="location-accent-text">Across seasons, each with its own character.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-section">
+  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 20 Q130 40 140 80 Q150 120 120 160 Q100 180 80 160 Q50 120 60 80 Q70 40 100 20 Z" fill="none" stroke="#6B9B6B" stroke-width="2"/>
+  </svg>
+  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 100 Q60 70 100 60 Q140 50 170 90 Q180 120 150 140 Q110 160 70 150 Q30 130 40 100 Z" fill="none" stroke="#6B9B6B" stroke-width="2"/>
+  </svg>
+
+  <div class="testimonial-inner">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">I came feeling exhausted and disconnected. I left with a whole new relationship to food, rest, and my own body. The herbal workshop alone was worth the <em>entire trip.</em></p>
+    <div class="quote-author">
+      <div class="quote-author-dot"></div>
+      <span class="quote-author-name">Sarah M. · London</span>
+      <div class="quote-author-dot"></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta-section">
+  <svg class="leaf-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 20 Q130 40 140 80 Q150 120 120 160 Q100 180 80 160 Q50 120 60 80 Q70 40 100 20 Z M100 20 L100 180 M100 60 L80 75 M100 80 L75 95 M100 60 L120 75 M100 80 L125 95" fill="none" stroke="#0A1F13" stroke-width="2"/>
+  </svg>
+
+  <div class="final-cta-inner">
+    <div>
+      <div class="final-cta-eyebrow">
+        <div class="final-cta-eyebrow-line"></div>
+        <span>Limited spaces · Early bird open</span>
+      </div>
+      <h2 class="final-cta-title">Only 12 spaces.<br><em>Then the door closes.</em></h2>
+      <p class="final-cta-body">Each retreat fills quickly once announced. Reserve your place now to lock in early bird pricing and secure the date that works for you.</p>
+    </div>
+    <div class="final-cta-buttons">
+      <a href="#" class="btn-dark">
+        Reserve your place now
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#" class="btn-outline-dark">Ask a question first</a>
+      <span class="cta-microcopy">Secure payment · Full refund 30 days before retreat</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Kinn<em>Soul</em></div>
+        <p class="footer-tagline">A 3-day Thai wellness retreat inspired by Northern Thailand's healing traditions — designed for modern life.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#story">The philosophy</a></li>
+          <li><a href="#itinerary">The itinerary</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#locations">Locations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Join waitlist</a></li>
+          <li><a href="#">Gift a retreat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Info</h5>
+        <ul>
+          <li><a href="#">Terms & conditions</a></li>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Cancellation</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 KinnSoul. All rights reserved. Crafted with care in the UK.</span>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.332.014 7.052.072 2.695.272.273 2.69.073 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.332 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M12 12.713l-11.985-9.713h23.971l-11.986 9.713zm-5.425-1.822l-6.575-5.329v12.501l6.575-7.172zm10.85 0l6.575 7.172v-12.501l-6.575 5.329zm-1.557 1.261l-3.868 3.135-3.868-3.135-8.11 8.848h23.956l-8.11-8.848z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
