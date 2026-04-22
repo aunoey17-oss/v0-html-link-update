@@ -899,6 +899,177 @@ nav {
   color: var(--sand);
 }
 
+/* ── GALLERY ── */
+.gallery-section {
+  background: var(--charcoal);
+  overflow: hidden;
+}
+
+.gallery-carousel-wrapper {
+  position: relative;
+  margin-top: 48px;
+}
+
+.gallery-carousel {
+  display: flex;
+  gap: 16px;
+  animation: galleryScroll 60s linear infinite;
+  width: max-content;
+}
+
+.gallery-carousel:hover {
+  animation-play-state: paused;
+}
+
+@keyframes galleryScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.gallery-item {
+  flex-shrink: 0;
+  width: 320px;
+  height: 240px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+}
+
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 10001;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 10001;
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-family: var(--ff-body);
+}
+
+@media (max-width: 768px) {
+  .gallery-item {
+    width: 280px;
+    height: 200px;
+  }
+  .lightbox-nav {
+    width: 44px;
+    height: 44px;
+  }
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
+}
+
 /* ── TESTIMONIALS ── */
 .testimonials-section { background: var(--cream-warm); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
 
@@ -1384,6 +1555,7 @@ footer {
       </ul>
     </li>
     <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#gallery">Gallery</a></li>
     <li><a href="#testimonials">Voices</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#programs" class="nav-cta">Book a retreat</a></li>
@@ -1664,6 +1836,149 @@ footer {
   </div>
 </section>
 
+<!-- GALLERY -->
+<section class="section gallery-section" id="gallery">
+  <div class="section-inner">
+    <div class="section-tag">
+      <div class="section-tag-line"></div>
+      <span>Gallery</span>
+    </div>
+    <h2 class="section-heading">Moments of <em>connection and discovery</em></h2>
+    <p class="section-intro">A glimpse into the experiences, landscapes, and culinary creations that await you on a KinnSoul retreat.</p>
+    
+    <div class="gallery-carousel-wrapper">
+      <div class="gallery-carousel" id="galleryCarousel">
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_49_08%20PM-2ilmeSN5f4fkX84TvtJ6ucxMDtkaLq.png" alt="Group workshop under traditional Thai pavilion with colorful flowers" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(1)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_35_51%20PM-cxlxtIxB3HICiN22kdeebf7hUM2HrT.png" alt="Traditional Thai tea ceremony in a lush garden setting" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(2)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_0460.JPG-26hiVzZjSL2Epk3J7R12prWU1u9MXP.jpeg" alt="Colorful Thai noodle bowl with edible flowers on banana leaf" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(3)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_27%20PM-jljrePCWIJZiveXUOpiBQD5zhBPX5s.png" alt="Visitors meeting elephants at ethical sanctuary" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(4)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_09_33%20PM-1j2eJbprd2uDZtBMHw6zUshyIdkwAn.png" alt="Mountain view workspace overlooking rice fields" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(5)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_46%20PM-x4vUtWcYahcYOfUZLsutkvL5XC53m2.png" alt="Beautifully set Thai dining table with coconuts and flowers" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(6)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_23%20PM-fGUGHCpVkCS0KRvy9uxx2QqhCVH1EL.png" alt="Traditional Thai festival parade with colorful decorations" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(7)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/81bd32a44ae8d43bea24146aed5285fc-c4urwzhoHQScE5CHPJkieAQtnrOuum.jpg" alt="Gourmet quinoa avocado dish with citrus garnish" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(8)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_30_59%20PM-Zb0eGdWU18O7wlgZ5Q0wN5O3ZcZDIw.png" alt="Woman enjoying traditional Thai tea service in garden" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(9)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_50%20PM-D8XT7RsLNLSM4xn8yOVV6CzQ0MHQTX.png" alt="Natural forest stream with rocks in Chiang Mai" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(10)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_52_39%20PM-gQHFzmr5M4a5f6jRihVSUDXWEzwRgr.png" alt="Thai temple at sunset with ornate Naga sculptures" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(11)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20241103_155610-C2uycqIeyzY3kCle3eyRrPksVxkOv2.jpg" alt="Cultural exchange teaching local children" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(12)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_18%20PM-tSWKJEfwuCRi2K26zXBOmHORvLTlFw.png" alt="Traditional cooking over open fire with banana leaves" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(13)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_34_33%20PM-75oQvMeL7crzfqhZi5tW4QnTJrHrPQ.png" alt="Outdoor mountain dining with forest views" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(14)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_22%20PM-oLS7889LKTK58y9k9NUS5HbjTnnzym.png" alt="Traditional Thai food offering ceremony" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(15)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_40%20PM-N4jPuFObAAqM7EQlhhEWnC6wWRyalk.png" alt="Yoga class in studio overlooking tropical gardens" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(16)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251226_084437-wmR5GccCsSeA6XjzY28Mv0q6FyT67N.jpg" alt="Fresh orange slices with edible flowers dessert" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(17)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_59%20PM-NME6ueh7DNE66oqORyFfbsTG6HObOl.png" alt="Traditional Thai textile weaving workshop with colorful yarns" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(18)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_20%20PM-hSW3baRShlnmpdpIdYxfECxWZM1gDw.png" alt="Thai herb sticky rice with fresh vegetables" loading="lazy">
+        </div>
+        <!-- Duplicate for infinite scroll -->
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_49_08%20PM-2ilmeSN5f4fkX84TvtJ6ucxMDtkaLq.png" alt="Group workshop under traditional Thai pavilion with colorful flowers" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(1)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_35_51%20PM-cxlxtIxB3HICiN22kdeebf7hUM2HrT.png" alt="Traditional Thai tea ceremony in a lush garden setting" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(2)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_0460.JPG-26hiVzZjSL2Epk3J7R12prWU1u9MXP.jpeg" alt="Colorful Thai noodle bowl with edible flowers on banana leaf" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(3)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_27%20PM-jljrePCWIJZiveXUOpiBQD5zhBPX5s.png" alt="Visitors meeting elephants at ethical sanctuary" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(4)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_09_33%20PM-1j2eJbprd2uDZtBMHw6zUshyIdkwAn.png" alt="Mountain view workspace overlooking rice fields" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(5)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_46%20PM-x4vUtWcYahcYOfUZLsutkvL5XC53m2.png" alt="Beautifully set Thai dining table with coconuts and flowers" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(6)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_23%20PM-fGUGHCpVkCS0KRvy9uxx2QqhCVH1EL.png" alt="Traditional Thai festival parade with colorful decorations" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(7)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/81bd32a44ae8d43bea24146aed5285fc-c4urwzhoHQScE5CHPJkieAQtnrOuum.jpg" alt="Gourmet quinoa avocado dish with citrus garnish" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(8)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_30_59%20PM-Zb0eGdWU18O7wlgZ5Q0wN5O3ZcZDIw.png" alt="Woman enjoying traditional Thai tea service in garden" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(9)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_50%20PM-D8XT7RsLNLSM4xn8yOVV6CzQ0MHQTX.png" alt="Natural forest stream with rocks in Chiang Mai" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(10)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_52_39%20PM-gQHFzmr5M4a5f6jRihVSUDXWEzwRgr.png" alt="Thai temple at sunset with ornate Naga sculptures" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(11)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20241103_155610-C2uycqIeyzY3kCle3eyRrPksVxkOv2.jpg" alt="Cultural exchange teaching local children" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(12)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_18%20PM-tSWKJEfwuCRi2K26zXBOmHORvLTlFw.png" alt="Traditional cooking over open fire with banana leaves" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(13)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_34_33%20PM-75oQvMeL7crzfqhZi5tW4QnTJrHrPQ.png" alt="Outdoor mountain dining with forest views" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(14)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_22%20PM-oLS7889LKTK58y9k9NUS5HbjTnnzym.png" alt="Traditional Thai food offering ceremony" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(15)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_40%20PM-N4jPuFObAAqM7EQlhhEWnC6wWRyalk.png" alt="Yoga class in studio overlooking tropical gardens" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(16)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251226_084437-wmR5GccCsSeA6XjzY28Mv0q6FyT67N.jpg" alt="Fresh orange slices with edible flowers dessert" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(17)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_59%20PM-NME6ueh7DNE66oqORyFfbsTG6HObOl.png" alt="Traditional Thai textile weaving workshop with colorful yarns" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(18)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_20%20PM-hSW3baRShlnmpdpIdYxfECxWZM1gDw.png" alt="Thai herb sticky rice with fresh vegetables" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">&#10094;</button>
+  <div class="lightbox-content">
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  </div>
+  <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">&#10095;</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
 <!-- TESTIMONIALS -->
 <section class="section testimonials-section" id="testimonials">
   <div class="section-inner">
@@ -1902,6 +2217,76 @@ cForm.addEventListener('submit', (e) => {
   cStatus.style.color = '#3D8C5A';
   cStatus.textContent = 'Message sent — we will be in touch within 48 hours.';
   cForm.reset();
+});
+
+// Gallery Lightbox
+const galleryImages = [
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_49_08%20PM-2ilmeSN5f4fkX84TvtJ6ucxMDtkaLq.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_35_51%20PM-cxlxtIxB3HICiN22kdeebf7hUM2HrT.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_0460.JPG-26hiVzZjSL2Epk3J7R12prWU1u9MXP.jpeg',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_27%20PM-jljrePCWIJZiveXUOpiBQD5zhBPX5s.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_09_33%20PM-1j2eJbprd2uDZtBMHw6zUshyIdkwAn.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_46%20PM-x4vUtWcYahcYOfUZLsutkvL5XC53m2.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_23%20PM-fGUGHCpVkCS0KRvy9uxx2QqhCVH1EL.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/81bd32a44ae8d43bea24146aed5285fc-c4urwzhoHQScE5CHPJkieAQtnrOuum.jpg',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_30_59%20PM-Zb0eGdWU18O7wlgZ5Q0wN5O3ZcZDIw.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_50%20PM-D8XT7RsLNLSM4xn8yOVV6CzQ0MHQTX.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_52_39%20PM-gQHFzmr5M4a5f6jRihVSUDXWEzwRgr.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20241103_155610-C2uycqIeyzY3kCle3eyRrPksVxkOv2.jpg',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_18%20PM-tSWKJEfwuCRi2K26zXBOmHORvLTlFw.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_34_33%20PM-75oQvMeL7crzfqhZi5tW4QnTJrHrPQ.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_22%20PM-oLS7889LKTK58y9k9NUS5HbjTnnzym.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_40%20PM-N4jPuFObAAqM7EQlhhEWnC6wWRyalk.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251226_084437-wmR5GccCsSeA6XjzY28Mv0q6FyT67N.jpg',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_59%20PM-NME6ueh7DNE66oqORyFfbsTG6HObOl.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_20%20PM-hSW3baRShlnmpdpIdYxfECxWZM1gDw.png'
+];
+
+let currentImageIndex = 0;
+
+function openLightbox(index) {
+  currentImageIndex = index;
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const counter = document.getElementById('lightboxCounter');
+  
+  lightboxImg.src = galleryImages[index];
+  counter.textContent = `${index + 1} / ${galleryImages.length}`;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function navigateLightbox(direction) {
+  currentImageIndex += direction;
+  if (currentImageIndex < 0) currentImageIndex = galleryImages.length - 1;
+  if (currentImageIndex >= galleryImages.length) currentImageIndex = 0;
+  
+  const lightboxImg = document.getElementById('lightboxImg');
+  const counter = document.getElementById('lightboxCounter');
+  
+  lightboxImg.src = galleryImages[currentImageIndex];
+  counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+}
+
+// Keyboard navigation for lightbox
+document.addEventListener('keydown', (e) => {
+  const lightbox = document.getElementById('lightbox');
+  if (!lightbox.classList.contains('active')) return;
+  
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navigateLightbox(-1);
+  if (e.key === 'ArrowRight') navigateLightbox(1);
+});
+
+// Close lightbox on background click
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target.id === 'lightbox') closeLightbox();
 });
 </script>
 
