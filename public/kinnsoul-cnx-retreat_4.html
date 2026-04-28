@@ -151,7 +151,11 @@
   .menu-toggle { display: none; background: none; border: none; color: var(--gold-light); font-size: 1.4rem; cursor: pointer; }
 
   @media (max-width: 840px) {
-    .nav-links { display: none; }
+    .nav-links { display: none; position: absolute; left: 0; right: 0; top: 60px; flex-direction: column; background: var(--jungle); border-bottom: 1px solid rgba(232, 220, 196, 0.12); padding: 16px 24px; gap: 16px; }
+    .nav-links.open { display: flex; }
+    .nav-links::before { content: "← Back to Home"; display: block; color: var(--sand); font-size: 13px; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 1px solid rgba(232, 220, 196, 0.12); cursor: pointer; }
+    .nav-links::before:hover { color: var(--gold-light); }
+    .nav-links a { color: var(--sand); }
     .menu-toggle { display: block; }
     .logo img { height: 38px; }
     .logo { font-size: 20px; }
@@ -1371,14 +1375,6 @@
       <img src="logo-new.png" alt="KinnSoul logo">
     </a>
     <div class="nav-links">
-      <a href="kinnsoul-home.html">← Back to Home</a>
-      <li style="position: relative;">
-        <a href="#" class="nav-dropdown-toggle">Retreats</a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="kinnsoul-cnx-retreat_4.html">Chiang Mai Retreat</a></li>
-          <li><a href="kinnsoulmini-landing_2.html">Mini Program (UK)</a></li>
-        </ul>
-      </li>
       <a href="#journey">The Journey</a>
       <a href="#experience">Experience</a>
       <a href="#included">Included</a>
@@ -2221,6 +2217,13 @@
       link.addEventListener('click', function() {
         navLinks.classList.remove('open');
       });
+    });
+    
+    // Back to Home click handler for ::before pseudo-element
+    navLinks.addEventListener('click', function(e) {
+      if (window.innerWidth <= 840 && e.offsetY < 50) {
+        window.location.href = 'kinnsoul-home.html';
+      }
     });
   }
 </script>
