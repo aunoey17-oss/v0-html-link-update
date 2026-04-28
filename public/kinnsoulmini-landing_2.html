@@ -36,7 +36,7 @@
   --ff-display: 'Playfair Display', serif;
   --ff-body: 'Jost', sans-serif;
 
-  --deep: #2B241D;
+  --deep: #1A4228;
   --moss: #3D8C5A;
   --fern: #C2DEC8;
   --palm-mist: #F5EDDD;
@@ -72,7 +72,7 @@ nav {
   left: 0;
   right: 0;
   z-index: 100;
-  background: var(--charcoal);
+  background: var(--jungle);
   border-bottom: 1px solid rgba(232, 220, 196, 0.12);
   padding: 12px 48px;
   display: flex;
@@ -121,6 +121,15 @@ nav {
 }
 
 .nav-links a:hover { color: var(--gold-light); }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--gold-light);
+  cursor: pointer;
+  font-size: 24px;
+}
 
 .nav-cta {
   background: var(--gold-warm);
@@ -375,7 +384,7 @@ nav {
 }
 
 .hero-badge-dot:first-child { margin-left: 0; }
-.hero-badge-dot:nth-child(2) { background: var(--terracotta); }
+.hero-badge-dot:nth-child(2) { background: var(--leaf); }
 .hero-badge-dot:nth-child(3) { background: var(--gold-warm); }
 
 .hero-badge-text {
@@ -2049,7 +2058,15 @@ body {
   .nav-logo { gap: 8px; }
   .nav-logo-img { height: 32px; }
   .nav-logo-text { font-size: 18px; }
-  .section { padding: 48px 24px; }
+  .nav-toggle { display: block; }
+  .nav-toggle::before { content: "☰"; }
+  .nav-links { display: none; position: absolute; left: 0; right: 0; top: 56px; flex-direction: column; padding: 16px 24px; background: var(--jungle); border-bottom: 1px solid rgba(232, 220, 196, 0.12); gap: 16px; list-style: none; }
+  .nav-links.open { display: flex; }
+  .nav-links::before { content: "← Back to Home"; display: block; color: var(--sand); font-size: 13px; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 1px solid rgba(232, 220, 196, 0.12); cursor: pointer; transition: color 0.3s; }
+  .nav-links::before:hover { color: var(--gold-light); }
+  .nav-links a { display: block; color: var(--sand); text-decoration: none; }
+  .nav-links a.nav-cta { display: block; margin-top: 12px; padding: 12px 0; border-top: 1px solid rgba(232, 220, 196, 0.12); }
+  .nav-links a.nav-cta { display: none; }
   .hero { padding: 100px 24px 60px; }
   .hero-title { font-size: clamp(28px, 7vw, 40px); line-height: 1.1; }
   .hero-body { font-size: 15px; line-height: 1.7; max-width: 100%; }
@@ -2100,10 +2117,10 @@ body {
 
 <nav>
   <a href="kinnsoul-home.html" class="nav-logo">
-    <img src="logo.png" alt="KinnSoul logo" class="nav-logo-img">
-    <span class="nav-logo-text">KinnSoul</span>
+    <img src="logo-new.png" alt="KinnSoul logo" class="nav-logo-img">
   </a>
-  <ul class="nav-links">
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"></button>
+  <ul class="nav-links" id="navLinks">
 <li><a href="#story">The journey</a></li>
 <li><a href="#itinerary">Itinerary</a></li>
 <li><a href="#gallery">Gallery</a></li>
@@ -2763,6 +2780,28 @@ document.getElementById('miniLightbox').addEventListener('click', (e) => {
 document.querySelector('.hero-card')?.addEventListener('click', () => openMiniLightbox(5));
 document.querySelector('.story-image-main')?.addEventListener('click', () => openMiniLightbox(6));
 document.querySelector('.story-image-accent')?.addEventListener('click', () => openMiniLightbox(7));
+</script>
+
+<script>
+document.getElementById('navToggle').addEventListener('click', function() {
+  const navLinks = document.getElementById('navLinks');
+  navLinks.classList.toggle('open');
+});
+
+// Close menu when a link is clicked
+document.querySelectorAll('#navLinks a').forEach(link => {
+  link.addEventListener('click', function() {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// Mobile "Back to Home" link from ::before pseudo-element
+document.querySelector('.nav-links')?.addEventListener('click', function(e) {
+  if (window.innerWidth <= 768 && e.target === e.currentTarget) {
+    // Click on the ::before pseudo-element area
+    window.location.href = 'kinnsoul-home.html';
+  }
+});
 </script>
 
 </body>
