@@ -2049,6 +2049,9 @@ body {
   .nav-logo { gap: 8px; }
   .nav-logo-img { height: 32px; }
   .nav-logo-text { font-size: 18px; }
+  .nav-toggle { display: block; }
+  .nav-links { display: none; position: absolute; left: 0; right: 0; top: 56px; flex-direction: column; padding: 16px 24px; background: var(--jungle); border-bottom: 1px solid rgba(232, 220, 196, 0.12); gap: 16px; list-style: none; }
+  .nav-links.open { display: flex; }
   .section { padding: 48px 24px; }
   .hero { padding: 100px 24px 60px; }
   .hero-title { font-size: clamp(28px, 7vw, 40px); line-height: 1.1; }
@@ -2100,10 +2103,11 @@ body {
 
 <nav>
   <a href="kinnsoul-home.html" class="nav-logo">
-    <img src="logo.png" alt="KinnSoul logo" class="nav-logo-img">
-    <span class="nav-logo-text">KinnSoul</span>
+    <img src="logo-new.png" alt="KinnSoul logo" class="nav-logo-img">
   </a>
-  <ul class="nav-links">
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="kinnsoul-home.html">← Back to Home</a></li>
 <li><a href="#story">The journey</a></li>
 <li><a href="#itinerary">Itinerary</a></li>
 <li><a href="#gallery">Gallery</a></li>
@@ -2763,6 +2767,20 @@ document.getElementById('miniLightbox').addEventListener('click', (e) => {
 document.querySelector('.hero-card')?.addEventListener('click', () => openMiniLightbox(5));
 document.querySelector('.story-image-main')?.addEventListener('click', () => openMiniLightbox(6));
 document.querySelector('.story-image-accent')?.addEventListener('click', () => openMiniLightbox(7));
+</script>
+
+<script>
+document.getElementById('navToggle').addEventListener('click', function() {
+  const navLinks = document.getElementById('navLinks');
+  navLinks.classList.toggle('open');
+});
+
+// Close menu when a link is clicked
+document.querySelectorAll('#navLinks a').forEach(link => {
+  link.addEventListener('click', function() {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
 </script>
 
 </body>
