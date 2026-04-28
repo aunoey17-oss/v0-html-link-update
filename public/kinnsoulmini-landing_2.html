@@ -122,6 +122,15 @@ nav {
 
 .nav-links a:hover { color: var(--gold-light); }
 
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--gold-light);
+  cursor: pointer;
+  font-size: 24px;
+}
+
 .nav-cta {
   background: var(--gold-warm);
   color: var(--deep) !important;
@@ -2050,11 +2059,13 @@ body {
   .nav-logo-img { height: 32px; }
   .nav-logo-text { font-size: 18px; }
   .nav-toggle { display: block; }
+  .nav-toggle::before { content: "☰"; }
   .nav-links { display: none; position: absolute; left: 0; right: 0; top: 56px; flex-direction: column; padding: 16px 24px; background: var(--jungle); border-bottom: 1px solid rgba(232, 220, 196, 0.12); gap: 16px; list-style: none; }
   .nav-links.open { display: flex; }
   .nav-links::before { content: "← Back to Home"; display: block; color: var(--sand); font-size: 13px; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 1px solid rgba(232, 220, 196, 0.12); cursor: pointer; transition: color 0.3s; }
   .nav-links::before:hover { color: var(--gold-light); }
   .nav-links a { display: block; color: var(--sand); text-decoration: none; }
+  .nav-links a.nav-cta { display: none; }
   .section { padding: 48px 24px; }
   .hero { padding: 100px 24px 60px; }
   .hero-title { font-size: clamp(28px, 7vw, 40px); line-height: 1.1; }
@@ -2108,7 +2119,7 @@ body {
   <a href="kinnsoul-home.html" class="nav-logo">
     <img src="logo-new.png" alt="KinnSoul logo" class="nav-logo-img">
   </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"></button>
   <ul class="nav-links" id="navLinks">
 <li><a href="#story">The journey</a></li>
 <li><a href="#itinerary">Itinerary</a></li>
