@@ -2025,35 +2025,6 @@ body {
 /* RESPONSIVE */
 @media (max-width: 960px) {
   html, body { overflow-x: hidden; }
-  nav { padding: 16px 24px; }
-  .nav-links { gap: 20px; }
-  .nav-links a:not(.nav-cta) { display: none; }
-  .section { padding: 64px 24px; }
-  .hero { padding: 120px 24px 80px; }
-  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
-  .hero-visual { height: 400px; max-width: 100%; }
-  .hero-card { border-radius: 16px; aspect-ratio: 4/3; }
-  .hero-badge { left: 12px; bottom: 24px; padding: 16px 20px; }
-  .story-layout, .locations-layout, .takeaways-layout, .final-cta-inner, .pricing-layout { grid-template-columns: 1fr; gap: 48px; }
-  .story-visual { height: 400px; margin-top: 32px; aspect-ratio: 4/3; }
-  .story-image-main { width: 100%; height: 65%; right: 0; border-radius: 8px; }
-  .story-image-accent { width: 50%; height: 45%; left: 0; bottom: 0; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
-  .pillars-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .pillar-card { padding: 28px 20px 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-  .days-grid { grid-template-columns: 1fr; gap: 24px; }
-  .pricing-cards { grid-template-columns: 1fr; gap: 24px; }
-  .forwho-grid { grid-template-columns: 1fr; gap: 16px; }
-  .footer-top { grid-template-columns: 1fr 1fr; }
-  .trust-strip { gap: 24px; padding: 20px 24px; flex-wrap: wrap; justify-content: center; }
-  .hosts-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
-  .section-title { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; }
-  .section-eyebrow { margin-bottom: 16px; }
-  .btn-primary, .btn-ghost-light { width: 100%; text-align: center; justify-content: center; }
-  .location-chips { flex-wrap: wrap; justify-content: center; gap: 12px; }
-}
-
-@media (max-width: 960px) {
-  html, body { overflow-x: hidden; }
   nav { padding: 12px 24px; }
   .nav-logo { gap: 8px; }
   .nav-logo-img { height: 64px; }
@@ -2065,42 +2036,61 @@ body {
   .nav-links::before { content: "← Back to Home"; display: block; color: var(--sand); font-size: 13px; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 1px solid rgba(232, 220, 196, 0.12); cursor: pointer; transition: color 0.3s; }
   .nav-links::before:hover { color: var(--gold-light); }
   .nav-links a { display: block; color: var(--sand); text-decoration: none; }
-  .nav-links a.nav-cta { display: block; margin-top: 12px; padding: 12px 0; border-top: 1px solid rgba(232, 220, 196, 0.12); }
   .nav-links a.nav-cta { display: none; }
+  
+  .section { padding: 64px 24px; }
   .hero { padding: 100px 24px 60px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
   .hero-title { font-size: clamp(28px, 7vw, 40px); line-height: 1.1; }
-  .hero-body { font-size: 15px; line-height: 1.7; max-width: 100%; }
-  .hero-visual { height: 280px; aspect-ratio: 4/3; }
-  .hero-badge { display: none; }
+  .hero-body { font-size: 15px; line-height: 1.7; max-width: 100%; overflow-wrap: break-word; }
+  .hero-visual { height: 280px; aspect-ratio: 4/3; max-width: 100%; }
+  .hero-card { border-radius: 16px; aspect-ratio: 4/3; }
+  .hero-badge { display: none; left: 12px; bottom: 24px; padding: 16px 20px; }
   .hero-ctas { flex-direction: row; align-items: center; gap: 12px; flex-wrap: nowrap; justify-content: center; }
   .btn-primary { text-align: center; justify-content: center; padding: 14px 20px; font-size: 12px; width: auto; display: flex; white-space: nowrap; }
   .btn-ghost-light { text-align: center; padding: 14px 20px; width: auto; font-size: 12px; }
-  .story-visual { height: 280px; aspect-ratio: 4/3; }
-  .story-image-main { width: 100%; height: 100%; border-radius: 12px; }
-  .story-image-accent { display: none; }
+  
+  .story-layout, .locations-layout, .takeaways-layout, .final-cta-inner, .pricing-layout { grid-template-columns: 1fr; gap: 48px; }
+  .story-visual { height: 280px; aspect-ratio: 4/3; margin-top: 32px; }
+  .story-image-main { width: 100%; height: 100%; right: 0; border-radius: 12px; }
+  .story-image-accent { display: none; width: 50%; height: 45%; left: 0; bottom: 0; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
   .story-quote { font-size: 17px; padding-left: 16px; line-height: 1.6; }
   .story-text p { font-size: 15px; line-height: 1.75; margin-bottom: 20px; }
+  
   .pillars-grid { grid-template-columns: 1fr; gap: 16px; }
-  .pillar-card { padding: 24px 20px; border-radius: 12px; }
+  .pillar-card { padding: 24px 20px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
   .pillar-title { font-size: 18px; }
   .pillar-desc { font-size: 14px; line-height: 1.6; }
+  
+  .days-grid { grid-template-columns: 1fr; gap: 24px; }
   .day-card { border-radius: 16px; }
   .day-header { padding: 24px 20px 20px; }
   .day-body { padding: 20px; }
   .day-number-large { font-size: 56px; }
   .day-title { font-size: 22px; line-height: 1.2; }
   .day-subtitle { font-size: 14px; }
+  
+  .pricing-cards { grid-template-columns: 1fr; gap: 24px; }
   .price-card { padding: 28px 24px 24px; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
   .price-amount { font-size: 40px; }
   .price-title { font-size: 20px; }
-  .trust-strip { flex-direction: column; gap: 16px; padding: 24px; }
+  
+  .trust-strip { flex-direction: column; gap: 16px; padding: 24px; flex-wrap: wrap; justify-content: center; }
   .trust-item { justify-content: center; font-size: 13px; }
+  
+  .forwho-grid { grid-template-columns: 1fr; gap: 16px; }
+  .forwho-card { padding: 20px; border-radius: 12px; }
+  
   .footer-top { grid-template-columns: 1fr; gap: 32px; text-align: center; }
   .footer-links { justify-content: center; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  
+  .location-chips { flex-wrap: wrap; justify-content: center; gap: 12px; }
   .section-title { font-size: clamp(24px, 6vw, 32px); line-height: 1.15; }
   .section-intro { font-size: 15px; line-height: 1.7; }
-  .forwho-card { padding: 20px; border-radius: 12px; }
+  .section-eyebrow { margin-bottom: 16px; }
+  .hosts-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+}
   .forwho-card p { font-size: 14px; line-height: 1.6; }
   .takeaway-item { padding: 16px 0; }
   .takeaway-content h4 { font-size: 16px; }
