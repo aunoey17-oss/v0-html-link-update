@@ -1369,10 +1369,16 @@
   <div class="nav-inner">
     <a href="kinnsoul-home.html" class="logo" aria-label="Kinnsoul — Wellness rooted in nature, lived with intention">
       <img src="logo-new.png" alt="KinnSoul logo">
-      <span class="logo-text">KinnSoul</span>
     </a>
     <div class="nav-links">
       <a href="kinnsoul-home.html">← Back to Home</a>
+      <li style="position: relative;">
+        <a href="#" class="nav-dropdown-toggle">Retreats</a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="kinnsoul-cnx-retreat_4.html">Chiang Mai Retreat</a></li>
+          <li><a href="kinnsoulmini-landing_2.html">Mini Program (UK)</a></li>
+        </ul>
+      </li>
       <a href="#journey">The Journey</a>
       <a href="#experience">Experience</a>
       <a href="#included">Included</a>
@@ -2200,6 +2206,23 @@
   // Setting Visual Click Handlers
   document.querySelector('.setting-visual-main')?.addEventListener('click', () => openCnxLightbox(0));
   document.querySelector('.setting-visual-sub')?.addEventListener('click', () => openCnxLightbox(1));
+
+  // Mobile Menu Toggle
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', function() {
+      navLinks.classList.toggle('open');
+    });
+    
+    // Close menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function() {
+        navLinks.classList.remove('open');
+      });
+    });
+  }
 </script>
 
 </body>
