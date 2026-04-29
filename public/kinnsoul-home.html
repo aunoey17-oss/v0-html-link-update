@@ -246,6 +246,8 @@ nav {
   letter-spacing: 0.16em;
   color: var(--gold);
   text-transform: uppercase;
+  white-space: normal;
+  overflow: hidden;
 }
 
 .hero-title {
@@ -1543,8 +1545,11 @@ body {
   .nav-dropdown-toggle::after { display: none; }
 
   .hero { grid-template-columns: 1fr; min-height: auto; }
-  .hero-left { padding: 60px 24px; }
+  .hero-left { padding: 60px 24px; box-sizing: border-box; width: 100%; overflow: hidden; }
   .hero-left::after { display: none; }
+  .hero-eyebrow { overflow: hidden; width: 100%; }
+  .hero-eyebrow span { display: block; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; max-width: 100%; }
+  .hero-body-text { max-width: 100%; overflow-wrap: break-word; }
   .hero-title { font-size: 40px; line-height: 1.1; }
   .hero-right { padding: 40px 24px 60px; }
   .hero-image-placeholder { height: 280px; aspect-ratio: 4/3; border-radius: 12px; }
