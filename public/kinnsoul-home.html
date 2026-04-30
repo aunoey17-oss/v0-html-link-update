@@ -938,7 +938,8 @@ nav {
   display: flex;
   gap: 16px;
   animation: galleryScroll 60s linear infinite;
-  width: max-content;
+  width: 100%;
+  overflow: hidden;
 }
 
 .gallery-carousel:hover {
@@ -959,6 +960,7 @@ nav {
   cursor: pointer;
   position: relative;
   transition: transform 0.3s, box-shadow 0.3s;
+  min-width: 320px;
 }
 
 .gallery-item:hover {
@@ -1536,6 +1538,8 @@ body {
 @media (max-width: 960px) {
   html, body { overflow-x: hidden; }
   nav { padding: 0 24px; }
+  .gallery-carousel { width: 100%; }
+  .gallery-item { width: 280px; min-width: 280px; }
   .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--jungle); flex-direction: column; gap: 0; padding: 20px 24px; border-bottom: 1px solid rgba(232, 220, 196, 0.12); }
   .nav-links.open { display: flex; }
   .nav-links li { width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(232, 220, 196, 0.1); }
@@ -1605,6 +1609,8 @@ body {
 @media (max-width: 560px) {
   html, body { overflow-x: hidden; }
   nav { padding: 12px 24px; height: auto; }
+  .gallery-carousel { width: 100%; }
+  .gallery-item { width: 240px; min-width: 240px; height: 180px; }
   .nav-logo-img { height: 56px; }
   .nav-logo-text { font-size: 16px; }
   .nav-toggle { font-size: 20px; }
@@ -1658,9 +1664,10 @@ body {
   .footer-bottom { font-size: 11px; gap: 8px; padding-top: 16px; }
   
   .gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .gallery-item { border-radius: 8px; }
+  .gallery-item { width: 100%; height: auto; aspect-ratio: 4/3; border-radius: 8px; }
   .gallery-item.tall { grid-row: span 1; }
   .gallery-item.wide { grid-column: span 1; }
+
 }
 </style>
 </head>
@@ -2416,34 +2423,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') navigateLightbox(-1);
   if (e.key === 'ArrowRight') navigateLightbox(1);
 });
-
-// Debug: Find elements with horizontal overflow on mobile
-if (window.innerWidth < 768) {
-  setTimeout(() => {
-    const bodyWidth = document.body.clientWidth;
-    const htmlWidth = document.documentElement.clientWidth;
-    const overflowElements = [];
-    
-    document.querySelectorAll('*').forEach((el) => {
-      if (el.scrollWidth > htmlWidth + 2) {
-        overflowElements.push({
-          element: el.tagName + (el.className ? '.' + el.className : ''),
-          scrollWidth: el.scrollWidth,
-          clientWidth: el.clientWidth,
-          id: el.id,
-          text: el.textContent?.substring(0, 50)
-        });
-      }
-    });
-    
-    if (overflowElements.length > 0) {
-      console.log('[v0] Elements with horizontal overflow:');
-      console.table(overflowElements);
-    } else {
-      console.log('[v0] No elements with horizontal overflow detected');
-    }
-  }, 500);
-}
 
 // Close lightbox on background click
 document.getElementById('lightbox').addEventListener('click', (e) => {
