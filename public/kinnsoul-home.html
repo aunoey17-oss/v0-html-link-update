@@ -222,6 +222,8 @@ nav {
   flex-direction: column;
   justify-content: space-between;
   position: relative;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .hero-left::after {
@@ -408,7 +410,7 @@ nav {
 }
 
 /* ── SECTION BASE ── */
-.section { padding: 100px 60px; }
+.section { padding: 100px 60px; box-sizing: border-box; width: 100%; }
 .section-inner { max-width: 1140px; margin: 0 auto; }
 
 .section-tag {
@@ -938,8 +940,7 @@ nav {
   display: flex;
   gap: 16px;
   animation: galleryScroll 60s linear infinite;
-  width: 100%;
-  overflow: hidden;
+  width: max-content;
 }
 
 .gallery-carousel:hover {
@@ -1178,7 +1179,9 @@ nav {
 .newsletter-section {
   background: var(--terracotta);
   padding: 90px 60px;
-}
+  box-sizing: border-box;
+  width: 100%;
+  }
 
 .newsletter-inner {
   max-width: 1140px;
