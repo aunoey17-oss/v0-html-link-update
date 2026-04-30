@@ -2417,6 +2417,34 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') navigateLightbox(1);
 });
 
+// Debug: Find elements with horizontal overflow on mobile
+if (window.innerWidth < 768) {
+  setTimeout(() => {
+    const bodyWidth = document.body.clientWidth;
+    const htmlWidth = document.documentElement.clientWidth;
+    const overflowElements = [];
+    
+    document.querySelectorAll('*').forEach((el) => {
+      if (el.scrollWidth > htmlWidth + 2) {
+        overflowElements.push({
+          element: el.tagName + (el.className ? '.' + el.className : ''),
+          scrollWidth: el.scrollWidth,
+          clientWidth: el.clientWidth,
+          id: el.id,
+          text: el.textContent?.substring(0, 50)
+        });
+      }
+    });
+    
+    if (overflowElements.length > 0) {
+      console.log('[v0] Elements with horizontal overflow:');
+      console.table(overflowElements);
+    } else {
+      console.log('[v0] No elements with horizontal overflow detected');
+    }
+  }, 500);
+}
+
 // Close lightbox on background click
 document.getElementById('lightbox').addEventListener('click', (e) => {
   if (e.target.id === 'lightbox') closeLightbox();
