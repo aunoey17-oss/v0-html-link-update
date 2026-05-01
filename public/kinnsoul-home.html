@@ -1568,9 +1568,9 @@ body {
   .hero { grid-template-columns: 1fr; min-height: auto; }
   .hero-left { padding: 60px 24px; box-sizing: border-box; width: 100%; overflow: hidden; }
   .hero-left::after { display: none; }
-  .hero-eyebrow { overflow: hidden; width: 100%; }
-  .hero-eyebrow span { display: block; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; max-width: 100%; }
-  .hero-body-text { max-width: 100%; overflow-wrap: break-word; }
+  .hero-eyebrow { overflow: hidden; width: 100%; max-width: 100%; }
+  .hero-eyebrow span { display: block; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; white-space: normal; max-width: 100%; font-size: 10px; letter-spacing: 0.12em; line-height: 1.6; }
+  .hero-body-text { max-width: 100%; overflow-wrap: break-word; word-break: break-word; padding: 0 16px 0 0; box-sizing: border-box; }
   .hero-title { font-size: 40px; line-height: 1.1; }
   .hero-right { padding: 40px 24px 60px; }
   .hero-image-placeholder { height: 280px; aspect-ratio: 4/3; border-radius: 12px; }
@@ -1619,10 +1619,12 @@ body {
   .nav-toggle { font-size: 20px; }
   .nav-links { top: 56px; padding: 16px 24px; }
   
-  .hero-left { padding: 40px 24px; }
+  .hero-left { padding: 40px 16px; }
+  .hero-eyebrow span { font-size: 9px; letter-spacing: 0.1em; line-height: 1.5; }
   .hero-title { font-size: 32px; line-height: 1.1; }
   .hero-subtitle { font-size: 14px; line-height: 1.65; }
-  .hero-right { padding: 24px 24px 40px; }
+  .hero-body-text { font-size: 14px; line-height: 1.65; max-width: 100%; padding: 0; overflow-wrap: break-word; word-break: break-word; }
+  .hero-right { padding: 24px 16px 40px; }
   .hero-image-placeholder { height: 240px; aspect-ratio: 4/3; border-radius: 12px; }
   .hero-stats { padding: 20px; gap: 16px; border-radius: 12px; }
   .stat-number { font-size: 28px; }
