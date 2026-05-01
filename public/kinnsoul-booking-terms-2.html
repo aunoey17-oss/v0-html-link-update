@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Terms & Conditions · KinnSoul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --jungle: #0D2B1A;
+    --jungle-mid: #1A4228;
+    --leaf: #3D8C5A;
+    --gold: #C9A84C;
+    --gold-light: #E8C87A;
+    --gold-pale: #F5E9C4;
+    --cream: #FAF5EC;
+    --cream-warm: #F5EDDD;
+    --sand: #E8DCC4;
+    --terracotta: #B8623D;
+    --terracotta-soft: #D49374;
+    --bark: #1C1008;
+    --charcoal: #132D1C;
+    --text-dark: #1C1008;
+    --text-mid: #4A4038;
+    --text-soft: #7A6F64;
+    --border-soft: #E5DCC8;
+    --forest-deep: #1C1008;
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'Jost', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--cream);
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 400;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.32;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.14 0 0 0 0 0.11 0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 14px 32px;
+    background: var(--charcoal);
+    border-bottom: 1px solid rgba(232,220,196,0.12);
+    transition: padding 0.3s ease;
+  }
+  nav.scrolled { padding: 10px 32px; }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none;
+    font-family: var(--ff-display);
+    font-size: 22px; font-weight: 400;
+    letter-spacing: 0.06em; color: var(--gold-light);
+  }
+  .logo em { font-style: italic; color: var(--terracotta-soft); }
+  .logo-img { height: 44px; width: auto; display: block; }
+  .nav-back {
+    font-family: var(--ff-body);
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(232,220,196,0.55); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: var(--charcoal);
+    padding: 140px 32px 80px;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-decor {
+    position: absolute;
+    right: 48px; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--ff-display);
+    font-size: clamp(8rem, 18vw, 18rem);
+    font-style: italic;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+  .eyebrow {
+    font-family: var(--ff-body);
+    font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--terracotta-soft); font-weight: 500;
+    display: inline-block; margin-bottom: 20px;
+  }
+  .eyebrow::before { content: "—— "; letter-spacing: 0; }
+  .hero h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--gold-pale);
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    max-width: 680px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: 0.95rem; color: rgba(245,237,221,0.55);
+    letter-spacing: 0.04em; max-width: 480px;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    display: flex; align-items: center; gap: 32px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(232,220,196,0.12);
+  }
+  .hero-meta-item { font-size: 0.75rem; color: rgba(245,237,221,0.4); letter-spacing: 0.12em; text-transform: uppercase; }
+  .hero-meta-item strong { display: block; color: rgba(245,237,221,0.7); font-weight: 400; margin-bottom: 2px; font-size: 0.8rem; }
+
+  /* ── LAYOUT ── */
+  .page-wrap {
+    max-width: 1100px; margin: 0 auto;
+    padding: 80px 32px 120px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 80px;
+    position: relative; z-index: 2;
+  }
+
+  /* ── STICKY SIDEBAR ── */
+  .sidebar {
+    position: sticky; top: 100px;
+    align-self: start;
+    height: fit-content;
+  }
+  .sidebar-label {
+    font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--text-soft); font-weight: 500;
+    margin-bottom: 20px; display: block;
+  }
+  .sidebar-nav { list-style: none; }
+  .sidebar-nav li { border-left: 1px solid var(--border-soft); }
+  .sidebar-nav a {
+    display: block;
+    padding: 9px 0 9px 16px;
+    font-size: 0.78rem; color: var(--text-soft);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s, border-color 0.2s, padding-left 0.2s;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+  }
+  .sidebar-nav a:hover,
+  .sidebar-nav a.active {
+    color: var(--terracotta);
+    border-left-color: var(--terracotta);
+    padding-left: 20px;
+  }
+  .sidebar-contact {
+    margin-top: 40px;
+    padding: 20px;
+    background: var(--cream-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 2px;
+  }
+  .sidebar-contact p {
+    font-size: 0.78rem; color: var(--text-soft);
+    line-height: 1.6; margin-bottom: 10px;
+  }
+  .sidebar-contact a {
+    font-size: 0.78rem; color: var(--terracotta);
+    text-decoration: none; font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── CONTENT ── */
+  .content {}
+
+  .section-block {
+    margin-bottom: 64px;
+    opacity: 0; transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .section-block.in { opacity: 1; transform: none; }
+
+  .section-number {
+    font-family: var(--ff-display);
+    font-size: 0.75rem; letter-spacing: 0.18em;
+    color: var(--terracotta); font-style: italic;
+    margin-bottom: 8px; display: block;
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    font-weight: 400; color: var(--forest-deep);
+    line-height: 1.2; margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .section-title em { font-style: italic; color: var(--terracotta); }
+
+  .content p {
+    font-size: 0.95rem; color: var(--text-mid);
+    line-height: 1.8; margin-bottom: 16px;
+  }
+  .content p:last-child { margin-bottom: 0; }
+
+  .content strong { font-weight: 600; color: var(--text-dark); }
+
+  /* Term rows */
+  .term-grid {
+    margin-top: 24px;
+    border: 1px solid var(--border-soft);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .term-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .term-row:last-child { border-bottom: none; }
+  .term-label {
+    padding: 16px 20px;
+    background: var(--cream-warm);
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-dark);
+    border-right: 1px solid var(--border-soft);
+    display: flex; align-items: flex-start;
+  }
+  .term-value {
+    padding: 16px 20px;
+    font-size: 0.88rem; color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .term-value strong { color: var(--text-dark); font-weight: 600; }
+
+  /* Highlight box */
+  .highlight-box {
+    margin: 24px 0;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.04) 100%);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 2px 2px 0;
+  }
+  .highlight-box p {
+    font-size: 0.9rem; color: var(--text-mid);
+    line-height: 1.75; margin-bottom: 0;
+  }
+  .highlight-box strong { color: var(--gold); }
+
+  /* Alert box */
+  .alert-box {
+    margin: 24px 0;
+    padding: 20px 24px;
+    background: rgba(184,98,61,0.06);
+    border-left: 3px solid var(--terracotta);
+    border-radius: 0 2px 2px 0;
+  }
+  .alert-box p {
+    font-size: 0.88rem; color: var(--text-mid);
+    line-height: 1.7; margin-bottom: 0;
+  }
+
+  /* List style */
+  .terms-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+  .terms-list li {
+    font-size: 0.92rem; color: var(--text-mid);
+    line-height: 1.75; padding: 8px 0 8px 20px;
+    position: relative;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .terms-list li:last-child { border-bottom: none; }
+  .terms-list li::before {
+    content: "—";
+    position: absolute; left: 0;
+    color: var(--terracotta); font-weight: 300;
+  }
+
+  /* Divider */
+  .section-divider {
+    width: 48px; height: 1px;
+    background: var(--gold);
+    margin: 40px 0;
+    opacity: 0.5;
+  }
+
+  /* ── FOOTER BAND ── */
+  .footer-band {
+    background: var(--charcoal);
+    padding: 60px 32px;
+    position: relative; z-index: 2;
+  }
+  .footer-band-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 32px; flex-wrap: wrap;
+  }
+  .footer-brand {
+    font-family: var(--ff-display);
+    font-size: 1.4rem; color: var(--gold-pale);
+    font-weight: 400; letter-spacing: 0.04em;
+  }
+  .footer-brand em { font-style: italic; color: var(--terracotta-soft); }
+  .footer-note {
+    font-size: 0.75rem; color: rgba(245,237,221,0.35);
+    letter-spacing: 0.08em; margin-top: 6px;
+  }
+  .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: 0.75rem; color: rgba(245,237,221,0.45);
+    text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-copy {
+    width: 100%;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(232,220,196,0.08);
+    font-size: 0.72rem; color: rgba(245,237,221,0.25);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .page-wrap { grid-template-columns: 1fr; gap: 48px; }
+    .sidebar { position: static; }
+    .hero { padding: 120px 24px 60px; }
+    .hero-decor { display: none; }
+    .term-row { grid-template-columns: 1fr; }
+    .term-label { border-right: none; border-bottom: 1px solid var(--border-soft); }
+    .page-wrap { padding: 48px 24px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="kinnsoul-home.html"><img src="logo-new.png" alt="KinnSoul logo" class="logo-img"></a>
+    <a class="nav-back" href="kinnsoul-home.html">← Back to site</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-decor">T&C</div>
+  <div class="hero-inner">
+<h1>Booking Terms<br>&amp; <em>Conditions</em></h1>
+    <p class="hero-sub">Everything you need to know before you confirm your place — written plainly, with care.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>KinnSoul Ltd</strong>Version 1.0</div>
+      <div class="hero-meta-item"><strong>Effective</strong>May 2026</div>
+      <div class="hero-meta-item"><strong>Applies to</strong>All KinnSoul Retreats</div>
+    </div>
+  </div>
+</section>
+
+<!-- BODY -->
+<div class="page-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <span class="sidebar-label">Contents</span>
+    <ul class="sidebar-nav" id="sidebarNav">
+      <li><a href="#s1">1. Your Booking</a></li>
+      <li><a href="#s2">2. Deposit & Payment</a></li>
+      <li><a href="#s3">3. Cancellation by You</a></li>
+      <li><a href="#s4">4. Changes by You</a></li>
+      <li><a href="#s5">5. Cancellation by Us</a></li>
+      <li><a href="#s6">6. Travel Insurance</a></li>
+      <li><a href="#s7">7. Health & Fitness</a></li>
+      <li><a href="#s8">8. Programme</a></li>
+      <li><a href="#s9">9. Your Responsibilities</a></li>
+      <li><a href="#s10">10. Liability</a></li>
+      <li><a href="#s11">11. Privacy & Data</a></li>
+      <li><a href="#s12">12. Governing Law</a></li>
+      <li><a href="#s13">13. Contact</a></li>
+    </ul>
+    <div class="sidebar-contact">
+      <p>Questions about these terms? We're real people — reach us directly.</p>
+      <a href="mailto:info@kinnsoul.asia">info@kinnsoul.asia</a>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <div class="section-block" id="s1">
+      <span class="section-number">01</span>
+      <h2 class="section-title">Your <em>Booking</em></h2>
+      <p>These Terms and Conditions ("Terms") govern all bookings made with KinnSoul ("we", "us", "our") for any retreat programme offered by KinnSoul, including KinnSoul CNX (Chiang Mai) and KinnSoul Mini (UK/Europe).</p>
+      <p>A booking is confirmed when we receive your signed booking form (or online submission) and your deposit payment. At that point a binding contract exists between you and KinnSoul, governed by these Terms.</p>
+      <p>The lead booker accepts these Terms on behalf of all guests named in the booking. It is the lead booker's responsibility to share these Terms with every member of their party.</p>
+      <div class="highlight-box">
+        <p><strong>Please read these Terms carefully before booking.</strong> If anything is unclear, write to us at <a href="mailto:info@kinnsoul.asia" style="color: var(--gold); text-decoration: none;">info@kinnsoul.asia</a> before you proceed — we're happy to talk anything through.</p>
+      </div>
+    </div>
+
+    <div class="section-block" id="s2">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Deposit &amp; <em>Payment</em></h2>
+
+      <div class="term-grid">
+        <div class="term-row">
+          <div class="term-label">Deposit — CNX 12-Day</div>
+          <div class="term-value"><strong>£350 per person</strong> is required to secure your place on the KinnSoul CNX (Chiang Mai) programme. Your place is not confirmed until the deposit is received.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Deposit — Mini UK</div>
+          <div class="term-value"><strong>£150 per person</strong> is required to secure your place on the KinnSoul Mini (UK/Europe) weekend programme. Your place is not confirmed until the deposit is received.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Balance</div>
+          <div class="term-value">The remaining balance is due <strong>60 days before the retreat start date</strong>. We will send a reminder in advance.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Late bookings</div>
+          <div class="term-value">For bookings made within 60 days of the retreat start date, the <strong>full amount is due immediately</strong> at the time of booking.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Payment plans</div>
+          <div class="term-value">Payment plans are available on request for the CNX 12-day programme. Contact us before booking to arrange. All instalments must be settled before the retreat begins.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Accepted methods</div>
+          <div class="term-value">Bank transfer (BACS), Stripe (card payment). All prices are in GBP. Currency conversion fees are the guest's responsibility.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Non-payment</div>
+          <div class="term-value">If the balance is not received by the due date, we reserve the right to cancel your booking. Cancellation charges will apply as set out in Section 3.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="s3">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Cancellation <em>by You</em></h2>
+      <p>If you need to cancel your booking, you must notify us in writing to <a href="mailto:info@kinnsoul.asia" style="color: var(--terracotta); text-decoration:none; font-weight:500;">info@kinnsoul.asia</a>. Cancellation takes effect on the date we receive your written notice.</p>
+      <p>The following cancellation tiers apply to <strong>both the KinnSoul CNX 12-Day (Chiang Mai) and KinnSoul Mini (UK/Europe) programmes</strong>. The deposit amount differs by programme (£350 CNX · £150 Mini) but is non-refundable in all cases.</p>
+
+      <div class="term-grid" style="margin-top:20px;">
+        <div class="term-row">
+          <div class="term-label">90+ days before</div>
+          <div class="term-value">Full refund of all payments made, <strong>minus the deposit</strong> (£350 CNX · £150 Mini — non-refundable in all cases).</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">60–89 days before</div>
+          <div class="term-value"><strong>50% refund</strong> of the balance paid (deposit is forfeited).</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">30–59 days before</div>
+          <div class="term-value"><strong>25% refund</strong> of the balance paid (deposit is forfeited).</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Under 30 days</div>
+          <div class="term-value"><strong>No refund</strong> is due. Your place may be transferred to another person or to a future KinnSoul cohort (see Section 4).</div>
+        </div>
+      </div>
+
+      <div class="alert-box" style="margin-top:24px;">
+        <p>The deposit is non-refundable in all circumstances — £350 for CNX, £150 for Mini UK. We strongly recommend taking out comprehensive travel insurance that covers cancellation — see Section 6.</p>
+      </div>
+    </div>
+
+    <div class="section-block" id="s4">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Changes <em>by You</em></h2>
+      <p>We understand that life is unpredictable. We will always do our best to accommodate reasonable requests.</p>
+      <ul class="terms-list">
+        <li><strong>Transferring your place to another person:</strong> Permitted up to 30 days before the retreat start date. The new guest must complete our booking form and be approved by KinnSoul. A £50 administration fee applies.</li>
+        <li><strong>Deferring to a future cohort:</strong> If you cancel more than 60 days before the retreat, your deposit may be held as credit toward a future KinnSoul retreat, valid for 12 months. This must be requested at the time of cancellation.</li>
+        <li><strong>Name changes or dietary updates:</strong> Please notify us as soon as possible. Dietary requirements must be submitted no later than 14 days before the start date.</li>
+      </ul>
+    </div>
+
+    <div class="section-block" id="s5">
+      <span class="section-number">05</span>
+      <h2 class="section-title">Cancellation or Changes <em>by Us</em></h2>
+      <p>We work hard to ensure that all advertised retreats run as planned. However, we reserve the right to:</p>
+      <ul class="terms-list">
+        <li>Cancel a retreat if minimum participant numbers are not reached. In this case, you will receive a <strong>full refund of all payments</strong>, including the deposit.</li>
+        <li>Cancel due to circumstances beyond our control (see Force Majeure below). We will offer you a full credit toward a future retreat or a refund at our discretion.</li>
+        <li>Make minor changes to the programme (e.g. teacher substitutions, venue adjustments, itinerary reordering) without prior notice or compensation. We will notify you of significant changes as soon as reasonably possible.</li>
+      </ul>
+      <div class="highlight-box">
+        <p><strong>Force Majeure:</strong> KinnSoul is not liable for cancellations caused by circumstances beyond our reasonable control, including but not limited to: natural disasters, government travel restrictions, pandemic-related closures, war, civil unrest, or acts of God. In these cases we will offer a credit or reschedule — not a cash refund — unless otherwise required by law.</p>
+      </div>
+    </div>
+
+    <div class="section-block" id="s6">
+      <span class="section-number">06</span>
+      <h2 class="section-title">Travel <em>Insurance</em></h2>
+      <p>We strongly recommend that all guests take out comprehensive travel insurance before booking. Your policy should cover at minimum:</p>
+      <ul class="terms-list">
+        <li>Cancellation and curtailment</li>
+        <li>Medical expenses and emergency evacuation (particularly important for international retreats)</li>
+        <li>Loss of personal belongings</li>
+        <li>Delay or disruption to travel arrangements</li>
+      </ul>
+      <p>KinnSoul accepts no responsibility for costs or losses that would be covered by appropriate travel insurance. Failure to take out insurance does not affect your obligations under these Terms.</p>
+    </div>
+
+    <div class="section-block" id="s7">
+      <span class="section-number">07</span>
+      <h2 class="section-title">Health &amp; <em>Fitness</em></h2>
+      <p>KinnSoul retreats include physical activity — including yoga, breathwork, forest walks, and cooking sessions. It is your responsibility to ensure you are fit and well enough to participate.</p>
+      <ul class="terms-list">
+        <li>You must disclose any medical conditions, injuries, physical limitations, allergies, or dietary requirements on your booking form.</li>
+        <li>If you have a pre-existing medical condition, we recommend consulting your doctor before booking.</li>
+        <li>KinnSoul reserves the right to exclude any guest from specific activities if participation poses a risk to themselves or others.</li>
+        <li>Guests who have knowingly withheld relevant health information will be responsible for any resulting costs.</li>
+        <li>KinnSoul is not a medical provider. Nothing in our programme constitutes medical treatment or advice.</li>
+      </ul>
+      <div class="alert-box">
+        <p>If your health circumstances change between booking and arrival, please contact us immediately at info@kinnsoul.asia. We would rather adapt the programme than have you arrive unprepared.</p>
+      </div>
+    </div>
+
+    <div class="section-block" id="s8">
+      <span class="section-number">08</span>
+      <h2 class="section-title">The <em>Programme</em></h2>
+      <p>All retreat programmes are outlined on our website and in any materials sent to you after booking. Please note:</p>
+      <ul class="terms-list">
+        <li>Programme schedules are subject to change without notice due to weather, teacher availability, or other operational reasons.</li>
+        <li>All activities are <strong>optional</strong> unless stated otherwise. No guest will be pressured to participate in any session.</li>
+        <li>The retreat price includes accommodation, all listed meals, all programme activities, airport transfers on arrival/departure days, and materials as described. It does not include flights, personal spending, optional excursions beyond those listed, or travel insurance.</li>
+        <li>Accommodation is shared unless a private room supplement has been purchased and confirmed in writing.</li>
+        <li>Special dietary requirements will be accommodated where possible if submitted in advance. We cannot guarantee full accommodation for requirements not disclosed before arrival.</li>
+      </ul>
+    </div>
+
+    <div class="section-block" id="s9">
+      <span class="section-number">09</span>
+      <h2 class="section-title">Your <em>Responsibilities</em></h2>
+      <p>To protect the experience for all guests, we ask that everyone attending a KinnSoul retreat:</p>
+      <ul class="terms-list">
+        <li>Arrives on time and engages respectfully with the programme, teachers, hosts, and fellow guests.</li>
+        <li>Respects the venue, its surroundings, local culture, and community.</li>
+        <li>Does not bring or consume recreational drugs on retreat premises. Excessive alcohol consumption that disrupts the group is also grounds for removal.</li>
+        <li>Does not engage in behaviour that makes other guests feel unsafe or unwelcome.</li>
+        <li>Accepts that any guest whose behaviour is deemed seriously disruptive may be asked to leave without refund.</li>
+      </ul>
+      <p>KinnSoul retreats are intentionally small and intimate. The atmosphere of the group matters deeply to us, and we take this responsibility seriously for everyone present.</p>
+    </div>
+
+    <div class="section-block" id="s10">
+      <span class="section-number">10</span>
+      <h2 class="section-title"><em>Liability</em></h2>
+      <p>KinnSoul's liability to you is limited as follows:</p>
+      <ul class="terms-list">
+        <li>We are responsible for the retreat services we provide directly. We are not responsible for the actions or omissions of third-party providers (transport operators, external excursion providers, etc.).</li>
+        <li>We are not liable for any personal injury, illness, loss, or damage unless caused directly by our negligence.</li>
+        <li>We are not responsible for losses arising from circumstances beyond our control (see Force Majeure, Section 5).</li>
+        <li>Nothing in these Terms limits our liability for death or personal injury caused by our negligence, or any other liability that cannot be excluded by law.</li>
+      </ul>
+      <p>By booking with KinnSoul, you acknowledge that all activities are undertaken at your own risk, and that you have disclosed all relevant health information as requested.</p>
+    </div>
+
+    <div class="section-block" id="s11">
+      <span class="section-number">11</span>
+      <h2 class="section-title">Privacy &amp; <em>Data</em></h2>
+      <p>We collect and process personal data in order to manage your booking and deliver the retreat experience. This includes name, contact details, health information, and dietary requirements.</p>
+      <ul class="terms-list">
+        <li>Your data is never sold to third parties.</li>
+        <li>Health data is collected solely to ensure your safe participation and is treated with strict confidentiality.</li>
+        <li>We may share necessary information with venue and activity providers to deliver your retreat.</li>
+        <li>Photography and video may be taken during retreats for KinnSoul's promotional use. Please inform us at booking if you do not wish to appear in any materials.</li>
+        <li>Full details are set out in our Privacy Policy, available at kinnsoul.com.</li>
+      </ul>
+    </div>
+
+    <div class="section-block" id="s12">
+      <span class="section-number">12</span>
+      <h2 class="section-title">Governing <em>Law</em></h2>
+      <p>These Terms and any disputes arising from them are governed by the laws of England and Wales. Any disputes will be subject to the exclusive jurisdiction of the courts of England and Wales.</p>
+      <p>These Terms do not affect any statutory rights you may have as a consumer under applicable UK consumer law.</p>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section-block" id="s13">
+      <span class="section-number">13</span>
+      <h2 class="section-title">Get in <em>Touch</em></h2>
+      <p>If you have any questions about these Terms, or if something isn't clear, please write to us before you book. We're a small, human team and we'll always reply personally.</p>
+      <div class="term-grid" style="margin-top:20px;">
+        <div class="term-row">
+          <div class="term-label">Email</div>
+          <div class="term-value"><a href="mailto:info@kinnsoul.asia" style="color:var(--terracotta); text-decoration:none; font-weight:500;">info@kinnsoul.asia</a></div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Based in</div>
+          <div class="term-value">North Devon, UK &amp; Chiang Mai, Thailand</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Version</div>
+          <div class="term-value">1.0 — Effective May 2026. We may update these Terms periodically. The version in force at the time of your booking confirmation applies to your contract.</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-band">
+  <div class="footer-band-inner">
+    <div>
+      <img src="logo-new.png" alt="KinnSoul logo" style="height:40px; width:auto; display:block; margin-bottom:8px;">
+      <div class="footer-note">Wellness rooted in nature, lived with intention.</div>
+    </div>
+    <nav class="footer-links">
+      <a href="kinnsoul-home.html">Home</a>
+      <a href="kinnsoul-cnx-retreat_4.html">CNX Retreat</a>
+      <a href="#">Privacy Policy</a>
+      <a href="mailto:info@kinnsoul.asia">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-band-inner">
+    <div class="footer-copy">© 2026 KinnSoul. All rights reserved. · Booking Terms v1.0</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.section-block').forEach(el => io.observe(el));
+
+  // Active sidebar link on scroll
+  const sections = document.querySelectorAll('.section-block[id]');
+  const links = document.querySelectorAll('.sidebar-nav a');
+
+  const sio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.sidebar-nav a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => sio.observe(s));
+</script>
+</body>
+</html>
