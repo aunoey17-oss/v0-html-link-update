@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KinnSoul CNX · Reserve Your Place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C; --gold-light: #E8C87A; --gold-pale: #F5E9C4;
+  --cream: #F2F9F5; --cream-warm: #E8F5EE; --sand: #C8E6D4;
+  --terracotta: #2E7D52; --terracotta-soft: #5BAF78; --clay-pale: #D4EDE0;
+  --bark: #0D2B1A; --charcoal: #1A3D28; --text-mid: #2D5C3F; --text-soft: #5A8A6A;
+  --border: #C2DDD0; --leaf: #3D8C5A; --leaf-light: #5BAF78; --leaf-pale: #A8D5B5;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Jost', -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--cream); color: var(--charcoal); line-height: 1.6; -webkit-font-smoothing: antialiased; font-weight: 400; min-height: 100vh; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.25; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.18 0 0 0 0 0.10 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+nav { position: sticky; top: 0; z-index: 100; background: var(--charcoal); border-bottom: 1px solid rgba(232,200,122,0.12); padding: 0 48px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: 0.06em; color: var(--gold-light); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-logo-img { height: 36px; width: auto; display: block; }
+.nav-logo-mark { width: 32px; height: 32px; border: 1px solid rgba(232,200,122,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--gold); }
+.nav-progress { display: flex; gap: 6px; align-items: center; }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(232,220,196,0.2); }
+.nav-dot.done { background: var(--leaf); }
+.nav-dot.active { background: var(--gold); width: 18px; border-radius: 3px; }
+.nav-right { font-size: 0.78rem; color: rgba(232,220,196,0.4); letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* HERO — full gold moment */
+.page-hero {
+  background: var(--charcoal);
+  padding: 60px 48px 52px;
+  position: relative; overflow: hidden; z-index: 1;
+}
+.page-hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.09), transparent 50%),
+    radial-gradient(ellipse at 15% 80%, rgba(61,140,90,0.05), transparent 45%);
+}
+/* Subtle KinnSoul mark */
+.page-hero::after {
+  content: "K";
+  position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+  font-family: var(--serif); font-size: 16rem; line-height: 1;
+  color: rgba(201,168,76,0.04); pointer-events: none; font-weight: 400;
+}
+.hero-inner { max-width: 740px; position: relative; z-index: 1; }
+.eyebrow { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 14px; display: block; }
+.eyebrow::before { content: "—— "; letter-spacing: 0; }
+.step-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; margin-bottom: 22px; }
+.page-title { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 400; color: var(--gold-pale); line-height: 1.0; margin-bottom: 16px; }
+.page-title em { font-style: italic; color: var(--gold-light); }
+.page-desc { font-size: 1rem; color: rgba(232,220,196,0.5); font-weight: 300; line-height: 1.75; max-width: 520px; }
+
+/* PRICING DISPLAY */
+.pricing-band {
+  background: var(--cream-warm); border-bottom: 1px solid var(--border);
+  padding: 28px 48px; position: relative; z-index: 1;
+}
+.pricing-band-inner { max-width: 740px; display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
+.price-block { display: flex; flex-direction: column; }
+.price-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-soft); font-weight: 500; margin-bottom: 4px; }
+.price-amount { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; color: var(--bark); line-height: 1; }
+.price-detail { font-size: 0.78rem; color: var(--text-soft); font-weight: 300; margin-top: 3px; }
+.price-divider { width: 1px; height: 50px; background: var(--border); }
+.deposit-block { display: flex; flex-direction: column; }
+.deposit-badge { display: inline-block; background: var(--leaf); color: white; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 4px 10px; border-radius: 1px; font-weight: 500; margin-bottom: 6px; }
+.deposit-amount { font-family: var(--serif); font-size: 1.8rem; font-weight: 400; color: var(--bark); line-height: 1; }
+.deposit-note { font-size: 0.75rem; color: var(--text-soft); font-weight: 300; margin-top: 3px; }
+
+.page-wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 240px 1fr; max-width: 1100px; margin: 0 auto; padding: 0 48px; gap: 60px; align-items: start; }
+@media (max-width: 860px) { .page-wrap { grid-template-columns: 1fr; padding: 0 24px; gap: 0; } .sidebar { display: none; } .page-hero { padding: 40px 24px 36px; } nav { padding: 0 24px; } .pricing-band { padding: 20px 24px; } }
+
+.sidebar { padding: 48px 0 80px; position: sticky; top: 80px; }
+.sidebar-label { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-soft); font-weight: 500; margin-bottom: 12px; display: block; }
+.sidebar-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; color: var(--text-soft); }
+.sidebar-item:last-child { border-bottom: none; }
+.sidebar-item.active { color: var(--bark); font-weight: 500; }
+.sidebar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+.sidebar-item.active .sidebar-dot { background: var(--gold); }
+.sidebar-item.done .sidebar-dot { background: var(--leaf); }
+.what-happens { background: var(--cream-warm); border: 1px solid var(--border); border-radius: 2px; padding: 18px; margin-top: 28px; }
+.wh-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--leaf); font-weight: 600; margin-bottom: 12px; display: block; }
+.wh-step { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; font-size: 0.78rem; color: var(--text-mid); line-height: 1.55; font-weight: 300; }
+.wh-step:last-child { margin-bottom: 0; }
+.wh-num { width: 20px; height: 20px; border-radius: 50%; background: var(--charcoal); color: var(--gold); font-size: 0.65rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 500; }
+
+.main-content { padding: 48px 0 100px; }
+.content-section { margin-bottom: 52px; opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.content-section.visible { opacity: 1; transform: translateY(0); }
+.section-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+.section-number { width: 36px; height: 36px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--serif); font-size: 1rem; color: var(--text-soft); border-radius: 2px; margin-top: 4px; }
+.section-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--bark); line-height: 1.15; margin-bottom: 4px; }
+.section-title em { font-style: italic; }
+.section-sub { font-size: 0.85rem; color: var(--text-soft); font-weight: 300; }
+
+.field-group { margin-bottom: 28px; }
+label { display: block; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
+label .req { color: var(--terracotta); margin-left: 3px; }
+label .hint { display: block; font-size: 0.75rem; font-weight: 300; color: var(--text-soft); text-transform: none; letter-spacing: 0; margin-top: 3px; line-height: 1.5; }
+textarea { width: 100%; padding: 14px 16px; background: white; border: 1px solid var(--border); border-radius: 2px; font-family: var(--sans); font-size: 0.95rem; color: var(--charcoal); line-height: 1.7; transition: border-color 0.2s, box-shadow 0.2s; appearance: none; outline: none; resize: vertical; min-height: 90px; }
+textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+input[type="text"], input[type="email"] { width: 100%; padding: 13px 16px; background: white; border: 1px solid var(--border); border-radius: 2px; font-family: var(--sans); font-size: 0.95rem; color: var(--charcoal); transition: border-color 0.2s, box-shadow 0.2s; appearance: none; outline: none; }
+input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.choice-grid.col2 { grid-template-columns: 1fr 1fr; }
+.choice-grid.col3 { grid-template-columns: repeat(3, 1fr); }
+.choice-card input { display: none; }
+.choice-card label { display: block; padding: 14px 14px; background: white; border: 1px solid var(--border); border-radius: 2px; cursor: pointer; font-size: 0.84rem; font-weight: 400; color: var(--text-mid); text-transform: none; letter-spacing: 0.01em; line-height: 1.45; transition: all 0.2s; text-align: center; margin: 0; }
+.choice-card label:hover { border-color: var(--gold-light); color: var(--charcoal); }
+.choice-card input:checked + label { background: var(--gold-pale); border-color: var(--gold); color: var(--bark); font-weight: 500; }
+.choice-card.cb input:checked + label { background: var(--clay-pale); border-color: var(--terracotta-soft); }
+.card-sub-label { font-size: 0.72rem; color: var(--text-soft); margin-top: 4px; font-weight: 300; }
+
+/* PAYMENT PLAN CARDS */
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .plan-grid { grid-template-columns: 1fr; } }
+.plan-card input { display: none; }
+.plan-card label { display: flex; flex-direction: column; padding: 20px 16px; background: white; border: 1px solid var(--border); border-radius: 2px; cursor: pointer; transition: all 0.2s; margin: 0; }
+.plan-card label:hover { border-color: var(--gold-light); }
+.plan-card input:checked + label { background: var(--gold-pale); border-color: var(--gold); }
+.plan-tag { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-soft); font-weight: 500; margin-bottom: 6px; }
+.plan-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--bark); margin-bottom: 5px; }
+.plan-desc { font-size: 0.75rem; color: var(--text-soft); font-weight: 300; line-height: 1.5; text-transform: none; letter-spacing: 0; }
+.plan-highlight { display: inline-block; background: var(--leaf); color: white; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 1px; margin-bottom: 8px; font-weight: 500; }
+
+/* CONSENT BLOCK */
+.consent-block { border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
+.consent-item { display: flex; gap: 14px; padding: 16px 18px; border-bottom: 1px solid var(--border); background: white; }
+.consent-item:last-child { border-bottom: none; }
+.consent-check { width: 20px; height: 20px; border: 1px solid var(--border); border-radius: 2px; flex-shrink: 0; margin-top: 2px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; background: white; }
+.consent-check.checked { background: var(--leaf); border-color: var(--leaf); }
+.consent-check.checked::after { content: "✓"; font-size: 0.7rem; color: white; font-weight: 600; }
+.consent-text { font-size: 0.84rem; color: var(--text-mid); line-height: 1.6; font-weight: 300; cursor: pointer; }
+.consent-text strong { color: var(--bark); font-weight: 500; }
+.consent-req { color: var(--terracotta); font-size: 0.72rem; margin-left: 4px; }
+
+.divider { display: flex; align-items: center; gap: 16px; margin: 40px 0 36px; }
+.divider-line { flex: 1; height: 1px; background: var(--border); }
+.divider-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-soft); white-space: nowrap; }
+.inline-note { font-size: 0.8rem; color: var(--text-soft); margin-top: 7px; font-weight: 300; line-height: 1.5; }
+
+.callout { padding: 16px 18px 16px 22px; background: white; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 2px; margin-bottom: 28px; }
+.callout-icon { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; display: block; }
+.callout p { font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; font-weight: 300; }
+.callout strong { color: var(--bark); font-weight: 500; }
+
+/* SUBMIT AREA */
+.submit-area { margin-top: 44px; }
+.submit-top { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; border-top: 1px solid var(--border); }
+.btn-back { font-family: var(--sans); font-size: 0.85rem; color: var(--text-soft); background: none; border: none; cursor: pointer; padding: 10px 0; display: flex; align-items: center; gap: 6px; transition: color 0.2s; font-weight: 400; }
+.btn-back:hover { color: var(--charcoal); }
+.btn-submit {
+  font-family: var(--sans); font-size: 0.88rem;
+  background: var(--gold); color: var(--bark);
+  border: none; padding: 18px 44px; border-radius: 2px;
+  cursor: pointer; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+  transition: background 0.25s, transform 0.1s;
+  display: flex; align-items: center; gap: 10px;
+}
+.btn-submit:hover { background: var(--gold-light); }
+.btn-submit:active { transform: scale(0.99); }
+.btn-submit.loading { opacity: 0.7; pointer-events: none; }
+.submit-note { font-size: 0.78rem; color: var(--text-soft); text-align: center; margin-top: 12px; font-weight: 300; }
+
+/* ── SUCCESS STATE ── */
+#successView {
+  display: none;
+  min-height: calc(100vh - 64px);
+  position: relative; z-index: 1;
+}
+#successView.visible { display: block; }
+.success-hero {
+  background: var(--bark);
+  padding: 80px 48px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.success-hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(201,168,76,0.08), transparent 60%);
+}
+.success-mark {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; color: var(--gold);
+  margin-bottom: 28px; position: relative; z-index: 1;
+  animation: pulseIn 0.6s ease;
+}
+@keyframes pulseIn {
+  from { transform: scale(0.7); opacity: 0; }
+  60% { transform: scale(1.05); }
+  to { transform: scale(1); opacity: 1; }
+}
+.success-title { font-family: var(--serif); font-size: clamp(2.4rem,5vw,4rem); font-weight: 400; color: var(--gold-pale); line-height: 1.0; margin-bottom: 14px; position: relative; z-index: 1; }
+.success-title em { font-style: italic; color: var(--gold-light); }
+.success-sub { font-size: 1rem; color: rgba(232,220,196,0.5); font-weight: 300; max-width: 440px; margin: 0 auto; line-height: 1.75; position: relative; z-index: 1; }
+
+.success-body { max-width: 680px; margin: 0 auto; padding: 56px 48px 80px; }
+@media (max-width: 640px) { .success-body { padding: 40px 24px 60px; } }
+.what-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+@media (max-width: 540px) { .what-next-grid { grid-template-columns: 1fr; } }
+.next-card {
+  background: white; border: 1px solid var(--border); border-radius: 2px;
+  padding: 22px 20px; position: relative;
+}
+.next-num { font-family: var(--serif); font-size: 2.5rem; color: rgba(201,168,76,0.15); line-height: 1; margin-bottom: 10px; font-weight: 400; }
+.next-title { font-size: 0.88rem; font-weight: 500; color: var(--bark); margin-bottom: 5px; }
+.next-desc { font-size: 0.8rem; color: var(--text-soft); font-weight: 300; line-height: 1.55; }
+.next-time { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--leaf); font-weight: 500; margin-top: 8px; }
+
+.email-callout {
+  background: var(--cream-warm); border: 1px solid var(--border);
+  border-radius: 2px; padding: 24px;
+  display: flex; align-items: flex-start; gap: 18px;
+  margin-bottom: 32px;
+}
+.email-icon { width: 40px; height: 40px; background: var(--charcoal); border-radius: 2px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.1rem; }
+.email-text-wrap p { font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; font-weight: 300; }
+.email-text-wrap strong { color: var(--bark); font-weight: 500; }
+
+.testimonial-pull {
+  background: var(--charcoal); border-radius: 2px;
+  padding: 32px; text-align: center; position: relative; overflow: hidden;
+}
+.testimonial-pull::before { content: "\201C"; position: absolute; left: 16px; top: -10px; font-family: var(--serif); font-size: 8rem; color: rgba(201,168,76,0.06); line-height: 1; }
+.testimonial-q { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: rgba(245,233,196,0.75); line-height: 1.65; margin-bottom: 16px; font-weight: 400; }
+.testimonial-a { font-size: 0.75rem; color: rgba(232,220,196,0.35); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+
+.page-footer-note { background: var(--charcoal); padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+@media (max-width: 640px) { .page-footer-note { padding: 16px 24px; flex-direction: column; gap: 8px; } }
+.footer-text { font-size: 0.78rem; color: rgba(232,220,196,0.4); letter-spacing: 0.04em; }
+.footer-steps { display: flex; gap: 4px; }
+.footer-step { width: 28px; height: 3px; border-radius: 1px; background: rgba(232,220,196,0.15); }
+.footer-step.done { background: var(--leaf); }
+.footer-step.active { background: var(--gold); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/kinnsoul-home.html" class="nav-logo">
+    <img src="/logo-new.png" alt="KinnSoul logo" class="nav-logo-img">
+    CNX
+  </a>
+</nav>
+
+<!-- ── FORM VIEW ── -->
+<div id="formView">
+
+  <div class="page-hero">
+    <div class="hero-inner">
+      <div class="step-badge"><span>●</span> Final step</div>
+      <span class="eyebrow">Reserve your place</span>
+      <h1 class="page-title">The last step<br>before <em>Chiang Mai.</em></h1>
+      <p class="page-desc">A £350 deposit holds your spot. The team reviews every application personally before confirming — you'll hear from us within 24 hours.</p>
+    </div>
+  </div>
+
+  <!-- PRICING BAND -->
+  <div class="pricing-band">
+    <div class="pricing-band-inner">
+      <div class="price-block">
+        <span class="price-label">Full retreat price</span>
+        <span class="price-amount">£1,995</span>
+        <span class="price-detail">per person · shared room · all-inclusive</span>
+      </div>
+      <div class="price-divider"></div>
+      <div class="deposit-block">
+        <span class="deposit-badge">Secures your place</span>
+        <span class="deposit-amount">£350</span>
+        <span class="deposit-note">deposit today · balance 30 days before arrival</span>
+      </div>
+      <div class="price-divider"></div>
+      <div class="price-block">
+        <span class="price-label">Cohort size</span>
+        <span class="price-amount" style="font-size:1.8rem;">12</span>
+        <span class="price-detail">guests maximum · fills months in advance</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+    <aside class="sidebar">
+      <div class="what-happens">
+        <span class="wh-label">What happens next</span>
+        <div class="wh-step"><div class="wh-num">1</div>We review your application personally</div>
+        <div class="wh-step"><div class="wh-num">2</div>Reply within 24 hours to confirm your space</div>
+        <div class="wh-step"><div class="wh-num">3</div>You receive a secure deposit payment link</div>
+        <div class="wh-step"><div class="wh-num">4</div>Your place is held — welcome to the cohort</div>
+        <div class="wh-step"><div class="wh-num">5</div>Welcome pack arrives 30 days before</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- S1: DEPOSIT READINESS -->
+      <div class="content-section" id="s1">
+        <div class="section-head">
+          <div class="section-number">1</div>
+          <div>
+            <div class="section-title">Deposit <em>readiness</em></div>
+            <div class="section-sub">Tell us where you are — we'll make it easy from here</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-icon">No commitment yet</span>
+          <p>Submitting this form is <strong>not</strong> a payment commitment. We confirm your place first — you only pay after we've spoken or corresponded and you're completely ready.</p>
+        </div>
+
+        <div class="field-group">
+          <label>When you submit this form, what would you like to do next? <span class="req">*</span></label>
+          <div class="plan-grid">
+            <div class="plan-card">
+              <input type="radio" name="depositIntent" id="di1" value="Ready — send me the deposit link" onchange="showDepositSection(false, false)">
+              <label for="di1">
+                <span class="plan-highlight">Ready</span>
+                <span class="plan-title">Send the deposit link</span>
+                <span class="plan-desc">I'm ready to place £350 to secure my space</span>
+              </label>
+            </div>
+            <div class="plan-card">
+              <input type="radio" name="depositIntent" id="di2" value="Questions first" onchange="showDepositSection(true, false)">
+              <label for="di2">
+                <span class="plan-tag">Almost ready</span>
+                <span class="plan-title">I have questions first</span>
+                <span class="plan-desc">Can we have a brief conversation before I commit?</span>
+              </label>
+            </div>
+            <div class="plan-card">
+              <input type="radio" name="depositIntent" id="di3" value="Payment plan needed" onchange="showDepositSection(false, true)">
+              <label for="di3">
+                <span class="plan-tag">Flexible</span>
+                <span class="plan-title">I'd like a payment plan</span>
+                <span class="plan-desc">Let's talk about what works for my situation</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="questionsSection" style="display:none;">
+          <div class="field-group">
+            <label>What would you most like to ask us?</label>
+            <textarea id="questions" placeholder="About the program, teachers, accommodation, what to pack, the area, what to expect from the experience — anything that would help you say yes with confidence." style="min-height:100px;"></textarea>
+          </div>
+          <div class="field-group">
+            <label>Best way to reach you for a quick conversation</label>
+            <div class="choice-grid col3">
+              <div class="choice-card"><input type="radio" name="contactPref" id="cpEmail" value="Email"><label for="cpEmail">Email</label></div>
+              <div class="choice-card"><input type="radio" name="contactPref" id="cpWhatsapp" value="WhatsApp"><label for="cpWhatsapp">WhatsApp</label></div>
+              <div class="choice-card"><input type="radio" name="contactPref" id="cpCall" value="Call"><label for="cpCall">Phone call</label></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="paymentPlanSection" style="display:none;">
+          <div class="field-group">
+            <label>Tell us what would work for you</label>
+            <textarea id="paymentPlan" placeholder="e.g. I'd like to spread the balance over 3 months. Or: I can place a larger deposit now but need flexibility on the balance date." style="min-height:90px;"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"><div class="divider-line"></div><div class="divider-label">A Few Last Questions</div><div class="divider-line"></div></div>
+
+      <!-- S2: FINAL QUESTIONS -->
+      <div class="content-section" id="s2">
+        <div class="section-head">
+          <div class="section-number">2</div>
+          <div>
+            <div class="section-title">Three <em>honest</em><br>questions.</div>
+            <div class="section-sub">We ask every applicant — the answers always surprise us</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>How are you feeling right now about taking this step?</label>
+          <div class="choice-grid col2">
+            <div class="choice-card"><input type="radio" name="feeling" id="f1" value="Excited and ready"><label for="f1">Excited and ready<div class="card-sub-label">I can't wait</div></label></div>
+            <div class="choice-card"><input type="radio" name="feeling" id="f2" value="Ready but nervous"><label for="f2">Ready but nervous<div class="card-sub-label">A healthy kind of scared</div></label></div>
+            <div class="choice-card"><input type="radio" name="feeling" id="f3" value="Still uncertain"><label for="f3">Still a little uncertain<div class="card-sub-label">I'm working up to it</div></label></div>
+            <div class="choice-card"><input type="radio" name="feeling" id="f4" value="Calm and clear"><label for="f4">Calm and clear<div class="card-sub-label">This feels right</div></label></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>What has been the biggest thing holding you back — if anything?
+            <span class="hint">Cost, time, fear of solo travel, not knowing anyone, feeling unworthy of it — all valid. We ask because we might be able to help.</span>
+          </label>
+          <textarea id="barrier" placeholder="e.g. Honestly — the cost. Or: I keep waiting until I'm 'ready enough'. Or: Nothing, I just needed to find the right place." style="min-height:90px;"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label>Is there a question you have that we haven't asked?</label>
+          <textarea id="finalQuestion" placeholder="About the program, the teachers, the specific days, Thai culture, what to pack, whether it's the right fit for you right now — ask it here." style="min-height:80px;"></textarea>
+        </div>
+      </div>
+
+      <div class="divider"><div class="divider-line"></div><div class="divider-label">Consent &amp; Confirmation</div><div class="divider-line"></div></div>
+
+      <!-- S3: CONSENT -->
+      <div class="content-section" id="s3">
+        <div class="section-head">
+          <div class="section-number">3</div>
+          <div>
+            <div class="section-title">A couple of<br><em>quick agreements.</em></div>
+            <div class="section-sub">Required before we can process your application</div>
+          </div>
+        </div>
+
+        <div class="consent-block" id="consentBlock">
+          <div class="consent-item" onclick="toggleConsent('c1')">
+            <div class="consent-check" id="c1-check"></div>
+            <div class="consent-text">
+              I consent to KinnSoul storing my information to manage my retreat application and send pre-retreat communications. I understand I can withdraw consent at any time by contacting the team directly. <span class="consent-req">*</span>
+            </div>
+          </div>
+          <div class="consent-item" onclick="toggleConsent('c2')">
+            <div class="consent-check" id="c2-check"></div>
+            <div class="consent-text">
+              I understand that submitting this form does not guarantee a place. KinnSoul will confirm availability and contact me within 24 hours. <span class="consent-req">*</span>
+            </div>
+          </div>
+          <div class="consent-item" onclick="toggleConsent('c3')">
+            <div class="consent-check" id="c3-check"></div>
+            <div class="consent-text">
+              I consent to receiving occasional KinnSoul communications about future retreats and wellness offerings. I can unsubscribe at any time. <em style="color:var(--text-soft);">(Optional)</em>
+            </div>
+          </div>
+        </div>
+        <p id="consentError" style="display:none;color:var(--terracotta);font-size:0.8rem;margin-top:8px;">Please accept the required agreements to continue.</p>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="submit-area content-section" id="s4">
+        <div class="submit-top">
+          <button class="btn-back" onclick="window.location.href='logistics.html'">← Back</button>
+          <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">
+            Join the Experience
+            <span>→</span>
+          </button>
+        </div>
+        <p class="submit-note">A real person at KinnSoul reads every application. You'll hear back within 24 hours.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="page-footer-note">
+    <span class="footer-text">KinnSoul CNX · 12-Day Retreat · Chiang Mai</span>
+  </div>
+
+</div><!-- /formView -->
+
+<!-- ── SUCCESS VIEW ── -->
+<div id="successView">
+  <div class="success-hero">
+    <div class="success-mark">✦</div>
+    <h1 class="success-title">Your application<br>is <em>with us.</em></h1>
+    <p class="success-sub">Thank you for taking this step. A real person from the KinnSoul team will be in touch within 24 hours.</p>
+  </div>
+
+  <div class="success-body">
+    <div class="what-next-grid">
+      <div class="next-card">
+        <div class="next-num">01</div>
+        <div class="next-title">Check your inbox</div>
+        <div class="next-desc">An automatic confirmation has been sent to your email. If you don't see it, check your spam folder.</div>
+        <div class="next-time">Now</div>
+      </div>
+      <div class="next-card">
+        <div class="next-num">02</div>
+        <div class="next-title">Personal reply from us</div>
+        <div class="next-desc">We review every application ourselves. You'll receive a personal note confirming availability and next steps.</div>
+        <div class="next-time">Within 24 hours</div>
+      </div>
+      <div class="next-card">
+        <div class="next-num">03</div>
+        <div class="next-title">Deposit link sent</div>
+        <div class="next-desc">Once your place is confirmed, we'll send a secure payment link for the £350 deposit. No rush until then.</div>
+        <div class="next-time">After confirmation</div>
+      </div>
+      <div class="next-card">
+        <div class="next-num">04</div>
+        <div class="next-title">Welcome to the cohort</div>
+        <div class="next-desc">Your place is held. A welcome pack with everything you need to know arrives 30 days before the retreat.</div>
+        <div class="next-time">After deposit</div>
+      </div>
+    </div>
+
+    <div class="email-callout">
+      <div class="email-icon">✉</div>
+      <div class="email-text-wrap">
+        <p>While you wait, feel free to write to us directly at <strong>hello@kinnsoul.com</strong> if anything comes up. Every message is read and replied to personally — usually the same day.</p>
+      </div>
+    </div>
+
+    <div class="testimonial-pull">
+      <p class="testimonial-q">"I arrived not knowing what to expect and left knowing exactly who I am again."</p>
+      <div class="testimonial-a">Past KinnSoul guest · Chiang Mai cohort</div>
+    </div>
+  </div>
+
+  <div class="page-footer-note">
+    <span class="footer-text">KinnSoul CNX · kinnsoul.com</span>
+  </div>
+</div>
+
+<script>
+  const consentState = { c1: false, c2: false, c3: false };
+
+  // ─── LocalStorage Helper Functions ───
+  function saveReserveData() {
+    const data = {
+      depositIntent: document.querySelector('input[name="depositIntent"]:checked')?.value || '',
+      questions: document.getElementById('questions')?.value || '',
+      contactPref: document.querySelector('input[name="contactPref"]:checked')?.value || '',
+      paymentPlan: document.getElementById('paymentPlan')?.value || '',
+      feeling: document.querySelector('input[name="feeling"]:checked')?.value || '',
+      barrier: document.getElementById('barrier')?.value || '',
+      finalQuestion: document.getElementById('finalQuestion')?.value || '',
+      consent: consentState
+    };
+    localStorage.setItem('kinnsoul_reserve', JSON.stringify(data));
+  }
+
+  function loadReserveData() {
+    const saved = localStorage.getItem('kinnsoul_reserve');
+    if (saved) {
+      const data = JSON.parse(saved);
+      // Restore radio buttons
+      if (data.depositIntent) {
+        const radio = document.querySelector(`input[name="depositIntent"][value="${data.depositIntent}"]`);
+        if (radio) {
+          radio.checked = true;
+          if (data.depositIntent === 'Questions first') showDepositSection(true, false);
+          else if (data.depositIntent === 'Payment plan needed') showDepositSection(false, true);
+        }
+      }
+      if (data.contactPref) {
+        const radio = document.querySelector(`input[name="contactPref"][value="${data.contactPref}"]`);
+        if (radio) radio.checked = true;
+      }
+      if (data.feeling) {
+        const radio = document.querySelector(`input[name="feeling"][value="${data.feeling}"]`);
+        if (radio) radio.checked = true;
+      }
+      // Restore text fields
+      if (document.getElementById('questions')) document.getElementById('questions').value = data.questions || '';
+      if (document.getElementById('paymentPlan')) document.getElementById('paymentPlan').value = data.paymentPlan || '';
+      if (document.getElementById('barrier')) document.getElementById('barrier').value = data.barrier || '';
+      if (document.getElementById('finalQuestion')) document.getElementById('finalQuestion').value = data.finalQuestion || '';
+    }
+  }
+
+  // Gather all data from all pages for final submission
+  function getAllFormData() {
+    const intakeData = JSON.parse(localStorage.getItem('kinnsoul_intake') || '{}');
+    const logisticsData = JSON.parse(localStorage.getItem('kinnsoul_logistics') || '{}');
+    const reserveData = {
+      depositIntent: document.querySelector('input[name="depositIntent"]:checked')?.value || '',
+      questions: document.getElementById('questions')?.value || '',
+      contactPref: document.querySelector('input[name="contactPref"]:checked')?.value || '',
+      paymentPlan: document.getElementById('paymentPlan')?.value || '',
+      feeling: document.querySelector('input[name="feeling"]:checked')?.value || '',
+      barrier: document.getElementById('barrier')?.value || '',
+      finalQuestion: document.getElementById('finalQuestion')?.value || '',
+      consentData: consentState.c1,
+      consentAvailability: consentState.c2,
+      consentMarketing: consentState.c3
+    };
+    
+    return {
+      ...intakeData,
+      ...logisticsData,
+      ...reserveData,
+      submittedAt: new Date().toISOString()
+    };
+  }
+
+  // Load saved data on page load
+  document.addEventListener('DOMContentLoaded', loadReserveData);
+
+  function toggleConsent(id) {
+    consentState[id] = !consentState[id];
+    const check = document.getElementById(id + '-check');
+    check.classList.toggle('checked', consentState[id]);
+    document.getElementById('consentError').style.display = 'none';
+  }
+
+  function showDepositSection(questions, plan) {
+    document.getElementById('questionsSection').style.display = questions ? 'block' : 'none';
+    document.getElementById('paymentPlanSection').style.display = plan ? 'block' : 'none';
+  }
+
+  function handleSubmit() {
+    if (!consentState.c1 || !consentState.c2) {
+      document.getElementById('consentError').style.display = 'block';
+      document.getElementById('s3').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Gather and log all form data (can be sent to backend here)
+    const allData = getAllFormData();
+    console.log('Complete Application Data:', allData);
+    
+    // Save final reserve data
+    saveReserveData();
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Submitting...';
+    btn.classList.add('loading');
+    setTimeout(() => {
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('successView').classList.add('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Optionally clear localStorage after successful submission
+      // localStorage.removeItem('kinnsoul_intake');
+      // localStorage.removeItem('kinnsoul_logistics');
+      // localStorage.removeItem('kinnsoul_reserve');
+    }, 900);
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.content-section').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KinnSoul CNX · Travel & Logistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C; --gold-light: #E8C87A; --gold-pale: #F5E9C4;
+  --cream: #F2F9F5; --cream-warm: #E8F5EE; --sand: #C8E6D4;
+  --terracotta: #2E7D52; --terracotta-soft: #5BAF78; --clay-pale: #D4EDE0;
+  --bark: #0D2B1A; --charcoal: #1A3D28; --text-mid: #2D5C3F; --text-soft: #5A8A6A;
+  --border: #C2DDD0; --leaf: #3D8C5A; --leaf-light: #5BAF78;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Jost', -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--cream); color: var(--charcoal); line-height: 1.6; -webkit-font-smoothing: antialiased; font-weight: 400; min-height: 100vh; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.25; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.18 0 0 0 0 0.10 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+nav { position: sticky; top: 0; z-index: 100; background: var(--charcoal); border-bottom: 1px solid rgba(232,200,122,0.12); padding: 0 48px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: 0.06em; color: var(--gold-light); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-logo-img { height: 36px; width: auto; display: block; }
+.nav-logo-mark { width: 32px; height: 32px; border: 1px solid rgba(232,200,122,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--gold); }
+.nav-progress { display: flex; gap: 6px; align-items: center; }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(232,220,196,0.2); }
+.nav-dot.done { background: var(--leaf); }
+.nav-dot.active { background: var(--gold); width: 18px; border-radius: 3px; }
+.nav-right { font-size: 0.78rem; color: rgba(232,220,196,0.4); letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* HERO - warm sand tone, map aesthetic */
+.page-hero {
+  background: var(--cream-warm);
+  padding: 56px 48px 48px;
+  position: relative; overflow: hidden; z-index: 1;
+  border-bottom: 1px solid var(--border);
+}
+.hero-inner { max-width: 740px; position: relative; z-index: 1; }
+/* Coordinate decoration */
+.page-hero::after {
+  content: "18.7883° N\A 98.9853° E";
+  position: absolute; right: 48px; top: 50%; transform: translateY(-50%);
+  font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.15em;
+  color: rgba(44,36,29,0.08); white-space: pre; text-align: right;
+  font-weight: 300; line-height: 2.2; pointer-events: none;
+  font-size: 2.5rem;
+}
+.eyebrow { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--terracotta); font-weight: 500; margin-bottom: 14px; display: block; }
+.eyebrow::before { content: "—— "; letter-spacing: 0; }
+.step-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--charcoal); color: var(--gold); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; margin-bottom: 22px; }
+.page-title { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 400; color: var(--bark); line-height: 1.0; margin-bottom: 16px; }
+.page-title em { font-style: italic; color: var(--terracotta); }
+.page-desc { font-size: 1rem; color: var(--text-mid); font-weight: 300; line-height: 1.75; max-width: 520px; }
+
+.page-wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 240px 1fr; max-width: 1100px; margin: 0 auto; padding: 0 48px; gap: 60px; align-items: start; }
+@media (max-width: 860px) { .page-wrap { grid-template-columns: 1fr; padding: 0 24px; gap: 0; } .sidebar { display: none; } .page-hero { padding: 40px 24px 36px; } nav { padding: 0 24px; } }
+
+.sidebar { padding: 48px 0 80px; position: sticky; top: 80px; }
+.sidebar-label { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-soft); font-weight: 500; margin-bottom: 12px; display: block; }
+.sidebar-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; color: var(--text-soft); }
+.sidebar-item:last-child { border-bottom: none; }
+.sidebar-item.active { color: var(--bark); font-weight: 500; }
+.sidebar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+.sidebar-item.active .sidebar-dot { background: var(--terracotta); }
+.sidebar-item.done .sidebar-dot { background: var(--leaf); }
+.travel-tip { background: var(--cream-warm); border: 1px solid var(--border); border-radius: 2px; padding: 16px; margin-top: 28px; }
+.travel-tip-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--leaf); font-weight: 600; margin-bottom: 8px; display: block; }
+.travel-tip p { font-size: 0.78rem; color: var(--text-mid); line-height: 1.65; font-weight: 300; }
+
+.main-content { padding: 48px 0 100px; }
+.content-section { margin-bottom: 52px; opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.content-section.visible { opacity: 1; transform: translateY(0); }
+.section-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+.section-number { width: 36px; height: 36px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--serif); font-size: 1rem; color: var(--text-soft); border-radius: 2px; margin-top: 4px; }
+.section-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--bark); line-height: 1.15; margin-bottom: 4px; }
+.section-title em { font-style: italic; }
+.section-sub { font-size: 0.85rem; color: var(--text-soft); font-weight: 300; }
+
+.field-group { margin-bottom: 28px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+label { display: block; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
+label .req { color: var(--terracotta); margin-left: 3px; }
+label .hint { display: block; font-size: 0.75rem; font-weight: 300; color: var(--text-soft); text-transform: none; letter-spacing: 0; margin-top: 3px; line-height: 1.5; }
+input[type="text"], input[type="tel"], input[type="date"], input[type="email"], select, textarea {
+  width: 100%; padding: 13px 16px; background: white; border: 1px solid var(--border); border-radius: 2px; font-family: var(--sans); font-size: 0.95rem; color: var(--charcoal); transition: border-color 0.2s, box-shadow 0.2s; appearance: none; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+textarea { resize: vertical; min-height: 90px; line-height: 1.65; }
+select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A6F64' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; cursor: pointer; }
+
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.choice-grid.col2 { grid-template-columns: 1fr 1fr; }
+.choice-grid.col3 { grid-template-columns: repeat(3, 1fr); }
+.choice-card input { display: none; }
+.choice-card label { display: block; padding: 12px 14px; background: white; border: 1px solid var(--border); border-radius: 2px; cursor: pointer; font-size: 0.84rem; font-weight: 400; color: var(--text-mid); text-transform: none; letter-spacing: 0.01em; line-height: 1.4; transition: all 0.2s; text-align: center; margin: 0; }
+.choice-card label:hover { border-color: var(--gold-light); color: var(--charcoal); }
+.choice-card input:checked + label { background: var(--gold-pale); border-color: var(--gold); color: var(--bark); font-weight: 500; }
+
+/* ROOM CARDS */
+.room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 560px) { .room-grid { grid-template-columns: 1fr; } }
+.room-card input { display: none; }
+.room-card label {
+  display: flex; flex-direction: column;
+  padding: 22px 18px; background: white; border: 1px solid var(--border);
+  border-radius: 2px; cursor: pointer; transition: all 0.2s; margin: 0;
+}
+.room-card label:hover { border-color: var(--gold-light); }
+.room-card input:checked + label { background: var(--gold-pale); border-color: var(--gold); }
+.room-icon-wrap {
+  width: 44px; height: 44px; border: 1px solid var(--border);
+  border-radius: 2px; display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px; background: var(--cream);
+  font-family: var(--serif); font-size: 1.2rem; color: var(--text-soft);
+  transition: all 0.2s;
+}
+.room-card input:checked + label .room-icon-wrap { border-color: var(--gold); background: white; color: var(--gold); }
+.room-name-label { font-size: 0.88rem; font-weight: 500; color: var(--bark); text-transform: none; letter-spacing: 0; margin-bottom: 4px; }
+.room-price-label { font-size: 0.8rem; color: var(--text-mid); font-weight: 400; text-transform: none; letter-spacing: 0; }
+.room-detail { font-size: 0.72rem; color: var(--text-soft); font-weight: 300; margin-top: 6px; line-height: 1.4; text-transform: none; letter-spacing: 0; }
+
+/* COHORT SELECTOR */
+.cohort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cohort-card input { display: none; }
+.cohort-card label {
+  display: flex; flex-direction: column; padding: 18px 18px;
+  background: white; border: 1px solid var(--border); border-radius: 2px;
+  cursor: pointer; transition: all 0.2s; margin: 0; position: relative;
+}
+.cohort-card label:hover { border-color: var(--gold-light); }
+.cohort-card input:checked + label { background: var(--gold-pale); border-color: var(--gold); }
+.cohort-badge { position: absolute; top: 14px; right: 14px; background: var(--leaf); color: white; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 1px; font-weight: 500; }
+.cohort-season { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); font-weight: 500; margin-bottom: 5px; }
+.cohort-dates { font-family: var(--serif); font-size: 1.05rem; color: var(--bark); font-weight: 400; margin-bottom: 4px; }
+.cohort-spots { font-size: 0.75rem; color: var(--text-soft); font-weight: 300; }
+
+/* EMERGENCY CARD */
+.emerg-wrap { background: var(--cream-warm); border: 1px solid var(--border); border-radius: 2px; padding: 24px; }
+.emerg-label { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terracotta); font-weight: 600; margin-bottom: 14px; display: block; }
+
+.divider { display: flex; align-items: center; gap: 16px; margin: 40px 0 36px; }
+.divider-line { flex: 1; height: 1px; background: var(--border); }
+.divider-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-soft); white-space: nowrap; }
+.inline-note { font-size: 0.8rem; color: var(--text-soft); margin-top: 7px; font-weight: 300; line-height: 1.5; }
+
+.callout { padding: 16px 18px 16px 22px; background: white; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 2px; margin-bottom: 28px; }
+.callout-icon { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; display: block; }
+.callout p { font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; font-weight: 300; }
+.callout strong { color: var(--bark); font-weight: 500; }
+
+.form-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--border); }
+.btn-back { font-family: var(--sans); font-size: 0.85rem; color: var(--text-soft); background: none; border: none; cursor: pointer; padding: 10px 0; display: flex; align-items: center; gap: 6px; transition: color 0.2s; font-weight: 400; }
+.btn-back:hover { color: var(--charcoal); }
+.btn-next { font-family: var(--sans); font-size: 0.85rem; background: var(--charcoal); color: var(--gold-pale); border: none; padding: 15px 36px; border-radius: 2px; cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; transition: background 0.25s; display: flex; align-items: center; gap: 8px; }
+.btn-next:hover { background: var(--bark); }
+.btn-save { font-family: var(--sans); font-size: 0.78rem; color: var(--text-soft); background: none; border: 1px solid var(--border); padding: 10px 18px; border-radius: 2px; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; transition: all 0.2s; }
+.btn-save:hover { border-color: var(--gold); color: var(--charcoal); }
+.nav-left { display: flex; gap: 12px; align-items: center; }
+
+.page-footer-note { background: var(--charcoal); padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+@media (max-width: 640px) { .page-footer-note { padding: 16px 24px; flex-direction: column; gap: 8px; } }
+.footer-text { font-size: 0.78rem; color: rgba(232,220,196,0.4); letter-spacing: 0.04em; }
+.footer-steps { display: flex; gap: 4px; }
+.footer-step { width: 28px; height: 3px; border-radius: 1px; background: rgba(232,220,196,0.15); }
+.footer-step.done { background: var(--leaf); }
+.footer-step.active { background: var(--gold); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/kinnsoul-home.html" class="nav-logo">
+    <img src="/logo-new.png" alt="KinnSoul logo" class="nav-logo-img">
+    CNX
+  </a>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Travel</span>
+    <h1 class="page-title">Getting you<br><em>to Chiang Mai.</em></h1>
+    <p class="page-desc">The practical layer — cohort dates, your room, arrival details, and the people who need to know you're there. We take care of everything from the moment your flight lands.</p>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <aside class="sidebar">
+    <div class="travel-tip">
+      <span class="travel-tip-label">Airport note</span>
+      <p>You fly into <strong>CNX</strong> — Chiang Mai International. Your private airport transfer is included in the retreat price. We'll be there.</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- S1: COHORT -->
+    <div class="content-section" id="s1">
+      <div class="section-head">
+        <div class="section-number">1</div>
+        <div>
+          <div class="section-title">Which <em>cohort</em></div>
+          <div class="section-sub">12 guests per cohort — they fill quietly and months in advance</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon">Availability</span>
+        <p>Submitting this form does not reserve a place. We confirm availability and send a deposit link within <strong>24 hours</strong> of receiving your application.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Preferred cohort <span class="req">*</span></label>
+        <div class="cohort-grid">
+          <div class="cohort-card">
+            <input type="radio" name="cohort" id="c1" value="Cohort 1">
+            <label for="c1">
+              <div class="cohort-badge">Forming</div>
+              <div class="cohort-season">Early 2026</div>
+              <div class="cohort-dates">Cohort 1</div>
+              <div class="cohort-spots">Dates TBC · enquire for availability</div>
+            </label>
+          </div>
+          <div class="cohort-card">
+            <input type="radio" name="cohort" id="c2" value="Cohort 2">
+            <label for="c2">
+              <div class="cohort-season">Mid 2026</div>
+              <div class="cohort-dates">Cohort 2</div>
+              <div class="cohort-spots">Dates TBC · enquire for availability</div>
+            </label>
+          </div>
+          <div class="cohort-card">
+            <input type="radio" name="cohort" id="c3" value="Cohort 3">
+            <label for="c3">
+              <div class="cohort-season">Late 2026</div>
+              <div class="cohort-dates">Cohort 3</div>
+              <div class="cohort-spots">Dates TBC · enquire for availability</div>
+            </label>
+          </div>
+          <div class="cohort-card">
+            <input type="radio" name="cohort" id="cFlex" value="Flexible">
+            <label for="cFlex">
+              <div class="cohort-season">Flexible</div>
+              <div class="cohort-dates">Any cohort</div>
+              <div class="cohort-spots">Suggest the best fit for me</div>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-label">Accommodation</div><div class="divider-line"></div></div>
+
+    <!-- S2: ROOM -->
+    <div class="content-section" id="s2">
+      <div class="section-head">
+        <div class="section-number">2</div>
+        <div>
+          <div class="section-title">Your <em>room</em></div>
+          <div class="section-sub">All options include the full retreat program — nothing extra</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Room preference <span class="req">*</span></label>
+        <div class="room-grid">
+          <div class="room-card">
+            <input type="radio" name="room" id="rShared" value="Shared — £1,995">
+            <label for="rShared">
+              <div class="room-icon-wrap">◌◌</div>
+              <span class="room-name-label">Shared room</span>
+              <span class="room-price-label">£1,995 per person</span>
+              <span class="room-detail">Twin setup · shared with one other guest · bathroom en-suite</span>
+            </label>
+          </div>
+          <div class="room-card">
+            <input type="radio" name="room" id="rPrivate" value="Private — price on request">
+            <label for="rPrivate">
+              <div class="room-icon-wrap">◌</div>
+              <span class="room-name-label">Private room</span>
+              <span class="room-price-label">Price on request</span>
+              <span class="room-detail">Solo occupancy · full privacy · en-suite bathroom</span>
+            </label>
+          </div>
+          <div class="room-card">
+            <input type="radio" name="room" id="rCouple" value="Couple / double">
+            <label for="rCouple">
+              <div class="room-icon-wrap">∞</div>
+              <span class="room-name-label">Couple / double</span>
+              <span class="room-price-label">Price on request</span>
+              <span class="room-detail">For partners attending together · double bed or twin</span>
+            </label>
+          </div>
+        </div>
+        <p class="inline-note">Deposit is the same regardless of room type. We'll confirm pricing and availability for private/couples options when we reply.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Are you coming with a partner or friend?</label>
+        <div class="choice-grid col3">
+          <div class="choice-card"><input type="radio" name="companion" id="compNo" value="Solo" onchange="toggleCompanion(false)"><label for="compNo">Solo</label></div>
+          <div class="choice-card"><input type="radio" name="companion" id="compFriend" value="With a friend" onchange="toggleCompanion(true)"><label for="compFriend">With a friend</label></div>
+          <div class="choice-card"><input type="radio" name="companion" id="compPartner" value="With my partner" onchange="toggleCompanion(true)"><label for="compPartner">With my partner</label></div>
+        </div>
+      </div>
+      <div id="companionDetail" style="display:none;">
+        <div class="field-group">
+          <label>Your companion's full name</label>
+          <input type="text" id="companionName" placeholder="They may submit their own form separately — that's fine.">
+        </div>
+        <div class="field-group">
+          <label>Their email address</label>
+          <input type="text" id="companionEmail" placeholder="We'll link your applications.">
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-label">Arrival</div><div class="divider-line"></div></div>
+
+    <!-- S3: ARRIVAL -->
+    <div class="content-section" id="s3">
+      <div class="section-head">
+        <div class="section-number">3</div>
+        <div>
+          <div class="section-title">Your <em>arrival</em></div>
+          <div class="section-sub">We arrange private airport transfers — this is included</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label>Anticipated arrival date</label>
+          <input type="date" id="arrivalDate">
+        </div>
+        <div class="field-group">
+          <label>Approximate arrival time at CNX</label>
+          <select id="arrivalTime">
+            <option value="">I don't know yet</option>
+            <option>Morning — before 12:00</option>
+            <option>Afternoon — 12:00 to 17:00</option>
+            <option>Evening — 17:00 to 21:00</option>
+            <option>Late — after 21:00</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Flight number (if already booked)
+          <span class="hint">Optional — helps us coordinate your transfer driver.</span>
+        </label>
+        <input type="text" id="flightNum" placeholder="e.g. TG2123 arriving 14:35">
+      </div>
+
+      <div class="field-group">
+        <label>Departure date (end of retreat)</label>
+        <input type="date" id="departureDate">
+        <p class="inline-note">Return transfer is also included. We'll confirm the departure schedule once your booking is confirmed.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Do you need any visa or entry support for Thailand?</label>
+        <div class="choice-grid col3">
+          <div class="choice-card"><input type="radio" name="visa" id="vNo" value="No — handled"><label for="vNo">No — all sorted</label></div>
+          <div class="choice-card"><input type="radio" name="visa" id="vYes" value="I need guidance"><label for="vYes">Would appreciate guidance</label></div>
+          <div class="choice-card"><input type="radio" name="visa" id="vUnk" value="Not sure yet"><label for="vUnk">Not sure yet</label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-label">Emergency Contact</div><div class="divider-line"></div></div>
+
+    <!-- S4: EMERGENCY -->
+    <div class="content-section" id="s4">
+      <div class="section-head">
+        <div class="section-number">4</div>
+        <div>
+          <div class="section-title">Emergency <em>contact</em></div>
+          <div class="section-sub">Required — we hope to never use this</div>
+        </div>
+      </div>
+
+      <div class="emerg-wrap">
+        <span class="emerg-label">Kept on secure file · only accessed in emergency</span>
+        <div class="field-row" style="margin-bottom:20px;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label>Full name <span class="req">*</span></label>
+            <input type="text" id="emergName" placeholder="Their full name" required>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label>Relationship <span class="req">*</span></label>
+            <input type="text" id="emergRelation" placeholder="e.g. Partner, Parent, Sibling" required>
+          </div>
+        </div>
+        <div class="field-row" style="margin-bottom:0;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label>Phone / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="emergPhone" placeholder="+44 7700 000000" required>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label>Email</label>
+            <input type="text" id="emergEmail" placeholder="Optional backup">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-label">Anything else</div><div class="divider-line"></div></div>
+
+    <!-- S5: NOTES -->
+    <div class="content-section" id="s5">
+      <div class="section-head">
+        <div class="section-number">5</div>
+        <div>
+          <div class="section-title">Additional <em>notes</em></div>
+          <div class="section-sub">Access needs, surprises, things we should prepare for</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Anything else we should know before you arrive?</label>
+        <textarea id="extraNotes" placeholder="Specific access requirements, sensory needs, surprises you're planning for a companion, a phobia we should be gently aware of, or anything else that would help us prepare a wonderful welcome." style="min-height:100px;"></textarea>
+      </div>
+    </div>
+
+    <div class="form-nav">
+      <div class="nav-left">
+        <button class="btn-back" onclick="window.location.href='intake-form.html'">← Back</button>
+      </div>
+      <button class="btn-next" onclick="goToReserve()">Continue Journey <span>→</span></button>
+    </div>
+
+  </main>
+</div>
+
+
+
+<script>
+  // ─── LocalStorage Helper Functions ───
+  function saveLogisticsData() {
+    const data = {
+      cohort: document.querySelector('input[name="cohort"]:checked')?.value || '',
+      room: document.querySelector('input[name="room"]:checked')?.value || '',
+      companion: document.querySelector('input[name="companion"]:checked')?.value || '',
+      companionName: document.getElementById('companionName')?.value || '',
+      companionEmail: document.getElementById('companionEmail')?.value || '',
+      arrivalDate: document.getElementById('arrivalDate')?.value || '',
+      arrivalTime: document.getElementById('arrivalTime')?.value || '',
+      flightNum: document.getElementById('flightNum')?.value || '',
+      departureDate: document.getElementById('departureDate')?.value || '',
+      visa: document.querySelector('input[name="visa"]:checked')?.value || '',
+      emergName: document.getElementById('emergName')?.value || '',
+      emergRelation: document.getElementById('emergRelation')?.value || '',
+      emergPhone: document.getElementById('emergPhone')?.value || '',
+      emergEmail: document.getElementById('emergEmail')?.value || '',
+      extraNotes: document.getElementById('extraNotes')?.value || ''
+    };
+    localStorage.setItem('kinnsoul_logistics', JSON.stringify(data));
+  }
+
+  function loadLogisticsData() {
+    const saved = localStorage.getItem('kinnsoul_logistics');
+    if (saved) {
+      const data = JSON.parse(saved);
+      // Restore radio buttons
+      if (data.cohort) {
+        const cohortRadio = document.querySelector(`input[name="cohort"][value="${data.cohort}"]`);
+        if (cohortRadio) cohortRadio.checked = true;
+      }
+      if (data.room) {
+        const roomRadio = document.querySelector(`input[name="room"][value="${data.room}"]`);
+        if (roomRadio) roomRadio.checked = true;
+      }
+      if (data.companion) {
+        const companionRadio = document.querySelector(`input[name="companion"][value="${data.companion}"]`);
+        if (companionRadio) {
+          companionRadio.checked = true;
+          if (data.companion !== 'Solo') toggleCompanion(true);
+        }
+      }
+      if (data.visa) {
+        const visaRadio = document.querySelector(`input[name="visa"][value="${data.visa}"]`);
+        if (visaRadio) visaRadio.checked = true;
+      }
+      // Restore text fields
+      if (document.getElementById('companionName')) document.getElementById('companionName').value = data.companionName || '';
+      if (document.getElementById('companionEmail')) document.getElementById('companionEmail').value = data.companionEmail || '';
+      if (document.getElementById('arrivalDate')) document.getElementById('arrivalDate').value = data.arrivalDate || '';
+      if (document.getElementById('arrivalTime')) document.getElementById('arrivalTime').value = data.arrivalTime || '';
+      if (document.getElementById('flightNum')) document.getElementById('flightNum').value = data.flightNum || '';
+      if (document.getElementById('departureDate')) document.getElementById('departureDate').value = data.departureDate || '';
+      if (document.getElementById('emergName')) document.getElementById('emergName').value = data.emergName || '';
+      if (document.getElementById('emergRelation')) document.getElementById('emergRelation').value = data.emergRelation || '';
+      if (document.getElementById('emergPhone')) document.getElementById('emergPhone').value = data.emergPhone || '';
+      if (document.getElementById('emergEmail')) document.getElementById('emergEmail').value = data.emergEmail || '';
+      if (document.getElementById('extraNotes')) document.getElementById('extraNotes').value = data.extraNotes || '';
+    }
+  }
+
+  // Load saved data on page load
+  document.addEventListener('DOMContentLoaded', loadLogisticsData);
+
+  function goToReserve() {
+    // Validate required fields
+    const emergName = document.getElementById('emergName');
+    const emergRelation = document.getElementById('emergRelation');
+    const emergPhone = document.getElementById('emergPhone');
+    
+    let valid = true;
+    [emergName, emergRelation, emergPhone].forEach(el => {
+      if (!el.value.trim()) {
+        el.classList.add('has-error');
+        valid = false;
+      } else {
+        el.classList.remove('has-error');
+      }
+    });
+
+    if (!valid) {
+      alert('Please fill in the required emergency contact fields before continuing.');
+      return;
+    }
+
+    // Save data to localStorage
+    saveLogisticsData();
+    
+    // Navigate to reserve page
+    window.location.href = 'reserve.html';
+  }
+
+  function toggleCompanion(show) {
+    document.getElementById('companionDetail').style.display = show ? 'block' : 'none';
+  }
+
+  // Remove error on input
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', () => el.classList.remove('has-error'));
+    el.addEventListener('change', () => el.classList.remove('has-error'));
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.content-section').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
