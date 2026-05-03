@@ -23,6 +23,7 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 
 nav { position: sticky; top: 0; z-index: 100; background: var(--charcoal); border-bottom: 1px solid rgba(232,200,122,0.12); padding: 0 48px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
 .nav-logo { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: 0.06em; color: var(--gold-light); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-logo-img { height: 36px; width: auto; display: block; }
 .nav-logo-mark { width: 32px; height: 32px; border: 1px solid rgba(232,200,122,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--gold); }
 .nav-progress { display: flex; gap: 6px; align-items: center; }
 .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(232,220,196,0.2); }
@@ -172,9 +173,9 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 <body>
 
 <nav>
-  <a href="#" class="nav-logo">
-    <div class="nav-logo-mark">K</div>
-    KinnSoul CNX
+  <a href="/kinnsoul-home.html" class="nav-logo">
+    <img src="/logo-new.png" alt="KinnSoul logo" class="nav-logo-img">
+    CNX
   </a>
 </nav>
 
