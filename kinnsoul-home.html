@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KinnSoul — Wellness Rooted in Nature, Lived with Intention</title>
+<meta name="description" content="KinnSoul creates transformative wellness retreats rooted in Thai culinary wisdom, mindful living, and nature. UK, Europe & Chiang Mai.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --jungle: #0D2B1A;
+  --jungle-mid: #1A4228;
+  --jungle-soft: #2D6644;
+  --leaf: #3D8C5A;
+  --leaf-light: #5BAF78;
+  --leaf-pale: #A8D5B5;
+  --gold: #C9A84C;
+  --gold-light: #E8C87A;
+  --gold-pale: #F5E9C4;
+  --cream: #FAF5EC;
+  --cream-warm: #F5EDDD;
+  --sand: #E8DCC4;
+  --sand-dark: #D4C4A3;
+  --terracotta: #B8623D;
+  --terracotta-soft: #D49374;
+  --clay-pale: #F0E0D0;
+  --mist: #EEF5EE;
+  --mist-warm: #F4FAF4;
+  --orchid: #7B3F6E;
+  --bark: #1C1008;
+  --charcoal: #2B241D;
+  --text-dark: #1C1008;
+  --text-mid: #4A4038;
+  --text-soft: #7A6F64;
+  --border-soft: #E5DCC8;
+  --border-green: #C2DEC8;
+  --ff-display: 'Playfair Display', serif;
+  --ff-body: 'Jost', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--jungle);
+  border-bottom: 1px solid rgba(232, 220, 196, 0.12);
+  padding: 0 60px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  max-width: 100%;
+  width: 100%;
+}
+
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-logo-img {
+  height: 88px;
+  width: auto;
+  display: block;
+}
+
+.nav-logo-text {
+  display: inline-block;
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--sand);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+
+/* ── DROPDOWN ── */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.nav-dropdown-toggle::after {
+  content: '';
+  border: solid var(--sand);
+  border-width: 0 1.5px 1.5px 0;
+  display: inline-block;
+  padding: 3px;
+  transform: rotate(45deg);
+  transition: transform 0.2s, border-color 0.2s;
+  margin-top: -2px;
+}
+
+.nav-dropdown:hover .nav-dropdown-toggle::after {
+  transform: rotate(-135deg);
+  border-color: var(--gold-light);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--jungle);
+  min-width: 200px;
+  padding: 12px 0;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s, transform 0.25s;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 200;
+  border: 1px solid rgba(232, 220, 196, 0.12);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown-menu li {
+  list-style: none;
+}
+
+.nav-dropdown-menu a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--sand);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-dropdown-menu a:hover {
+  background: rgba(201, 168, 76, 0.1);
+  color: var(--gold-light);
+}
+
+.nav-dropdown-menu .dropdown-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-soft);
+  padding: 8px 20px 4px;
+  display: block;
+}
+
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--jungle) !important;
+  padding: 10px 24px;
+  border-radius: 2px;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  transition: background 0.2s !important;
+}
+
+.nav-cta:hover { background: var(--gold-light) !important; }
+
+.nav-toggle { display: none; background: none; border: none; color: var(--gold-light); cursor: pointer; }
+
+/* ── HERO ── */
+.hero {
+  min-height: calc(100svh - 68px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  background: linear-gradient(135deg, var(--jungle) 0%, var(--jungle) 100%);
+  padding: clamp(56px, 8vw, 100px) clamp(28px, 5vw, 60px) clamp(48px, 7vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-left > div {
+  width: min(100%, 560px);
+  position: relative;
+  z-index: 3;
+}
+
+.hero-left::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  background: var(--jungle);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(28px, 5vw, 48px);
+  max-width: 100%;
+  overflow: visible;
+}
+
+.hero-eyebrow-line {
+  width: 40px;
+  flex: 0 0 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-eyebrow span {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+  white-space: normal;
+  min-width: 0;
+  overflow: visible;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(42px, 5.2vw, 68px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+  margin-bottom: clamp(22px, 3vw, 32px);
+  padding-top: clamp(8px, 2vw, 16px);
+  overflow-wrap: break-word;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-body-text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--sand);
+  max-width: min(100%, 460px);
+  margin-bottom: clamp(32px, 5vw, 48px);
+  overflow-wrap: break-word;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--jungle);
+  padding: 15px 32px;
+  border: none;
+  border-radius: 2px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover { background: var(--gold-light); }
+
+.btn-ghost {
+  color: var(--sand);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(232, 220, 196, 0.25);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-ghost:hover { color: var(--gold-light); border-color: var(--gold); }
+
+.hero-right {
+  background: var(--cream-warm);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  padding: 80px 60px;
+}
+
+.hero-image-placeholder {
+  width: 100%;
+  height: 480px;
+  background: var(--sand);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--sand-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-image-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(184,98,61,0.05) 20px, rgba(184,98,61,0.05) 21px);
+}
+
+.placeholder-icon {
+  width: 48px;
+  height: 48px;
+  stroke: var(--terracotta);
+  fill: none;
+  stroke-width: 1;
+  position: relative;
+}
+
+.placeholder-label {
+  font-size: 12px;
+  color: var(--text-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.hero-stats {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--sand-dark);
+  border: 1px solid var(--sand-dark);
+  border-radius: 3px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 720px;
+}
+
+.hero-stat {
+  background: var(--jungle);
+  padding: 18px 20px;
+  text-align: center;
+}
+
+.hero-stat-num {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  color: var(--sand);
+  letter-spacing: 0.06em;
+}
+
+/* ── SECTION BASE ── */
+.section { padding: 100px 60px; box-sizing: border-box; width: 100%; }
+.section-inner { max-width: 1140px; margin: 0 auto; }
+
+.section-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.section-tag-line {
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-tag span {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.section-heading {
+  font-family: var(--ff-display);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.section-heading em { font-style: italic; color: var(--terracotta); }
+
+.section-intro {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-mid);
+  max-width: 640px;
+}
+
+/* ── ABOUT / HOSTS ── */
+.about-section { background: var(--cream-warm); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+
+.about-intro-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  margin-top: 48px;
+  margin-bottom: 80px;
+  align-items: start;
+}
+
+.about-intro-left h3 {
+  font-family: var(--ff-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--jungle);
+  margin-bottom: 18px;
+}
+
+.about-intro-left h3 em { font-style: italic; color: var(--terracotta); }
+
+.about-intro-left p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-mid);
+  margin-bottom: 16px;
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.about-value {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  padding: 24px;
+  transition: background 0.2s;
+}
+
+.about-value:hover { background: var(--gold-pale); }
+
+.about-value-num {
+  font-family: var(--ff-display);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+}
+
+.about-value-title {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  color: var(--jungle);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.about-value-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.hosts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.host-card {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.host-photo {
+  width: 140px;
+  height: 140px;
+  background: var(--clay-pale);
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.host-photo-label {
+  font-size: 10px;
+  color: var(--text-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 10px;
+}
+
+.host-photo svg { stroke: var(--terracotta); fill: none; stroke-width: 1; }
+
+.host-role {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.host-name {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  color: var(--jungle);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.host-bio {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-mid);
+  margin-bottom: 14px;
+}
+
+.host-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.host-tag {
+  font-size: 11px;
+  background: var(--cream-warm);
+  border: 1px solid var(--border-soft);
+  padding: 5px 12px;
+  border-radius: 2px;
+  color: var(--jungle);
+  letter-spacing: 0.04em;
+}
+
+/* ── PROGRAMS ── */
+.programs-section { background: var(--cream); }
+
+.programs-head-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.program-card {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+.program-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -20px rgba(13,43,26,0.2);
+}
+
+.program-image {
+  height: 260px;
+  background: var(--jungle-mid);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.program-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(93,175,120,0.08) 20px, rgba(93,175,120,0.08) 21px);
+}
+
+.program-image.alt { background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-soft) 100%); }
+
+.program-image svg { stroke: var(--leaf-pale); fill: none; stroke-width: 1; position: relative; width: 48px; height: 48px; }
+
+.program-image.alt svg { stroke: var(--cream); }
+
+.program-image-label {
+  font-size: 11px;
+  color: var(--leaf-pale);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.program-image.alt .program-image-label { color: var(--cream); }
+
+.program-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: var(--gold);
+  color: var(--jungle);
+  padding: 6px 14px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.program-badge.signature { background: var(--jungle); color: var(--gold-light); }
+
+.program-body {
+  padding: 32px 32px 36px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.program-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+}
+
+.program-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.program-meta-item svg { width: 14px; height: 14px; stroke: var(--leaf); fill: none; stroke-width: 1.5; }
+
+.program-title {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--jungle);
+  margin-bottom: 12px;
+}
+
+.program-title em { font-style: italic; color: var(--terracotta); }
+
+.program-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-mid);
+  margin-bottom: 22px;
+}
+
+.program-features {
+  list-style: none;
+  margin-bottom: 28px;
+}
+
+.program-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.5;
+}
+
+.program-features svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--leaf);
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.program-footer {
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.program-price-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.program-price-label {
+  font-size: 10px;
+  color: var(--text-soft);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.program-price {
+  font-family: var(--ff-display);
+  font-size: 26px;
+  color: var(--jungle);
+  line-height: 1;
+}
+
+.program-price-sub {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.btn-program {
+  background: var(--jungle);
+  color: var(--cream);
+  padding: 12px 24px;
+  border: none;
+  border-radius: 2px;
+  font-family: var(--ff-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.btn-program:hover { background: var(--terracotta); }
+
+.program-coming-soon {
+  grid-column: span 2;
+  background: var(--cream-warm);
+  border: 1px dashed var(--sand-dark);
+  border-radius: 4px;
+  padding: 32px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.program-coming-soon-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.program-coming-soon-text {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  color: var(--jungle);
+  font-style: italic;
+}
+
+/* ── PHILOSOPHY ── */
+.philosophy-section {
+  background: var(--jungle);
+  color: var(--cream);
+}
+
+.philosophy-section .section-heading { color: var(--cream); }
+.philosophy-section .section-heading em { color: var(--gold-light); }
+.philosophy-section .section-intro { color: var(--sand); }
+
+.philosophy-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 56px;
+  align-items: start;
+}
+
+.philosophy-quote {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--cream);
+  padding-left: 32px;
+  border-left: 2px solid var(--gold);
+  margin-bottom: 32px;
+}
+
+.philosophy-quote-author {
+  font-size: 12px;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-left: 32px;
+}
+
+.sustainability-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sust-card {
+  background: rgba(232, 220, 196, 0.08);
+  border: 1px solid rgba(232, 220, 196, 0.15);
+  border-radius: 4px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+  align-items: start;
+  transition: border-color 0.2s;
+}
+
+.sust-card:hover { border-color: var(--gold); }
+
+.sust-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(201, 168, 76, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sust-icon svg { stroke: var(--gold-light); fill: none; stroke-width: 1.5; width: 22px; height: 22px; }
+
+.sust-title {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  color: var(--cream);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.sust-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sand);
+}
+
+/* ── GALLERY ── */
+.gallery-section {
+  background: var(--jungle);
+  overflow: hidden;
+}
+
+.gallery-section .section-heading {
+  color: var(--cream);
+}
+
+.gallery-section .section-heading em {
+  color: #FFFFFF;
+}
+
+.gallery-carousel-wrapper {
+  position: relative;
+  margin-top: 48px;
+  overflow: hidden;
+}
+
+.gallery-carousel {
+  display: flex;
+  gap: 16px;
+  animation: galleryScroll 60s linear infinite;
+  width: max-content;
+}
+
+.gallery-carousel:hover {
+  animation-play-state: paused;
+}
+
+@keyframes galleryScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.gallery-item {
+  flex-shrink: 0;
+  width: 320px;
+  height: 240px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+  min-width: 320px;
+}
+
+.gallery-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+}
+
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 10001;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 10001;
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-family: var(--ff-body);
+}
+
+@media (max-width: 768px) {
+  .gallery-item {
+    width: 280px;
+    height: 200px;
+  }
+  .lightbox-nav {
+    width: 44px;
+    height: 44px;
+  }
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials-section { background: var(--cream-warm); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.testimonial-card {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -18px rgba(43,36,29,0.2);
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 16px;
+}
+
+.testimonial-stars svg { width: 14px; height: 14px; fill: var(--gold); stroke: var(--gold); }
+
+.testimonial-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-mid);
+  font-style: italic;
+  margin-bottom: 22px;
+  flex: 1;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.testimonial-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold-pale);
+  color: var(--jungle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-display);
+  font-size: 16px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.testimonial-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--jungle);
+}
+
+.testimonial-where {
+  font-size: 11px;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+/* ── NEWSLETTER / CONTACT ── */
+.newsletter-section {
+  background: var(--terracotta);
+  padding: 90px 60px;
+  box-sizing: border-box;
+  width: 100%;
+  }
+
+.newsletter-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.newsletter-left h2 {
+  font-family: var(--ff-display);
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.newsletter-left h2 em { font-style: italic; color: var(--gold-pale); }
+
+.newsletter-left p {
+  font-size: 15px;
+  color: var(--cream);
+  opacity: 0.92;
+  line-height: 1.7;
+  max-width: 440px;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.newsletter-input-row {
+  display: flex;
+  gap: 10px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 3px;
+  padding: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.newsletter-input-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 14px 16px;
+  font-family: var(--ff-body);
+  font-size: 14px;
+  color: var(--cream);
+  outline: none;
+}
+
+.newsletter-input-row input::placeholder { color: rgba(255,255,255,0.65); }
+
+.newsletter-submit {
+  background: var(--jungle);
+  color: var(--cream);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 2px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.newsletter-submit:hover { background: var(--bark); }
+
+.newsletter-privacy {
+  font-size: 11px;
+  color: var(--cream);
+  opacity: 0.8;
+  letter-spacing: 0.04em;
+}
+
+.newsletter-privacy a { color: var(--gold-light); }
+
+.newsletter-status {
+  font-size: 13px;
+  color: var(--gold-light);
+  font-style: italic;
+  min-height: 20px;
+  letter-spacing: 0.02em;
+}
+
+/* ── CONTACT ── */
+.contact-section { background: var(--cream); }
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  margin-top: 56px;
+}
+
+.contact-info-block { margin-bottom: 32px; }
+
+.contact-info-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.contact-info-value {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  color: var(--jungle);
+  line-height: 1.4;
+}
+
+.contact-info-value a { color: var(--jungle); text-decoration: none; }
+.contact-info-value a:hover { color: var(--terracotta); }
+
+.contact-form {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row-double {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--jungle);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  background: var(--cream);
+  border: 1px solid var(--border-soft);
+  border-radius: 2px;
+  padding: 12px 14px;
+  font-family: var(--ff-body);
+  font-size: 14px;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--terracotta);
+  background: #fff;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 110px;
+  font-family: var(--ff-body);
+}
+
+.contact-submit {
+  background: var(--jungle);
+  color: var(--cream);
+  border: none;
+  padding: 15px 24px;
+  border-radius: 2px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 6px;
+}
+
+.contact-submit:hover { background: var(--terracotta); }
+
+.contact-status {
+  font-size: 13px;
+  color: var(--terracotta);
+  font-style: italic;
+  min-height: 18px;
+  text-align: center;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--jungle);
+  border-top: 1px solid rgba(232, 220, 196, 0.1);
+  padding: 60px 60px 32px;
+}
+
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(232, 220, 196, 0.12);
+  margin-bottom: 28px;
+}
+
+.footer-logo {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo img {
+  height: 96px;
+  width: auto;
+}
+
+.footer-tagline {
+  font-size: 13px;
+  color: var(--sand);
+  line-height: 1.7;
+  max-width: 300px;
+  font-style: italic;
+}
+
+.footer-col-head {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.footer-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.footer-list a {
+  font-size: 13px;
+  color: var(--sand);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-list a:hover { color: var(--gold-light); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+}
+
+.footer-social {
+  display: flex;
+  gap: 14px;
+}
+
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(232, 220, 196, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.footer-social a:hover { border-color: var(--gold); background: rgba(201, 168, 76, 0.1); }
+
+.footer-social svg { width: 14px; height: 14px; stroke: var(--sand); fill: none; stroke-width: 1.5; }
+
+.footer-social a:hover svg { stroke: var(--gold-light); }
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(232, 220, 196, 0.12);
+}
+
+.footer-contact-item {
+  font-size: 13px;
+  color: var(--sand);
+}
+
+.footer-contact-item a {
+  color: var(--gold-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-contact-item a:hover {
+  color: var(--gold);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-left > * { animation: fadeUp 0.7s ease both; }
+.hero-eyebrow { animation-delay: 0.1s; }
+.hero-title { animation-delay: 0.25s; }
+.hero-body-text { animation-delay: 0.4s; }
+.hero-ctas { animation-delay: 0.55s; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* PREMIUM TYPOGRAPHY */
+body {
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.section-heading {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.section-subheading {
+  line-height: 1.7;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  html, body { overflow-x: hidden; }
+  nav { padding: 0 24px; }
+  .gallery-carousel { width: 100%; }
+  .gallery-item { width: 280px; min-width: 280px; }
+  .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--jungle); flex-direction: column; gap: 0; padding: 20px 24px; border-bottom: 1px solid rgba(232, 220, 196, 0.12); }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(232, 220, 196, 0.1); }
+  .nav-links li:last-child { border-bottom: none; }
+  .nav-cta { display: inline-block; margin-top: 8px; }
+  .nav-toggle { display: block; font-size: 22px; }
+  
+  /* Mobile dropdown */
+  .nav-dropdown-menu {
+    position: static;
+    transform: none;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 8px 0 0 16px;
+    opacity: 1;
+    visibility: visible;
+    min-width: auto;
+  }
+  .nav-dropdown-menu a { padding: 8px 0; }
+  .nav-dropdown-toggle::after { display: none; }
+
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; max-width: 100%; overflow: visible; }
+  .hero-left { align-items: center; padding: 64px 24px 56px; box-sizing: border-box; width: 100%; max-width: 100%; overflow: visible; text-align: center; }
+  .hero-left > div { width: min(100%, 620px); }
+  .hero-left::after { display: none; }
+  .hero-eyebrow { overflow: visible; width: 100%; max-width: 100%; flex-wrap: wrap; justify-content: center; text-align: center; }
+  .hero-eyebrow span { display: block; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; white-space: normal; max-width: 100%; font-size: 10px; letter-spacing: 0.12em; line-height: 1.6; text-align: center; }
+  .hero-body-text { max-width: 560px; margin-left: auto; margin-right: auto; overflow-wrap: break-word; word-break: break-word; padding: 0; box-sizing: border-box; }
+  .hero-title { font-size: clamp(34px, 8vw, 48px); line-height: 1.1; }
+  .hero-ctas { justify-content: center; }
+  .hero-right { padding: 40px 24px 60px; }
+  .hero-image-placeholder { height: 280px; aspect-ratio: 4/3; border-radius: 12px; }
+  .hero-stats { position: static; margin-top: 24px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.08); width: min(100%, 720px); margin-left: auto; margin-right: auto; }
+
+  .section { padding: 64px 24px; }
+  .section-heading { font-size: 32px; line-height: 1.15; }
+
+  .about-intro-layout,
+  .hosts-grid,
+  .programs-head-layout,
+  .programs-grid,
+  .philosophy-layout,
+  .testimonials-grid,
+  .newsletter-inner,
+  .contact-layout,
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+
+  .program-coming-soon { grid-column: auto; }
+  .program-card { border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+  .about-values-grid { grid-template-columns: 1fr; gap: 20px; }
+  .value-card { border-radius: 12px; }
+
+  .host-card { grid-template-columns: 1fr; padding: 28px; text-align: center; border-radius: 16px; }
+  .host-photo { margin: 0 auto; }
+  .host-tags { justify-content: center; }
+
+  .newsletter-section { padding: 60px 24px; border-radius: 0; }
+  .newsletter-left h2 { font-size: 30px; line-height: 1.15; }
+
+  .form-row-double { grid-template-columns: 1fr; }
+
+  footer { padding: 48px 24px 24px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  
+  .btn, .cta-button, .program-cta { width: 100%; text-align: center; justify-content: center; }
+}
+
+@media (max-width: 560px) {
+  html, body { overflow-x: hidden; }
+  nav { padding: 12px 24px; height: auto; }
+  .gallery-carousel { width: 100%; }
+  .gallery-item { width: 240px; min-width: 240px; height: 180px; }
+  .nav-logo-img { height: 56px; }
+  .nav-logo-text { font-size: 16px; }
+  .nav-toggle { font-size: 20px; }
+  .nav-links { top: 56px; padding: 16px 24px; }
+  
+  .hero-left { padding: 44px 20px 40px; box-sizing: border-box; max-width: 100%; }
+  .hero-eyebrow { text-align: center; }
+  .hero-eyebrow-line { width: 28px; flex-basis: 28px; }
+  .hero-eyebrow span { font-size: 9px; letter-spacing: 0.08em; line-height: 1.5; text-align: center; }
+  .hero-title { font-size: clamp(29px, 9vw, 34px); line-height: 1.1; }
+  .hero-subtitle { font-size: 14px; line-height: 1.65; }
+  .hero-body-text { font-size: 14px; line-height: 1.65; max-width: 100%; padding: 0; overflow-wrap: break-word; word-break: break-word; box-sizing: border-box; }
+  .hero-ctas { gap: 18px; }
+  .hero-ctas .btn-primary,
+  .hero-ctas .btn-ghost { width: 100%; text-align: center; }
+  .hero-right { padding: 24px 20px 40px; }
+  .hero-image-placeholder { height: 240px; aspect-ratio: 4/3; border-radius: 12px; }
+  .hero-stats { padding: 20px; gap: 16px; border-radius: 12px; grid-template-columns: 1fr; }
+  .hero-stat { padding: 16px 20px; }
+  .hero-stat-num { font-size: 24px; }
+  .hero-stat-label { font-size: 11px; letter-spacing: 0.08em; }
+  
+  .section { padding: 48px 24px; }
+  .section-heading { font-size: 26px; line-height: 1.15; }
+  .section-subheading { font-size: 14px; line-height: 1.7; }
+  
+  .program-card { padding: 28px 24px; border-radius: 16px; }
+  .program-title { font-size: 22px; line-height: 1.2; }
+  .program-desc { font-size: 14px; line-height: 1.65; }
+  .program-coming-soon { padding: 28px 24px; border-radius: 16px; }
+  .program-cta { padding: 16px 24px; width: 100%; }
+  
+  .value-card { padding: 24px 20px; border-radius: 12px; }
+  .value-title { font-size: 16px; }
+  .value-desc { font-size: 14px; line-height: 1.6; }
+  
+  .host-card { padding: 24px; border-radius: 16px; }
+  .host-photo { width: 100px; height: 100px; }
+  .host-name { font-size: 20px; }
+  .host-bio { font-size: 14px; line-height: 1.65; }
+  
+  .testimonial-card { padding: 24px; border-radius: 16px; }
+  .testimonial-quote { font-size: 15px; line-height: 1.65; }
+  
+  .contact-form input, .contact-form textarea { padding: 16px; font-size: 14px; border-radius: 8px; }
+  .contact-form button { padding: 16px 24px; font-size: 13px; width: 100%; border-radius: 8px; }
+  
+  .newsletter-section { padding: 40px 24px; }
+  .newsletter-left h2 { font-size: 24px; line-height: 1.2; }
+  .newsletter-form { flex-direction: column; gap: 12px; }
+  .newsletter-form input { padding: 16px; border-radius: 8px; }
+  .newsletter-form button { padding: 16px 24px; width: 100%; border-radius: 8px; }
+  
+  footer { padding: 32px 24px 16px; }
+  .footer-logo { font-size: 20px; }
+  .footer-tagline { font-size: 13px; line-height: 1.5; }
+  .footer-heading { font-size: 13px; }
+  .footer-links a { font-size: 13px; }
+  .footer-bottom { font-size: 11px; gap: 8px; padding-top: 16px; }
+  
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gallery-item { width: 100%; height: auto; aspect-ratio: 4/3; border-radius: 8px; }
+  .gallery-item.tall { grid-row: span 1; }
+  .gallery-item.wide { grid-column: span 1; }
+
+}
+
+@media (max-width: 360px) {
+  .hero-left { padding: 36px 16px; }
+  .hero-title { font-size: 28px; }
+  .hero-body-text { font-size: 13px; }
+  .hero-eyebrow { gap: 8px; }
+  .hero-eyebrow-line { width: 22px; flex-basis: 22px; }
+  .hero-eyebrow span { font-size: 8px; letter-spacing: 0.06em; }
+  .btn-primary { padding: 14px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="kinnsoul-home.html" class="nav-logo">
+    <img src="logo-new.png" alt="KinnSoul logo" class="nav-logo-img">
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li class="nav-dropdown">
+      <a href="#programs" class="nav-dropdown-toggle">Retreats</a>
+      <ul class="nav-dropdown-menu">
+        <li><a href="kinnsoul-cnx-retreat_4.html">Chiang Mai Retreat</a></li>
+        <li><a href="kinnsoulmini-landing_2.html">Mini Program (UK)</a></li>
+        <li><a href="#programs">View All Retreats</a></li>
+      </ul>
+    </li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Voices</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#programs" class="nav-cta">Book a retreat</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Transformative Wellness Retreats · UK · Europe · Thailand</span>
+      </div>
+      <div class="hero-title">
+        Wellness rooted<br>in <em>nature</em>, lived<br>with <em>intention.</em>
+      </div>
+      <p class="hero-body-text">A sanctuary where culinary tradition, mindful living, and the natural world meet — offering transformative experiences that inspire conscious eating, deeper connection, and a slower, more intentional way of life.</p>
+      <div class="hero-ctas">
+        <a href="#programs" class="btn-primary">Explore our retreats</a>
+        <a href="#about" class="btn-ghost">Meet your hosts →</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+<div class="hero-image-placeholder" style="background-image: url('hero-main.jpg'); background-size: cover; background-position: center;">
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">2</div>
+        <div class="hero-stat-label">Signature retreats</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">12</div>
+        <div class="hero-stat-label">Intimate spaces</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">25+</div>
+        <div class="hero-stat-label">Years expertise</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+  <div class="section-inner">
+    <div class="section-tag">
+      <div class="section-tag-line"></div>
+      <span>Our story</span>
+    </div>
+    <h2 class="section-heading">Food honoured as a source of<br><em>culture, healing, and community</em></h2>
+
+    <div class="about-intro-layout reveal">
+      <div class="about-intro-left">
+        <h3>A place where traditions <em>meet intention.</em></h3>
+        <p>KinnSoul was born from a belief that food is not simply something we consume — it is a living bridge between the land, the body, and the soul. Each retreat is designed for wellness-driven individuals seeking a balanced and immersive journey into mindfulness, movement, and holistic nutrition.</p>
+        <p>Whether beneath the oaks of the British countryside or among the pines of Northern Thailand, our gatherings hold one quiet promise: that you will leave feeling more rooted, more nourished, and more yourself than when you arrived.</p>
+      </div>
+      <div class="about-values-grid">
+        <div class="about-value">
+          <div class="about-value-num">01</div>
+          <div class="about-value-title">Conscious eating</div>
+          <div class="about-value-desc">Every meal is seasonal, locally sourced, and prepared as an act of care — nourishment for body and spirit.</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-num">02</div>
+          <div class="about-value-title">Mindful living</div>
+          <div class="about-value-desc">Simple daily rituals — movement, breath, silence — practised together, taken home gently.</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-num">03</div>
+          <div class="about-value-title">Rooted in place</div>
+          <div class="about-value-desc">We honour the land, the makers, and the stories behind the food we share — never extracting, always giving back.</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-num">04</div>
+          <div class="about-value-title">Community first</div>
+          <div class="about-value-desc">Small groups. Real conversations. Connections that outlast the retreat itself.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-tag" style="margin-top:40px">
+      <div class="section-tag-line"></div>
+      <span>Your hosts</span>
+    </div>
+    <h2 class="section-heading" style="font-size:36px">Held by hands that know<br><em>this work intimately</em></h2>
+
+    <div class="hosts-grid reveal">
+      <div class="host-card">
+        <div class="host-photo">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/lhong-cDixQb75O3LD0tqBNKRQKxJW5hdROz.jpg" alt="Lhong, Retreat Host and Chef" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+        </div>
+        <div>
+          <div class="host-role">Retreat Host &amp; Chef</div>
+          <div class="host-name">Lhong</div>
+          <p class="host-bio">With 25+ years as a businesswoman across North Devon, Cornwall, and London — owning restaurants, founding companies, working as a freelance chef and cooking instructor — Lhong brings a grounded, heart-led approach rooted in creativity, leadership, and care.</p>
+          <p class="host-bio">From a Thai family with generations in food and catering, she was raised understanding that cooking is an act of love, balance, and healing. After 19 months cheffing in Chiang Mai and Bangkok, her cuisine honours Thai philosophy while embracing mindfulness and energetic awareness.</p>
+          <div class="host-tags">
+            <span class="host-tag">Thai culinary heritage</span>
+            <span class="host-tag">25+ years hospitality</span>
+            <span class="host-tag">Chiang Mai trained</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="host-card">
+        <div class="host-photo">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/vicky-Oh7udlyoOJdCO0cs3VRTKuWIh9r2Sb.jpg" alt="Vicky, Nutritional Therapist" style="width: 100%; height: 100%; object-fit: cover; object-position: center 25%; border-radius: 50%;">
+        </div>
+        <div>
+          <div class="host-role">Nutritional Therapist</div>
+          <div class="host-name">Vicky</div>
+          <p class="host-bio">Vicky's role is to support guests through the retreat experience — educating, inspiring, and empowering them to understand how food, herbs, and lifestyle choices support long-term health. Through practical demonstrations and gentle teaching, she helps guests reconnect with food as nourishment, enjoyment, and healing.</p>
+          <p class="host-bio">Her philosophy is simple: health begins in the gut, is deeply influenced by the nervous system, and flourishes when we work in harmony with nature.</p>
+          <div class="host-tags">
+            <span class="host-tag">Nutritional therapy</span>
+            <span class="host-tag">Gut-health focus</span>
+            <span class="host-tag">Herbal medicine</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="section programs-section" id="programs">
+  <div class="section-inner">
+    <div class="programs-head-layout">
+      <div>
+        <div class="section-tag">
+          <div class="section-tag-line"></div>
+          <span>Our retreats</span>
+        </div>
+        <h2 class="section-heading">Two journeys. One<br><em>thread of intention.</em></h2>
+      </div>
+      <p class="section-intro">Choose a gentle weekend reset in the UK countryside, or a full twelve-day immersion in the forests and kitchens of Northern Thailand. Both rooted in the same philosophy — food, nature, rest, return.</p>
+    </div>
+
+    <div class="programs-grid">
+
+      <!-- PROGRAM 1: UK 3-DAY -->
+      <article class="program-card reveal">
+        <div class="program-image" style="background-image: url('program-uk-mini.jpg'); background-size: cover; background-position: center;">
+          <span class="program-badge">Weekend reset</span>
+        </div>
+        <div class="program-body">
+          <div class="program-meta">
+            <div class="program-meta-item">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+              <span>3 days · 2 nights</span>
+            </div>
+            <div class="program-meta-item">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <span>Seasonal dates</span>
+            </div>
+            <div class="program-meta-item">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="3"/><circle cx="17" cy="10" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/></svg>
+              <span>12 guests max</span>
+            </div>
+          </div>
+          <h3 class="program-title">Restore, Nourish, <em>Reconnect</em></h3>
+          <p class="program-desc">A deeply healing Thai wellness weekend rooted in herbal wisdom, food as medicine, and mindful rest — set in the heart of the British countryside or select European venues.</p>
+          <ul class="program-features">
+            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Thai herbal workshops &amp; take-home kit</li>
+            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Hands-on cooking &amp; nutritional teaching</li>
+            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Yoga, breathwork &amp; deep rest</li>
+            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>All meals, materials &amp; accommodation</li>
+          </ul>
+          <div class="program-footer">
+            <div class="program-price-wrap">
+              <span class="program-price-label">From</span>
+              <span class="program-price">£495</span>
+              <span class="program-price-sub">per person · early bird</span>
+            </div>
+            <a href="kinnsoulmini-landing_2.html" class="btn-program">View retreat →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROGRAM 2: CHIANG MAI 12-DAY -->
+      <article class="program-card reveal">
+        <div class="program-image alt" style="background-image: url('program-chiangmai.jpg'); background-size: cover; background-position: center;">
+          <span class="program-badge signature">Signature immersion</span>
+        </div>
+        <div class="program-body">
+          <div class="program-meta">
+            <div class="program-meta-item">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+              <span>12 days · 11 nights</span>
+            </div>
+            <div class="program-meta-item">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6 2 4 8 4 12c0 6 8 10 8 10s8-4 8-10c0-4-2-10-8-10z"/><circle cx="12" cy="11" r="3"/></svg>
+              <span>Northern Thailand</span>
+            </div>
+            <div class="program-meta-item">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="3"/><circle cx="17" cy="10" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/></svg>
+              <span>Small group</span>
+            </div>
+          </div>
+          <h3 class="program-title">Return to yourself, in the <em>forests of the North</em></h3>
+          <p class="program-desc">Twelve days of intentional living in Chiang Mai — rooted in Thai Buddhist mindfulness, Lanna culinary wisdom, and the herbal traditions that have healed this region for centuries.</p>
+          <ul class="program-features">
+            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Village cooking with Lanna elders</li>
+            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Forest foraging &amp; herbal immersion</li>
+            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Daily yoga, meditation &amp; breathwork</li>
+            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Cultural, temple &amp; nature excursions</li>
+          </ul>
+          <div class="program-footer">
+            <div class="program-price-wrap">
+              <span class="program-price-label">Investment</span>
+              <span class="program-price">Enquire</span>
+              <span class="program-price-sub">all-inclusive · small group</span>
+            </div>
+            <a href="kinnsoul-cnx-retreat_4.html" class="btn-program">View retreat →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- COMING SOON PLACEHOLDER -->
+      <div class="program-coming-soon reveal">
+        <div class="program-coming-soon-label">More retreats coming</div>
+        <div class="program-coming-soon-text">Day retreats, corporate wellness days &amp; Azores/Italy immersions — join the waitlist below to hear first.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY / SUSTAINABILITY -->
+<section class="section philosophy-section" id="philosophy">
+  <div class="section-inner">
+    <div class="section-tag">
+      <div class="section-tag-line"></div>
+      <span>Our philosophy</span>
+    </div>
+    <h2 class="section-heading">Culinary Journey,<br>rooted in <em>place and purpose.</em></h2>
+    <p class="section-intro">We celebrate cuisine born of the land — where local ingredients, regional traditions, and community wellness meet. Each retreat connects you to the people, practices, and places behind every meal.</p>
+
+    <div class="philosophy-layout reveal">
+      <div>
+        <p class="philosophy-quote">"Cooking is an act of love, balance, and healing — a harmony between body, mind, and spirit passed from one generation to the next."</p>
+        <p class="philosophy-quote-author">— Lhong, KinnSoul founder</p>
+      </div>
+
+      <div class="sustainability-cards">
+        <div class="sust-card">
+          <div class="sust-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <div>
+            <div class="sust-title">Sustainable practices</div>
+            <div class="sust-desc">Responsible consumption, reduced food waste, and active support for businesses and villages that prioritise environmental and social responsibility.</div>
+          </div>
+        </div>
+        <div class="sust-card">
+          <div class="sust-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 17l-6.5 3.5 2-7L2 9h7z"/></svg>
+          </div>
+          <div>
+            <div class="sust-title">Cultural immersion</div>
+            <div class="sust-desc">Learn the history, traditions, and stories behind food — how it's grown, cooked, and shared within the communities that shaped it.</div>
+          </div>
+        </div>
+        <div class="sust-card">
+          <div class="sust-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 12c3-8 15-8 18 0M3 12c3 8 15 8 18 0"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div>
+            <div class="sust-title">Community partnership</div>
+            <div class="sust-desc">Every retreat channels support to small producers, family farms, and artisans — so tourism becomes a force for preservation, not extraction.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery-section" id="gallery">
+  <div class="section-inner">
+    <div class="section-tag">
+      <div class="section-tag-line"></div>
+      <span>Gallery</span>
+    </div>
+    <h2 class="section-heading">Moments of <em>connection and discovery</em></h2>
+    <p class="section-intro">A glimpse into the experiences, landscapes, and culinary creations that await you on a KinnSoul retreat.</p>
+    
+    <div class="gallery-carousel-wrapper">
+      <div class="gallery-carousel" id="galleryCarousel">
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_49_08%20PM-2ilmeSN5f4fkX84TvtJ6ucxMDtkaLq.png" alt="Group workshop under traditional Thai pavilion with colorful flowers" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(1)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_35_51%20PM-cxlxtIxB3HICiN22kdeebf7hUM2HrT.png" alt="Traditional Thai tea ceremony in a lush garden setting" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(2)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_0460.JPG-26hiVzZjSL2Epk3J7R12prWU1u9MXP.jpeg" alt="Colorful Thai noodle bowl with edible flowers on banana leaf" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(3)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_27%20PM-jljrePCWIJZiveXUOpiBQD5zhBPX5s.png" alt="Visitors meeting elephants at ethical sanctuary" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(4)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_09_33%20PM-1j2eJbprd2uDZtBMHw6zUshyIdkwAn.png" alt="Mountain view workspace overlooking rice fields" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(5)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_46%20PM-x4vUtWcYahcYOfUZLsutkvL5XC53m2.png" alt="Beautifully set Thai dining table with coconuts and flowers" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(6)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_23%20PM-fGUGHCpVkCS0KRvy9uxx2QqhCVH1EL.png" alt="Traditional Thai festival parade with colorful decorations" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(7)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/81bd32a44ae8d43bea24146aed5285fc-c4urwzhoHQScE5CHPJkieAQtnrOuum.jpg" alt="Gourmet quinoa avocado dish with citrus garnish" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(8)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_30_59%20PM-Zb0eGdWU18O7wlgZ5Q0wN5O3ZcZDIw.png" alt="Woman enjoying traditional Thai tea service in garden" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(9)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_50%20PM-D8XT7RsLNLSM4xn8yOVV6CzQ0MHQTX.png" alt="Natural forest stream with rocks in Chiang Mai" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(10)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_52_39%20PM-gQHFzmr5M4a5f6jRihVSUDXWEzwRgr.png" alt="Thai temple at sunset with ornate Naga sculptures" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(11)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20241103_155610-C2uycqIeyzY3kCle3eyRrPksVxkOv2.jpg" alt="Cultural exchange teaching local children" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(12)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_18%20PM-tSWKJEfwuCRi2K26zXBOmHORvLTlFw.png" alt="Traditional cooking over open fire with banana leaves" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(13)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_34_33%20PM-75oQvMeL7crzfqhZi5tW4QnTJrHrPQ.png" alt="Outdoor mountain dining with forest views" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(14)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_22%20PM-oLS7889LKTK58y9k9NUS5HbjTnnzym.png" alt="Traditional Thai food offering ceremony" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(15)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_40%20PM-N4jPuFObAAqM7EQlhhEWnC6wWRyalk.png" alt="Yoga class in studio overlooking tropical gardens" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(16)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251226_084437-wmR5GccCsSeA6XjzY28Mv0q6FyT67N.jpg" alt="Fresh orange slices with edible flowers dessert" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(17)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_59%20PM-NME6ueh7DNE66oqORyFfbsTG6HObOl.png" alt="Traditional Thai textile weaving workshop with colorful yarns" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(18)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_20%20PM-hSW3baRShlnmpdpIdYxfECxWZM1gDw.png" alt="Thai herb sticky rice with fresh vegetables" loading="lazy">
+        </div>
+        <!-- Duplicate for infinite scroll -->
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_49_08%20PM-2ilmeSN5f4fkX84TvtJ6ucxMDtkaLq.png" alt="Group workshop under traditional Thai pavilion with colorful flowers" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(1)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_35_51%20PM-cxlxtIxB3HICiN22kdeebf7hUM2HrT.png" alt="Traditional Thai tea ceremony in a lush garden setting" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(2)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_0460.JPG-26hiVzZjSL2Epk3J7R12prWU1u9MXP.jpeg" alt="Colorful Thai noodle bowl with edible flowers on banana leaf" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(3)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_27%20PM-jljrePCWIJZiveXUOpiBQD5zhBPX5s.png" alt="Visitors meeting elephants at ethical sanctuary" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(4)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_09_33%20PM-1j2eJbprd2uDZtBMHw6zUshyIdkwAn.png" alt="Mountain view workspace overlooking rice fields" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(5)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_46%20PM-x4vUtWcYahcYOfUZLsutkvL5XC53m2.png" alt="Beautifully set Thai dining table with coconuts and flowers" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(6)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_23%20PM-fGUGHCpVkCS0KRvy9uxx2QqhCVH1EL.png" alt="Traditional Thai festival parade with colorful decorations" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(7)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/81bd32a44ae8d43bea24146aed5285fc-c4urwzhoHQScE5CHPJkieAQtnrOuum.jpg" alt="Gourmet quinoa avocado dish with citrus garnish" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(8)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_30_59%20PM-Zb0eGdWU18O7wlgZ5Q0wN5O3ZcZDIw.png" alt="Woman enjoying traditional Thai tea service in garden" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(9)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_50%20PM-D8XT7RsLNLSM4xn8yOVV6CzQ0MHQTX.png" alt="Natural forest stream with rocks in Chiang Mai" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(10)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_52_39%20PM-gQHFzmr5M4a5f6jRihVSUDXWEzwRgr.png" alt="Thai temple at sunset with ornate Naga sculptures" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(11)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20241103_155610-C2uycqIeyzY3kCle3eyRrPksVxkOv2.jpg" alt="Cultural exchange teaching local children" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(12)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_18%20PM-tSWKJEfwuCRi2K26zXBOmHORvLTlFw.png" alt="Traditional cooking over open fire with banana leaves" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(13)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_34_33%20PM-75oQvMeL7crzfqhZi5tW4QnTJrHrPQ.png" alt="Outdoor mountain dining with forest views" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(14)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_22%20PM-oLS7889LKTK58y9k9NUS5HbjTnnzym.png" alt="Traditional Thai food offering ceremony" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(15)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_40%20PM-N4jPuFObAAqM7EQlhhEWnC6wWRyalk.png" alt="Yoga class in studio overlooking tropical gardens" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(16)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251226_084437-wmR5GccCsSeA6XjzY28Mv0q6FyT67N.jpg" alt="Fresh orange slices with edible flowers dessert" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(17)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_59%20PM-NME6ueh7DNE66oqORyFfbsTG6HObOl.png" alt="Traditional Thai textile weaving workshop with colorful yarns" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(18)">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_20%20PM-hSW3baRShlnmpdpIdYxfECxWZM1gDw.png" alt="Thai herb sticky rice with fresh vegetables" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">&#10094;</button>
+  <div class="lightbox-content">
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  </div>
+  <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">&#10095;</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section" id="testimonials">
+  <div class="section-inner">
+    <div class="section-tag">
+      <div class="section-tag-line"></div>
+      <span>Guest voices</span>
+    </div>
+    <h2 class="section-heading">What our guests take<br><em>home with them</em></h2>
+    <p class="section-intro">A small sample of the words, reflections, and quiet transformations shared at the end of each retreat.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+        </div>
+        <p class="testimonial-text">I came feeling exhausted and disconnected. I left with a whole new relationship to food, rest, and my own body. The herbal workshop alone was worth the entire trip.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">S</div>
+          <div>
+            <div class="testimonial-name">Sarah M.</div>
+            <div class="testimonial-where">London · UK Retreat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+        </div>
+        <p class="testimonial-text">Lhong's cooking is more than food — it's storytelling. Every dish felt like an invitation to slow down and really taste, really be present. I've carried that home.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">J</div>
+          <div>
+            <div class="testimonial-name">James R.</div>
+            <div class="testimonial-where">Devon · UK Retreat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>
+        </div>
+        <p class="testimonial-text">Chiang Mai changed something in me. The village day, the foraging walks, the quiet mornings — I finally understood what rest actually feels like. Already planning my return.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">E</div>
+          <div>
+            <div class="testimonial-name">Emma T.</div>
+            <div class="testimonial-where">Edinburgh · Chiang Mai Retreat</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <div class="newsletter-left">
+      <h2>Seasonal dates.<br><em>Quiet invitations.</em></h2>
+      <p>Retreat dates and venues are released seasonally. Join the waitlist to be notified first — and receive occasional seasonal recipes, herbal notes, and gentle reflections from Lhong and Vicky.</p>
+    </div>
+    <form class="newsletter-form" id="newsletterForm" novalidate>
+      <div class="newsletter-input-row">
+        <input type="email" id="newsletterEmail" placeholder="your@email.com" required>
+        <button type="submit" class="newsletter-submit">Join waitlist</button>
+      </div>
+      <div class="newsletter-privacy">By joining you agree to our <a href="kinnsoul-privacy-policy.html">privacy policy</a>. No spam — unsubscribe anytime.</div>
+      <div class="newsletter-status" id="newsletterStatus"></div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-tag">
+      <div class="section-tag-line"></div>
+      <span>Get in touch</span>
+    </div>
+    <h2 class="section-heading">Questions, private groups,<br>or <em>simply to say hello.</em></h2>
+
+    <div class="contact-layout">
+      <div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-value"><a href="mailto:info@kinnsoul.asia">info@kinnsoul.asia</a></div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Based in</div>
+          <div class="contact-info-value">North Devon, UK &amp;<br>Chiang Mai, Thailand</div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Private bookings</div>
+          <div class="contact-info-value">Family groups, corporate wellness days &amp; custom immersions available on request.</div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row-double">
+          <div class="form-field">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" required>
+          </div>
+          <div class="form-field">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="cf-interest">Which retreat interests you?</label>
+          <select id="cf-interest">
+            <option value="">Please choose...</option>
+            <option>UK / Europe 3-Day Weekend</option>
+            <option>Chiang Mai 12-Day Immersion</option>
+            <option>Both / Not sure yet</option>
+            <option>Private or corporate group</option>
+            <option>Just saying hello</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" placeholder="Tell us what's calling you to a retreat, or anything you'd like us to know..." required></textarea>
+        </div>
+        <button type="submit" class="contact-submit">Send message</button>
+        <div class="contact-status" id="contactStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="logo-new.png" alt="KinnSoul logo"></div>
+        <p class="footer-tagline">Wellness rooted in nature, lived with intention. Thai culinary heritage, mindful living, and the quiet magic of being exactly where you are.</p>
+      </div>
+      <div>
+        <div class="footer-col-head">Retreats</div>
+        <ul class="footer-list">
+          <li><a href="kinnsoulmini-landing_2.html">UK &amp; Europe weekend</a></li>
+          <li><a href="kinnsoul-cnx-retreat_4.html">Chiang Mai immersion</a></li>
+          <li><a href="#contact">Private &amp; corporate</a></li>
+          <li><a href="#programs">All programmes</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-head">Explore</div>
+        <ul class="footer-list">
+          <li><a href="#about">Our story</a></li>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#testimonials">Guest voices</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-head">Info</div>
+        <ul class="footer-list">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="kinnsoul-booking-terms-2.html">Booking terms</a></li>
+          <li><a href="kinnsoul-privacy-policy.html">Privacy policy</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 KinnSoul. All rights reserved.</div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/Kinnsoul.asia" aria-label="Instagram" target="_blank"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/KinnAsia" aria-label="Facebook" target="_blank"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="mailto:info@kinnsoul.asia" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></a>
+      </div>
+      <div class="footer-contact">
+        <div class="footer-contact-item">Instagram: <a href="https://www.instagram.com/Kinnsoul.asia" target="_blank">Kinnsoul.asia</a></div>
+        <div class="footer-contact-item">Facebook: <a href="https://www.facebook.com/KinnAsia" target="_blank">Kinnsoul</a></div>
+        <div class="footer-contact-item">Gmail: <a href="mailto:info@kinnsoul.asia">info@kinnsoul.asia</a></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Newsletter form
+const nForm = document.getElementById('newsletterForm');
+const nStatus = document.getElementById('newsletterStatus');
+nForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('newsletterEmail').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    nStatus.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  // Replace with real backend call (e.g., Mailchimp, ConvertKit, Formspree)
+  nStatus.textContent = 'Thank you — you are on the waitlist. A welcome note is on its way.';
+  nForm.reset();
+});
+
+// Contact form
+const cForm = document.getElementById('contactForm');
+const cStatus = document.getElementById('contactStatus');
+cForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const message = document.getElementById('cf-message').value.trim();
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+    cStatus.textContent = 'Please fill in name, a valid email, and a message.';
+    cStatus.style.color = '#C9A84C';
+    return;
+  }
+  // Replace with real backend (Formspree, Netlify, SendGrid, etc.)
+  cStatus.style.color = '#3D8C5A';
+  cStatus.textContent = 'Message sent — we will be in touch within 48 hours.';
+  cForm.reset();
+});
+
+// Gallery Lightbox
+const galleryImages = [
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_49_08%20PM-2ilmeSN5f4fkX84TvtJ6ucxMDtkaLq.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_35_51%20PM-cxlxtIxB3HICiN22kdeebf7hUM2HrT.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_0460.JPG-26hiVzZjSL2Epk3J7R12prWU1u9MXP.jpeg',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_27%20PM-jljrePCWIJZiveXUOpiBQD5zhBPX5s.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_09_33%20PM-1j2eJbprd2uDZtBMHw6zUshyIdkwAn.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_46%20PM-x4vUtWcYahcYOfUZLsutkvL5XC53m2.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_23%20PM-fGUGHCpVkCS0KRvy9uxx2QqhCVH1EL.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/81bd32a44ae8d43bea24146aed5285fc-c4urwzhoHQScE5CHPJkieAQtnrOuum.jpg',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_30_59%20PM-Zb0eGdWU18O7wlgZ5Q0wN5O3ZcZDIw.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_50%20PM-D8XT7RsLNLSM4xn8yOVV6CzQ0MHQTX.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_52_39%20PM-gQHFzmr5M4a5f6jRihVSUDXWEzwRgr.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20241103_155610-C2uycqIeyzY3kCle3eyRrPksVxkOv2.jpg',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_18%20PM-tSWKJEfwuCRi2K26zXBOmHORvLTlFw.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2008_34_33%20PM-75oQvMeL7crzfqhZi5tW4QnTJrHrPQ.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_45_22%20PM-oLS7889LKTK58y9k9NUS5HbjTnnzym.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_50_40%20PM-N4jPuFObAAqM7EQlhhEWnC6wWRyalk.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/20251226_084437-wmR5GccCsSeA6XjzY28Mv0q6FyT67N.jpg',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2010_07_59%20PM-NME6ueh7DNE66oqORyFfbsTG6HObOl.png',
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ChatGPT%20Image%20Apr%2022%2C%202026%2C%2009_29_20%20PM-hSW3baRShlnmpdpIdYxfECxWZM1gDw.png'
+];
+
+let currentImageIndex = 0;
+
+function openLightbox(index) {
+  currentImageIndex = index;
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const counter = document.getElementById('lightboxCounter');
+  
+  lightboxImg.src = galleryImages[index];
+  counter.textContent = `${index + 1} / ${galleryImages.length}`;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function navigateLightbox(direction) {
+  currentImageIndex += direction;
+  if (currentImageIndex < 0) currentImageIndex = galleryImages.length - 1;
+  if (currentImageIndex >= galleryImages.length) currentImageIndex = 0;
+  
+  const lightboxImg = document.getElementById('lightboxImg');
+  const counter = document.getElementById('lightboxCounter');
+  
+  lightboxImg.src = galleryImages[currentImageIndex];
+  counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+}
+
+// Keyboard navigation for lightbox
+document.addEventListener('keydown', (e) => {
+  const lightbox = document.getElementById('lightbox');
+  if (!lightbox.classList.contains('active')) return;
+  
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navigateLightbox(-1);
+  if (e.key === 'ArrowRight') navigateLightbox(1);
+});
+
+// Close lightbox on background click
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target.id === 'lightbox') closeLightbox();
+});
+</script>
+
+</body>
+</html>
