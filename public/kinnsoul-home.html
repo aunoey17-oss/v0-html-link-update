@@ -208,9 +208,9 @@ nav {
 
 /* ── HERO ── */
 .hero {
-  min-height: 92vh;
+  min-height: calc(100svh - 68px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   position: relative;
   overflow: hidden;
 }
