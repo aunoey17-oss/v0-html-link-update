@@ -163,10 +163,10 @@
   }
 
   /* ============ HERO ============ */
-  .hero {
-    min-height: 100vh;
+    .hero {
+    min-height: 100svh;
     position: relative;
-    padding: 170px 32px 80px;
+    padding: clamp(120px, 14vh, 170px) clamp(20px, 4vw, 32px) clamp(56px, 8vh, 80px);
     display: flex;
     align-items: center;
     overflow: hidden;
