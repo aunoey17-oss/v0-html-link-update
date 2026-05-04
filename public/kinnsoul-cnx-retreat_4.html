@@ -163,7 +163,7 @@
   }
 
   /* ============ HERO ============ */
-    .hero {
+  .hero {
     min-height: 100svh;
     position: relative;
     padding: clamp(120px, 14vh, 170px) clamp(20px, 4vw, 32px) clamp(56px, 8vh, 80px);
@@ -190,12 +190,15 @@
     max-width: 1280px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 60px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 1fr);
+    gap: clamp(36px, 5vw, 60px);
     align-items: center;
     width: 100%;
     position: relative;
     z-index: 2;
+  }
+  .hero-text {
+    min-width: 0;
   }
   .hero-text .eyebrow { margin-bottom: 28px; }
   .brand-tagline {
@@ -205,10 +208,12 @@
     font-size: 0.95rem;
     color: var(--gold);
     letter-spacing: 0.02em;
-    margin-bottom: 24px;
+    margin-bottom: clamp(16px, 3vw, 24px);
     display: flex;
     align-items: center;
     gap: 14px;
+    max-width: 100%;
+    overflow-wrap: break-word;
   }
   .brand-tagline::before {
     content: "";
@@ -217,22 +222,26 @@
     background: var(--gold);
     display: inline-block;
   }
-  .hero h1 { margin-bottom: 32px; }
+  .hero h1 {
+    margin-bottom: clamp(22px, 3vw, 32px);
+    overflow-wrap: break-word;
+  }
   .hero h1 .accent { color: var(--leaf); font-style: italic; font-weight: 300; }
   .hero-lede {
-    font-size: 1.125rem;
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
     line-height: 1.65;
     color: var(--charcoal-soft);
-    max-width: 520px;
-    margin-bottom: 40px;
+    max-width: min(100%, 560px);
+    margin-bottom: clamp(28px, 4vw, 40px);
+    overflow-wrap: break-word;
   }
   .hero-meta {
     display: flex;
-    gap: 40px;
-    margin-bottom: 40px;
+    gap: clamp(18px, 3vw, 40px);
+    margin-bottom: clamp(28px, 4vw, 40px);
     flex-wrap: wrap;
   }
-  .hero-meta > div { display: flex; flex-direction: column; gap: 4px; }
+  .hero-meta > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .hero-meta-label {
     font-size: 0.7rem;
     letter-spacing: 0.22em;
@@ -240,7 +249,7 @@
     color: var(--charcoal-soft);
     opacity: 0.7;
   }
-  .hero-meta-value { font-family: var(--serif); font-size: 1.2rem; color: var(--jungle-mid); }
+  .hero-meta-value { font-family: var(--serif); font-size: clamp(1.02rem, 1.8vw, 1.2rem); color: var(--jungle-mid); overflow-wrap: break-word; }
   .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; position: relative; z-index: 10; }
 
   .btn-primary, .btn-secondary {
@@ -274,7 +283,9 @@
   /* Hero visual — layered botanical composition */
   .hero-visual {
     position: relative;
-    height: 560px;
+    width: 100%;
+    height: clamp(380px, 48vw, 560px);
+    min-width: 0;
   }
   .hero-card {
     position: absolute;
@@ -340,26 +351,33 @@
   }
 
   @media (max-width: 920px) {
-    .hero { padding: 100px 24px 80px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 50px; }
-    .hero-visual { height: 380px; max-width: 100%; margin: 0 auto; aspect-ratio: 4/3; }
+    .hero { padding: 120px 24px 72px; min-height: auto; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .hero-visual { height: auto; max-width: 640px; margin: 0 auto; aspect-ratio: 4/3; }
     .hero-badge { display: none; }
     .hero-card-1 { width: 100%; height: 65%; top: 0; left: 0; border-radius: 12px; }
     .hero-card-2 { width: 50%; height: 45%; bottom: 0; right: 0; border-radius: 12px; }
     .hero-card-3 { width: 45%; height: 35%; top: auto; bottom: 25%; left: 0; right: auto; border-radius: 12px; }
     .hero-text { text-align: center; }
+    .brand-tagline { justify-content: center; }
+    .hero-lede { margin-left: auto; margin-right: auto; }
     .hero-meta { justify-content: center; flex-wrap: wrap; }
-    .hero-cta-group { justify-content: center; flex-wrap: wrap; }
+    .hero-ctas { justify-content: center; flex-wrap: wrap; }
     .cta-btn { min-width: 200px; text-align: center; justify-content: center; }
   }
   @media (max-width: 560px) {
-    .hero { padding: 90px 24px 60px; }
-    .hero-visual { height: 280px; max-width: 100%; aspect-ratio: 4/3; }
+    .hero { padding: 104px 20px 56px; }
+    .brand-tagline { font-size: 0.86rem; line-height: 1.45; gap: 10px; }
+    .brand-tagline::before { width: 24px; flex: 0 0 24px; }
+    .hero-text .eyebrow { margin-bottom: 20px; }
+    .hero-visual { height: auto; max-width: 100%; aspect-ratio: 4/3; }
     .hero-card-1 { width: 100%; height: 100%; border-radius: 12px; }
     .hero-card-2, .hero-card-3 { display: none; }
     .hero-meta { flex-direction: column; gap: 12px; align-items: center; }
-    .hero-cta-group { flex-direction: column; gap: 12px; width: 100%; }
-    .cta-btn { width: 100%; }
+    .hero-ctas { flex-direction: column; gap: 12px; width: 100%; }
+    .hero-ctas .btn-primary,
+    .hero-ctas .btn-secondary,
+    .cta-btn { width: 100%; justify-content: center; text-align: center; }
   }
 
   /* ============ INVITATION ============ */
@@ -713,26 +731,35 @@
 
   /* ============ SETTING ============ */
   .setting {
-    padding: 140px 32px;
-    background: var(--cream);
-  }
-  .setting-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .setting-text h2 { margin-bottom: 28px; }
-  .setting-text p {
-    font-size: 1.02rem;
-    line-height: 1.8;
-    color: var(--charcoal-soft);
-    margin-bottom: 20px;
-  }
-  .setting {
     padding: clamp(72px, 10vw, 140px) clamp(20px, 4vw, 32px);
     background: var(--cream);
     overflow: hidden;
+  }
+  .setting-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 1.1fr);
+    gap: clamp(40px, 7vw, 80px);
+    align-items: center;
+  }
+  .setting-text {
+    min-width: 0;
+  }
+  .setting-text h2 {
+    margin-bottom: clamp(20px, 3vw, 28px);
+    overflow-wrap: break-word;
+  }
+  .setting-text p {
+    font-size: clamp(0.95rem, 1.4vw, 1.02rem);
+    line-height: 1.8;
+    color: var(--charcoal-soft);
+    margin-bottom: 20px;
+    overflow-wrap: break-word;
+  }
+  .setting-visual {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: clamp(360px, 45vw, 540px);
   }
 .setting-visual-main {
   width: 85%; height: 90%;
@@ -767,8 +794,28 @@
   }
 
   @media (max-width: 920px) {
-    .setting-grid { grid-template-columns: 1fr; gap: 50px; }
-    .setting-visual { height: 400px; }
+    .setting-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .setting-text { text-align: center; }
+    .setting-visual { height: auto; max-width: 680px; margin: 0 auto; aspect-ratio: 4/3; }
+    .setting-visual-main { width: 86%; height: 88%; border-radius: 12px; }
+    .setting-visual-sub { width: 46%; height: 42%; border-radius: 12px; }
+  }
+
+  @media (max-width: 560px) {
+    .setting { padding: 56px 20px; }
+    .setting-grid { gap: 32px; }
+    .setting-text { text-align: left; }
+    .setting-text h2 { font-size: clamp(26px, 8vw, 34px); line-height: 1.12; }
+    .setting-text p { font-size: 15px; line-height: 1.7; }
+    .setting-visual { height: auto; aspect-ratio: 4/3; max-width: 100%; }
+    .setting-visual-main { width: 100%; height: 100%; inset: 0; border-radius: 12px; }
+    .setting-visual-sub { display: none; }
+  }
+
+  @media (max-width: 360px) {
+    .setting { padding: 48px 16px; }
+    .setting-text h2 { font-size: 25px; }
+    .setting-text p { font-size: 14px; }
   }
 
   /* ============ GUIDES ============ */
@@ -1285,14 +1332,20 @@
     html, body { overflow-x: hidden; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     section { padding: 64px 24px; }
-    .hero { padding: 120px 24px 80px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
-    .hero-visual { height: 400px; }
+    .hero { padding: 120px 24px 72px; min-height: auto; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .hero-visual { height: auto; max-width: 640px; aspect-ratio: 4/3; }
     .hero-card-1, .hero-card-2, .hero-card-3 { border-radius: 12px; }
+    .hero-text { text-align: center; }
+    .brand-tagline { justify-content: center; }
+    .hero-lede { margin-left: auto; margin-right: auto; }
+    .hero-meta { justify-content: center; }
+    .hero-ctas { justify-content: center; }
     .section-head { flex-direction: column; text-align: center; gap: 24px; }
     .section-head-text { max-width: 100%; }
-    .setting-grid { grid-template-columns: 1fr; gap: 40px; }
-    .setting-visual { height: 360px; aspect-ratio: 4/3; }
+    .setting-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .setting-text { text-align: center; }
+    .setting-visual { height: auto; max-width: 680px; margin: 0 auto; aspect-ratio: 4/3; }
     .setting-visual-main { border-radius: 12px; }
     .guide-cards { grid-template-columns: 1fr; gap: 20px; }
     .guide-card { border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
@@ -1311,11 +1364,14 @@
     .logo-text { font-size: 16px; }
     .nav-links { display: none; }
     .menu-toggle { display: block; font-size: 20px; background: none; border: none; color: var(--sand); cursor: pointer; }
-    .hero { padding: 100px 24px 60px; }
+    .hero { padding: 104px 20px 56px; }
     h1 { font-size: clamp(28px, 7vw, 40px); line-height: 1.1; }
     .hero-lede { font-size: 15px; line-height: 1.7; }
-    .hero-meta { flex-direction: column; gap: 16px; }
-    .hero-visual { height: 280px; aspect-ratio: 4/3; }
+    .hero-meta { flex-direction: column; gap: 16px; align-items: center; }
+    .hero-ctas { flex-direction: column; gap: 12px; width: 100%; }
+    .hero-ctas .btn-primary,
+    .hero-ctas .btn-secondary { width: 100%; justify-content: center; text-align: center; }
+    .hero-visual { height: auto; aspect-ratio: 4/3; }
     .hero-card-1 { width: 100%; height: 100%; border-radius: 12px; }
     .hero-card-2, .hero-card-3 { display: none; }
     section { padding: 48px 24px; }
@@ -1343,9 +1399,12 @@
     .guide-card { padding: 24px 20px; border-radius: 16px; }
     .guide-title { font-size: 17px; line-height: 1.3; }
     .guide-desc { font-size: 14px; line-height: 1.6; }
-    .setting-visual { height: 260px; aspect-ratio: 4/3; }
-    .setting-visual-main { width: 100%; height: 100%; border-radius: 12px; }
+    .setting-grid { gap: 32px; }
+    .setting-text { text-align: left; }
+    .setting-visual { height: auto; aspect-ratio: 4/3; }
+    .setting-visual-main { width: 100%; height: 100%; inset: 0; border-radius: 12px; }
     .setting-visual-sub { display: none; }
+    .setting-text h2 { font-size: clamp(26px, 8vw, 34px); line-height: 1.12; }
     .setting-text h3 { font-size: 22px; }
     .setting-text p { font-size: 15px; line-height: 1.7; }
     .cnx-lightbox-nav { width: 40px; height: 40px; }
@@ -1356,6 +1415,17 @@
     footer { padding: 48px 24px 24px; }
     .footer-col { text-align: center; }
     .footer-bottom { flex-direction: column; text-align: center; gap: 12px; }
+  }
+
+  @media (max-width: 360px) {
+    .hero { padding: 92px 16px 48px; }
+    .brand-tagline { font-size: 0.8rem; line-height: 1.45; }
+    .brand-tagline::before { width: 20px; flex: 0 0 20px; }
+    .hero-text .eyebrow { font-size: 10px; letter-spacing: 0.18em; }
+    .hero-lede { font-size: 14px; }
+    .hero-meta-value { font-size: 1rem; }
+    .btn-primary,
+    .btn-secondary { padding: 14px 18px; }
   }
 
   /* Scroll reveal */
@@ -1413,7 +1483,7 @@
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="/intake-form.html" class="btn-primary">Reserve your space <span class="btn-arrow">→</span></a>
+        <a href="/intake-form.html" class="btn-primary">Book now <span class="btn-arrow">→</span></a>
         <a href="#journey" class="btn-secondary">Read the journey</a>
       </div>
     </div>
@@ -1876,17 +1946,17 @@
 
       <div class="pricing-options reveal" style="display:flex; justify-content:center; gap:24px;">
         <div class="pricing-opt" style="flex:1; max-width:260px;">
-          <div class="pricing-opt-title">Private room</div>
+          <div class="pricing-opt-title">Private Room per person</div>
           <div class="pricing-opt-detail">£1,995</div>
         </div>
         <div class="pricing-opt" style="flex:1; max-width:260px;">
-          <div class="pricing-opt-title">Couples / double</div>
+          <div class="pricing-opt-title"> Private Room per Couple</div>
           <div class="pricing-opt-detail">£3,590</div>
         </div>
       </div>
 
       <div class="pricing-cta reveal" id="book" style="display:flex; justify-content:center;">
-        <a href="/intake-form.html" class="btn-primary">Reserve your space <span class="btn-arrow">→</span></a>
+        <a href="/intake-form.html" class="btn-primary">Book Now<span class="btn-arrow">→</span></a>
       </div>
 
       <p class="pricing-note reveal" style="margin-top: 30px;">A £350 deposit secures your place. Balance due 30 days before arrival. Payment plans available on request.</p>
