@@ -148,7 +148,7 @@ nav {
 /* HERO — full bleed tropical immersion */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: min(100vh, 900px);
   background:
     radial-gradient(ellipse at top right, rgba(107, 155, 107, 0.3) 0%, transparent 50%),
     radial-gradient(ellipse at bottom left, rgba(30, 74, 50, 0.4) 0%, transparent 60%),
@@ -991,7 +991,6 @@ nav {
   border-color: var(--gold-light);
 }
 
-.pricing-side {}
 
 .addons-panel {
   background: var(--cream);
@@ -2090,7 +2089,6 @@ body {
   .section-intro { font-size: 15px; line-height: 1.7; }
   .section-eyebrow { margin-bottom: 16px; }
   .hosts-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
-}
   .forwho-card p { font-size: 14px; line-height: 1.6; }
   .takeaway-item { padding: 16px 0; }
   .takeaway-content h4 { font-size: 16px; }
@@ -2100,6 +2098,40 @@ body {
   .host-card { padding: 24px 20px !important; border-radius: 12px !important; }
   .host-card h3 { font-size: 18px !important; }
   .host-card p { font-size: 14px !important; line-height: 1.65 !important; }
+}
+
+@media (max-width: 720px) {
+  .hero { padding: 72px 18px 44px; }
+  .hero-inner { gap: 32px; }
+  .hero-title { font-size: clamp(24px, 9vw, 32px); }
+  .hero-body { font-size: 14px; line-height: 1.75; }
+  .hero-ctas { flex-direction: column; align-items: stretch; gap: 14px; }
+  .btn-primary, .btn-ghost-light { width: 100%; }
+  .hero-visual { height: auto; max-width: 100%; aspect-ratio: 4/3; }
+  .hero-card { position: relative; width: 100%; height: 100%; border-radius: 20px; }
+  .hero-card::before { border-radius: 20px; }
+  .story-layout { gap: 40px; }
+  .story-visual { height: auto; max-width: 100%; aspect-ratio: 4/3; margin-top: 28px; }
+  .story-image-main,
+  .story-image-accent { position: relative; width: 100%; height: 100%; top: auto; right: auto; bottom: auto; left: auto; border-radius: 16px; }
+  .story-image-accent { display: none; }
+  .story-quote { padding-left: 16px; border-left-width: 3px; font-size: 18px; }
+  .story-text p { font-size: 15px; }
+  .section { padding: 80px 18px; }
+  .story-section { padding: 80px 18px 60px; }
+}
+
+@media (max-width: 540px) {
+  nav { padding: 12px 16px; }
+  .nav-links { padding: 16px; top: 52px; }
+  .section, .story-section { padding: 56px 16px; }
+  .hero { padding: 56px 16px 36px; }
+  .hero-title { font-size: clamp(22px, 10vw, 28px); }
+  .hero-body { font-size: 14px; max-width: 100%; }
+  .hero-ctas { gap: 10px; }
+  .btn-primary, .btn-ghost-light { padding: 12px 18px; font-size: 12px; }
+  .story-quote { font-size: 16px; padding-left: 14px; }
+  .story-text p { font-size: 14px; }
 }
 </style>
 </head>
