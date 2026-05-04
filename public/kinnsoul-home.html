@@ -1561,10 +1561,9 @@ body {
 @media (max-width: 960px) {
   html, body { overflow-x: hidden; }
   nav { padding: 0 24px; }
-  .gallery-section { overflow: visible; }
-  .gallery-carousel-wrapper { overflow-x: scroll; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x mandatory; }
+  .gallery-carousel-wrapper { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .gallery-carousel-wrapper::-webkit-scrollbar { display: none; }
-  .gallery-carousel { width: max-content; animation: none !important; transform: none !important; }
+  .gallery-carousel { width: max-content; animation: none; scroll-snap-type: x mandatory; padding-bottom: 4px; }
   .gallery-item { width: 280px; min-width: 280px; scroll-snap-align: start; }
   .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--jungle); flex-direction: column; gap: 0; padding: 20px 24px; border-bottom: 1px solid rgba(232, 220, 196, 0.12); }
   .nav-links.open { display: flex; }
