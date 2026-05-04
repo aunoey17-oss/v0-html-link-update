@@ -1561,8 +1561,10 @@ body {
 @media (max-width: 960px) {
   html, body { overflow-x: hidden; }
   nav { padding: 0 24px; }
-  .gallery-carousel { width: 100%; animation-duration: 11.7s; }
-  .gallery-item { width: 280px; min-width: 280px; }
+  .gallery-carousel-wrapper { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .gallery-carousel-wrapper::-webkit-scrollbar { display: none; }
+  .gallery-carousel { width: max-content; animation: none; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  .gallery-item { width: 280px; min-width: 280px; scroll-snap-align: start; }
   .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--jungle); flex-direction: column; gap: 0; padding: 20px 24px; border-bottom: 1px solid rgba(232, 220, 196, 0.12); }
   .nav-links.open { display: flex; }
   .nav-links li { width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(232, 220, 196, 0.1); }
@@ -1636,7 +1638,6 @@ body {
 @media (max-width: 560px) {
   html, body { overflow-x: hidden; }
   nav { padding: 12px 24px; height: auto; }
-  .gallery-carousel { width: 100%; animation-duration: 9.3s; }
   .gallery-item { width: 240px; min-width: 240px; height: 180px; }
   .nav-logo-img { height: 56px; }
   .nav-logo-text { font-size: 16px; }
@@ -1700,11 +1701,6 @@ body {
   .footer-links a { font-size: 13px; }
   .footer-bottom { font-size: 11px; gap: 8px; padding-top: 16px; }
   
-  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .gallery-item { width: 100%; height: auto; aspect-ratio: 4/3; border-radius: 8px; }
-  .gallery-item.tall { grid-row: span 1; }
-  .gallery-item.wide { grid-column: span 1; }
-
 }
 
 @media (max-width: 360px) {
