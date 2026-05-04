@@ -1,743 +1,1071 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy · KinnSoul</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --jungle: #0D2B1A;
-    --jungle-mid: #1A4228;
-    --leaf: #3D8C5A;
-    --gold: #C9A84C;
-    --gold-light: #E8C87A;
-    --gold-pale: #F5E9C4;
-    --cream: #FAF5EC;
-    --cream-warm: #F5EDDD;
-    --sand: #E8DCC4;
-    --terracotta: #B8623D;
-    --terracotta-soft: #D49374;
-    --bark: #1C1008;
-    --charcoal: #132D1C;
-    --text-dark: #1C1008;
-    --text-mid: #4A4038;
-    --text-soft: #7A6F64;
-    --border-soft: #E5DCC8;
-    --ff-display: 'Playfair Display', Georgia, serif;
-    --ff-body: 'Jost', -apple-system, sans-serif;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--ff-body);
-    background: var(--cream);
-    color: var(--text-mid);
-    line-height: 1.7;
-    font-weight: 400;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* Grain overlay */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.32;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.14 0 0 0 0 0.11 0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 14px 32px;
-    background: var(--charcoal);
-    border-bottom: 1px solid rgba(232,220,196,0.12);
-    transition: padding 0.3s ease;
-  }
-  nav.scrolled { padding: 10px 32px; }
-  .nav-inner {
-    max-width: 1100px; margin: 0 auto;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .logo {
-    display: inline-flex; align-items: center; gap: 10px;
-    text-decoration: none;
-    font-family: var(--ff-display);
-    font-size: 22px; font-weight: 400;
-    letter-spacing: 0.06em; color: var(--gold-light);
-  }
-  .logo em { font-style: italic; color: var(--terracotta-soft); }
-  .logo-img { height: 44px; width: auto; display: block; }
-  .nav-back {
-    font-family: var(--ff-body);
-    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
-    color: rgba(232,220,196,0.55); text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-back:hover { color: var(--gold-light); }
-
-  /* ── HERO ── */
-  .hero {
-    position: relative;
-    background: var(--charcoal);
-    padding: 140px 32px 80px;
-    overflow: hidden;
-  }
-  .hero::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero-decor {
-    position: absolute;
-    right: 48px; top: 50%;
-    transform: translateY(-50%);
-    font-family: var(--ff-display);
-    font-size: clamp(8rem, 18vw, 18rem);
-    font-style: italic;
-    color: rgba(201,168,76,0.06);
-    line-height: 1;
-    user-select: none;
-    pointer-events: none;
-    letter-spacing: -0.04em;
-  }
-  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
-  .eyebrow {
-    font-family: var(--ff-body);
-    font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
-    color: var(--terracotta-soft); font-weight: 500;
-    display: inline-block; margin-bottom: 20px;
-  }
-  .eyebrow::before { content: "—— "; letter-spacing: 0; }
-  .hero h1 {
-    font-family: var(--ff-display);
-    font-size: clamp(2.6rem, 6vw, 5rem);
-    font-weight: 300; line-height: 1.05;
-    color: var(--gold-pale);
-    letter-spacing: -0.01em;
-    margin-bottom: 24px;
-    max-width: 680px;
-  }
-  .hero h1 em { font-style: italic; color: var(--gold-light); }
-  .hero-sub {
-    font-size: 0.95rem; color: rgba(245,237,221,0.55);
-    letter-spacing: 0.04em; max-width: 480px;
-    line-height: 1.6;
-  }
-  .hero-meta {
-    display: flex; align-items: center; gap: 32px;
-    margin-top: 40px;
-    padding-top: 32px;
-    border-top: 1px solid rgba(232,220,196,0.12);
-  }
-  .hero-meta-item { font-size: 0.75rem; color: rgba(245,237,221,0.4); letter-spacing: 0.12em; text-transform: uppercase; }
-  .hero-meta-item strong { display: block; color: rgba(245,237,221,0.7); font-weight: 400; margin-bottom: 2px; font-size: 0.8rem; }
-
-  /* ── LAYOUT ── */
-  .page-wrap {
-    max-width: 1100px; margin: 0 auto;
-    padding: 80px 32px 120px;
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 80px;
-    position: relative; z-index: 2;
-  }
-
-  /* ── STICKY SIDEBAR ── */
-  .sidebar {
-    position: sticky; top: 100px;
-    align-self: start;
-    height: fit-content;
-  }
-  .sidebar-label {
-    font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase;
-    color: var(--text-soft); font-weight: 500;
-    margin-bottom: 20px; display: block;
-  }
-  .sidebar-nav { list-style: none; }
-  .sidebar-nav li { border-left: 1px solid var(--border-soft); }
-  .sidebar-nav a {
-    display: block;
-    padding: 9px 0 9px 16px;
-    font-size: 0.78rem; color: var(--text-soft);
-    text-decoration: none;
-    transition: color 0.2s, border-color 0.2s;
-    border-left: 2px solid transparent;
-    margin-left: -1px;
-  }
-  .sidebar-nav a:hover { color: var(--terracotta); }
-  .sidebar-nav a.active {
-    color: var(--gold);
-    border-left-color: var(--gold);
-  }
-  .sidebar-contact {
-    margin-top: 36px;
-    padding: 18px;
-    background: rgba(201,168,76,0.06);
-    border: 1px solid rgba(201,168,76,0.18);
-    border-radius: 4px;
-  }
-  .sidebar-contact p {
-    font-size: 0.75rem; color: var(--text-soft);
-    line-height: 1.6; margin-bottom: 10px;
-  }
-  .sidebar-contact a {
-    font-size: 0.78rem; color: var(--terracotta);
-    text-decoration: none; font-weight: 500;
-  }
-
-  /* ── CONTENT ── */
-  .content { min-width: 0; }
-
-  .section-block {
-    margin-bottom: 72px;
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.55s ease, transform 0.55s ease;
-  }
-  .section-block.in { opacity: 1; transform: none; }
-
-  .section-number {
-    display: block;
-    font-family: var(--ff-display);
-    font-size: 0.7rem; letter-spacing: 0.22em;
-    color: var(--gold); opacity: 0.6;
-    margin-bottom: 10px;
-  }
-
-  .section-title {
-    font-family: var(--ff-display);
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 400; line-height: 1.15;
-    color: var(--text-dark);
-    margin-bottom: 20px;
-  }
-  .section-title em { font-style: italic; color: var(--terracotta); }
-
-  .content p {
-    font-size: 0.94rem; color: var(--text-mid);
-    line-height: 1.8; margin-bottom: 16px;
-  }
-  .content p:last-child { margin-bottom: 0; }
-
-  .terms-list {
-    list-style: none;
-    margin: 16px 0 20px;
-  }
-  .terms-list li {
-    font-size: 0.92rem; color: var(--text-mid);
-    line-height: 1.75;
-    padding: 10px 0 10px 22px;
-    border-bottom: 1px solid var(--border-soft);
-    position: relative;
-  }
-  .terms-list li:first-child { border-top: 1px solid var(--border-soft); }
-  .terms-list li::before {
-    content: "—";
-    position: absolute; left: 0;
-    color: var(--gold); opacity: 0.5;
-    font-size: 0.8rem;
-  }
-
-  .highlight-box {
-    background: rgba(201,168,76,0.07);
-    border-left: 3px solid var(--gold);
-    padding: 20px 24px;
-    margin: 24px 0;
-    border-radius: 0 4px 4px 0;
-  }
-  .highlight-box p {
-    font-size: 0.88rem; color: var(--text-mid);
-    line-height: 1.75; margin: 0;
-  }
-  .highlight-box p strong { color: var(--text-dark); }
-
-  .alert-box {
-    background: rgba(184,98,61,0.07);
-    border-left: 3px solid var(--terracotta);
-    padding: 20px 24px;
-    margin: 24px 0;
-    border-radius: 0 4px 4px 0;
-  }
-  .alert-box p {
-    font-size: 0.88rem; color: var(--text-mid);
-    line-height: 1.75; margin: 0;
-  }
-
-  .term-grid { margin: 20px 0; }
-  .term-row {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 16px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border-soft);
-    align-items: start;
-  }
-  .term-row:first-child { border-top: 1px solid var(--border-soft); }
-  .term-label {
-    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--text-soft); font-weight: 500; padding-top: 2px;
-  }
-  .term-value {
-    font-size: 0.9rem; color: var(--text-mid); line-height: 1.65;
-  }
-  .term-value strong { color: var(--text-dark); }
-
-  .section-divider {
-    width: 48px; height: 1px;
-    background: var(--gold); opacity: 0.35;
-    margin: 64px 0;
-  }
-
-  /* ── RIGHTS TABLE ── */
-  .rights-grid {
-    margin: 20px 0;
-    border: 1px solid var(--border-soft);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .rights-row {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    border-bottom: 1px solid var(--border-soft);
-  }
-  .rights-row:last-child { border-bottom: none; }
-  .rights-right-name {
-    padding: 14px 16px;
-    background: rgba(201,168,76,0.04);
-    font-size: 0.78rem; font-weight: 500;
-    color: var(--gold); letter-spacing: 0.06em;
-    border-right: 1px solid var(--border-soft);
-    display: flex; align-items: center;
-  }
-  .rights-right-desc {
-    padding: 14px 18px;
-    font-size: 0.86rem; color: var(--text-mid);
-    line-height: 1.65;
-  }
-
-  /* ── FOOTER ── */
-  .footer-band {
-    background: var(--charcoal);
-    border-top: 1px solid rgba(232,220,196,0.1);
-    padding: 40px 32px;
-    position: relative; z-index: 2;
-  }
-  .footer-band-inner {
-    max-width: 1100px; margin: 0 auto;
-    display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 28px;
-    border-bottom: 1px solid rgba(232,220,196,0.08);
-    margin-bottom: 24px;
-  }
-  .footer-band-inner:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
-  .footer-brand {
-    font-family: var(--ff-display);
-    font-size: 1.2rem; color: var(--gold-light);
-    letter-spacing: 0.06em;
-  }
-  .footer-brand em { font-style: italic; color: var(--terracotta-soft); }
-  .footer-note { font-size: 0.75rem; color: rgba(245,237,221,0.35); margin-top: 6px; }
-  .footer-links { display: flex; gap: 28px; }
-  .footer-links a {
-    font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: rgba(232,220,196,0.45); text-decoration: none;
-    transition: color 0.2s;
-  }
-  .footer-links a:hover { color: var(--gold-light); }
-  .footer-copy { font-size: 0.72rem; color: rgba(245,237,221,0.28); letter-spacing: 0.06em; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    .page-wrap {
-      grid-template-columns: 1fr;
-      gap: 48px;
-      padding: 48px 20px 80px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy · KinnSoul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --jungle: #0D2B1A;
+      --jungle-mid: #1A4228;
+      --leaf: #3D8C5A;
+      --gold: #C9A84C;
+      --gold-light: #E8C87A;
+      --gold-pale: #F5E9C4;
+      --cream: #FAF5EC;
+      --cream-warm: #F5EDDD;
+      --sand: #E8DCC4;
+      --terracotta: #B8623D;
+      --terracotta-soft: #D49374;
+      --bark: #1C1008;
+      --charcoal: #132D1C;
+      --text-dark: #1C1008;
+      --text-mid: #4A4038;
+      --text-soft: #7A6F64;
+      --border-soft: #E5DCC8;
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body: 'Jost', -apple-system, sans-serif;
     }
-    .sidebar { position: static; }
-    .hero { padding: 120px 20px 60px; }
-    .hero-decor { display: none; }
-    .term-row { grid-template-columns: 1fr; gap: 4px; }
-    .rights-row { grid-template-columns: 1fr; }
-    .rights-right-name { border-right: none; border-bottom: 1px solid var(--border-soft); }
-    .footer-band-inner { flex-direction: column; gap: 20px; text-align: center; }
-    .footer-links { flex-wrap: wrap; justify-content: center; }
-    nav { padding: 12px 20px; }
-  }
-</style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--cream);
+      color: var(--text-mid);
+      line-height: 1.7;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.32;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.14 0 0 0 0 0.11 0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 14px 32px;
+      background: var(--charcoal);
+      border-bottom: 1px solid rgba(232, 220, 196, 0.12);
+      transition: padding 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 10px 32px;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--ff-display);
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+    }
+
+    .logo em {
+      font-style: italic;
+      color: var(--terracotta-soft);
+    }
+
+    .logo-img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-back {
+      font-family: var(--ff-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(232, 220, 196, 0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-back:hover {
+      color: var(--gold-light);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: var(--charcoal);
+      padding: 140px 32px 80px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201, 168, 76, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-decor {
+      position: absolute;
+      right: 48px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--ff-display);
+      font-size: clamp(8rem, 18vw, 18rem);
+      font-style: italic;
+      color: rgba(201, 168, 76, 0.06);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-family: var(--ff-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--terracotta-soft);
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "—— ";
+      letter-spacing: 0;
+    }
+
+    .hero h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--gold-pale);
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: rgba(245, 237, 221, 0.55);
+      letter-spacing: 0.04em;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(232, 220, 196, 0.12);
+    }
+
+    .hero-meta-item {
+      font-size: 0.75rem;
+      color: rgba(245, 237, 221, 0.4);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-meta-item strong {
+      display: block;
+      color: rgba(245, 237, 221, 0.7);
+      font-weight: 400;
+      margin-bottom: 2px;
+      font-size: 0.8rem;
+    }
+
+    /* ── LAYOUT ── */
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── STICKY SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+      align-self: start;
+      height: fit-content;
+    }
+
+    .sidebar-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      font-weight: 500;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+    }
+
+    .sidebar-nav li {
+      border-left: 1px solid var(--border-soft);
+    }
+
+    .sidebar-nav a {
+      display: block;
+      padding: 9px 0 9px 16px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+      border-left: 2px solid transparent;
+      margin-left: -1px;
+    }
+
+    .sidebar-nav a:hover {
+      color: var(--terracotta);
+    }
+
+    .sidebar-nav a.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+    }
+
+    .sidebar-contact {
+      margin-top: 36px;
+      padding: 18px;
+      background: rgba(201, 168, 76, 0.06);
+      border: 1px solid rgba(201, 168, 76, 0.18);
+      border-radius: 4px;
+    }
+
+    .sidebar-contact p {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-contact a {
+      font-size: 0.78rem;
+      color: var(--terracotta);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      min-width: 0;
+    }
+
+    .section-block {
+      margin-bottom: 72px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .section-block.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .section-number {
+      display: block;
+      font-family: var(--ff-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      opacity: 0.6;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .content p {
+      font-size: 0.94rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .terms-list {
+      list-style: none;
+      margin: 16px 0 20px;
+    }
+
+    .terms-list li {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      padding: 10px 0 10px 22px;
+      border-bottom: 1px solid var(--border-soft);
+      position: relative;
+    }
+
+    .terms-list li:first-child {
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .terms-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      opacity: 0.5;
+      font-size: 0.8rem;
+    }
+
+    .highlight-box {
+      background: rgba(201, 168, 76, 0.07);
+      border-left: 3px solid var(--gold);
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .highlight-box p {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .highlight-box p strong {
+      color: var(--text-dark);
+    }
+
+    .alert-box {
+      background: rgba(184, 98, 61, 0.07);
+      border-left: 3px solid var(--terracotta);
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .alert-box p {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .term-grid {
+      margin: 20px 0;
+    }
+
+    .term-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-soft);
+      align-items: start;
+    }
+
+    .term-row:first-child {
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .term-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      font-weight: 500;
+      padding-top: 2px;
+    }
+
+    .term-value {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    .term-value strong {
+      color: var(--text-dark);
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.35;
+      margin: 64px 0;
+    }
+
+    /* ── RIGHTS TABLE ── */
+    .rights-grid {
+      margin: 20px 0;
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .rights-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .rights-row:last-child {
+      border-bottom: none;
+    }
+
+    .rights-right-name {
+      padding: 14px 16px;
+      background: rgba(201, 168, 76, 0.04);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+    }
+
+    .rights-right-desc {
+      padding: 14px 18px;
+      font-size: 0.86rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ── FOOTER ── */
+    .footer-band {
+      background: var(--charcoal);
+      border-top: 1px solid rgba(232, 220, 196, 0.1);
+      padding: 40px 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-band-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(232, 220, 196, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .footer-band-inner:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .footer-brand {
+      font-family: var(--ff-display);
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-brand em {
+      font-style: italic;
+      color: var(--terracotta-soft);
+    }
+
+    .footer-note {
+      font-size: 0.75rem;
+      color: rgba(245, 237, 221, 0.35);
+      margin-top: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(232, 220, 196, 0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(245, 237, 221, 0.28);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .page-wrap {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 48px 20px 80px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .hero {
+        padding: 120px 20px 60px;
+      }
+
+      .hero-decor {
+        display: none;
+      }
+
+      .term-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .rights-row {
+        grid-template-columns: 1fr;
+      }
+
+      .rights-right-name {
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .footer-band-inner {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav {
+        padding: 12px 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- NAV -->
-<nav id="nav">
-  <div class="nav-inner">
-    <a class="logo" href="kinnsoul-home.html"><img src="logo-new.png" alt="KinnSoul logo" class="logo-img"></a>
-    <a class="nav-back" href="kinnsoul-home.html">← Back to home</a>
-  </div>
-</nav>
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="logo" href="kinnsoul-home.html"><img src="logo-new.png" alt="KinnSoul logo" class="logo-img"></a>
+      <a class="nav-back" href="kinnsoul-home.html">← Back to home</a>
+    </div>
+  </nav>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-decor">P</div>
-  <div class="hero-inner">
-    <span class="eyebrow">Legal · Transparency</span>
-    <h1>Privacy <em>Policy</em></h1>
-    <p class="hero-sub">How we collect, use, and protect your personal information — written plainly, because you deserve to understand it.</p>
-    <div class="hero-meta">
-      <div class="hero-meta-item">
-        <strong>Version 1.0</strong>
-        Effective May 2026
-      </div>
-      <div class="hero-meta-item">
-        <strong>Governing Law</strong>
-        UK GDPR &amp; Data Protection Act 2018
-      </div>
-      <div class="hero-meta-item">
-        <strong>Controller</strong>
-        KinnSoul · kinnsoul.asia
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-decor">P</div>
+    <div class="hero-inner">
+      <span class="eyebrow">Legal · Transparency</span>
+      <h1>Privacy <em>Policy</em></h1>
+      <p class="hero-sub">How we collect, use, and protect your personal information — written plainly, because you
+        deserve to understand it.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <strong>Version 1.0</strong>
+          Effective May 2026
+        </div>
+        <div class="hero-meta-item">
+          <strong>Governing Law</strong>
+          UK GDPR &amp; Data Protection Act 2018
+        </div>
+        <div class="hero-meta-item">
+          <strong>Controller</strong>
+          KinnSoul · kinnsoul.asia
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- BODY -->
-<div class="page-wrap">
+  <!-- BODY -->
+  <div class="page-wrap">
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <span class="sidebar-label">Contents</span>
-    <ul class="sidebar-nav">
-      <li><a href="#s1">1. Who We Are</a></li>
-      <li><a href="#s2">2. Data We Collect</a></li>
-      <li><a href="#s3">3. How We Use It</a></li>
-      <li><a href="#s4">4. Lawful Basis</a></li>
-      <li><a href="#s5">5. Who We Share With</a></li>
-      <li><a href="#s6">6. International Transfers</a></li>
-      <li><a href="#s7">7. How Long We Keep It</a></li>
-      <li><a href="#s8">8. Your Rights</a></li>
-      <li><a href="#s9">9. Cookies</a></li>
-      <li><a href="#s10">10. Children</a></li>
-      <li><a href="#s11">11. Changes</a></li>
-      <li><a href="#s12">12. Contact Us</a></li>
-    </ul>
-    <div class="sidebar-contact">
-      <p>Questions about your data? We're real people — reach us directly.</p>
-      <a href="mailto:info@kinnsoul.asia">info@kinnsoul.asia</a>
-    </div>
-  </aside>
-
-  <!-- CONTENT -->
-  <main class="content">
-
-    <div class="section-block" id="s1">
-      <span class="section-number">01</span>
-      <h2 class="section-title">Who <em>We Are</em></h2>
-      <p>KinnSoul ("we", "us", "our") is a wellness retreat company offering immersive retreat programmes including KinnSoul CNX (Chiang Mai, Thailand) and KinnSoul Mini (UK/Europe). We are based in North Devon, UK and Chiang Mai, Thailand, and operate under the domain <strong>kinnsoul.asia</strong>.</p>
-      <p>For the purposes of UK data protection law, KinnSoul is the <strong>data controller</strong> — meaning we determine how and why your personal data is processed. We are committed to handling your information with care, honesty, and in accordance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
-      <p>If you have any questions about this Policy or how we handle your data, please contact us at <a href="mailto:info@kinnsoul.asia" style="color: var(--terracotta); text-decoration: none; font-weight: 500;">info@kinnsoul.asia</a>.</p>
-    </div>
-
-    <div class="section-block" id="s2">
-      <span class="section-number">02</span>
-      <h2 class="section-title">Data We <em>Collect</em></h2>
-      <p>We only collect information that is necessary for us to deliver our retreats and communicate with you effectively. This includes:</p>
-
-      <div class="term-grid">
-        <div class="term-row">
-          <div class="term-label">Identity Data</div>
-          <div class="term-value">Your full name, preferred name, nationality, and date of birth (where relevant to visa or participation requirements).</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Contact Data</div>
-          <div class="term-value">Email address, phone number, and postal address.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Booking Data</div>
-          <div class="term-value">Retreat selection, room preferences, deposit and payment records, booking confirmation details.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Health Data</div>
-          <div class="term-value">Medical conditions, physical limitations, allergies, dietary requirements, and any other health information you disclose to ensure your safe participation. This is <strong>special category data</strong> under UK GDPR and is handled with additional care.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Communication Data</div>
-          <div class="term-value">Emails, messages, and enquiries you send to us, including any personal information contained within them.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Marketing Preferences</div>
-          <div class="term-value">Whether you have opted into our waitlist, newsletter, or other communications, and your stated interests.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Technical Data</div>
-          <div class="term-value">IP address, browser type, and basic analytics data collected when you visit kinnsoul.asia (see Section 9: Cookies).</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Photography / Video</div>
-          <div class="term-value">Images or footage taken during retreats for promotional use, subject to your consent (see Section 3).</div>
-        </div>
-      </div>
-
-      <div class="highlight-box">
-        <p>We do not collect payment card details directly. All deposit and balance payments are processed securely through our third-party payment provider, who is subject to their own data protection obligations.</p>
-      </div>
-    </div>
-
-    <div class="section-block" id="s3">
-      <span class="section-number">03</span>
-      <h2 class="section-title">How We <em>Use It</em></h2>
-      <p>We use your personal data only for the purposes described below. We will never use it for anything that would surprise you or that you haven't consented to where consent is required.</p>
-      <ul class="terms-list">
-        <li><strong>To manage and fulfil your booking</strong> — processing your deposit, confirming your place, sending pre-retreat information, and delivering the retreat programme itself.</li>
-        <li><strong>To ensure your safety and wellbeing</strong> — sharing relevant health and dietary information with retreat teachers and venue staff so that the programme can be appropriately tailored.</li>
-        <li><strong>To communicate with you</strong> — responding to enquiries, sending booking confirmations, pre-arrival guides, and post-retreat follow-up.</li>
-        <li><strong>To send you marketing communications</strong> — seasonal updates, retreat announcements, recipes, and wellness content, but only if you have opted in. You may unsubscribe at any time.</li>
-        <li><strong>To improve our retreats</strong> — using feedback and general patterns to refine our programmes and communications.</li>
-        <li><strong>To use photographs and video</strong> — promoting KinnSoul across our website and social channels. If you do not wish to appear in any materials, please inform us at the time of booking or at any point before or during the retreat.</li>
-        <li><strong>To comply with legal obligations</strong> — retaining records as required by UK law, including for tax and accounting purposes.</li>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <span class="sidebar-label">Contents</span>
+      <ul class="sidebar-nav">
+        <li><a href="#s1">1. Who We Are</a></li>
+        <li><a href="#s2">2. Data We Collect</a></li>
+        <li><a href="#s3">3. How We Use It</a></li>
+        <li><a href="#s4">4. Lawful Basis</a></li>
+        <li><a href="#s5">5. Who We Share With</a></li>
+        <li><a href="#s6">6. International Transfers</a></li>
+        <li><a href="#s7">7. How Long We Keep It</a></li>
+        <li><a href="#s8">8. Your Rights</a></li>
+        <li><a href="#s9">9. Cookies</a></li>
+        <li><a href="#s10">10. Children</a></li>
+        <li><a href="#s11">11. Changes</a></li>
+        <li><a href="#s12">12. Contact Us</a></li>
       </ul>
-    </div>
-
-    <div class="section-block" id="s4">
-      <span class="section-number">04</span>
-      <h2 class="section-title">Lawful <em>Basis</em></h2>
-      <p>Under UK GDPR, we are required to have a lawful basis for processing your personal data. The bases we rely on are:</p>
-
-      <div class="term-grid">
-        <div class="term-row">
-          <div class="term-label">Contract</div>
-          <div class="term-value">Processing your identity, contact, and booking data is necessary to fulfil the contract we have with you when you book a retreat.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Legitimate Interests</div>
-          <div class="term-value">We have a legitimate interest in communicating with prospective guests, improving our services, and using retreat photographs for promotional purposes — balanced against your rights and expectations.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Consent</div>
-          <div class="term-value">We rely on your explicit consent for marketing communications. You may withdraw consent at any time by emailing us or clicking "unsubscribe" in any email.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Legal Obligation</div>
-          <div class="term-value">Some processing is required to comply with our legal obligations, such as maintaining financial records.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Vital Interests / Explicit Consent</div>
-          <div class="term-value">Health and dietary data (special category data) is processed on the basis of your explicit consent, given when completing our booking form, and in some cases to protect your vital interests.</div>
-        </div>
+      <div class="sidebar-contact">
+        <p>Questions about your data? We're real people — reach us directly.</p>
+        <a href="mailto:info@kinnsoul.asia">info@kinnsoul.asia</a>
       </div>
-    </div>
+    </aside>
 
-    <div class="section-block" id="s5">
-      <span class="section-number">05</span>
-      <h2 class="section-title">Who We <em>Share With</em></h2>
-      <p>We do not sell your data. We do not share your data with any party for their own marketing purposes. We share your data only where necessary to deliver our services:</p>
-      <ul class="terms-list">
-        <li><strong>Retreat venues and accommodation providers</strong> — to arrange your stay, meals, and room allocation.</li>
-        <li><strong>Retreat teachers and practitioners</strong> — to share relevant health or dietary information so sessions can be safely tailored.</li>
-        <li><strong>Transport providers</strong> — for airport transfers on arrival and departure days, where applicable.</li>
-        <li><strong>Payment processors</strong> — to securely handle deposit and balance payments. These providers operate under their own privacy policies and are subject to UK/international data protection standards.</li>
-        <li><strong>Email and communications platforms</strong> — we may use third-party tools to manage our newsletter and communications. These are contractually bound to protect your data.</li>
-        <li><strong>Legal and regulatory authorities</strong> — where required by law.</li>
-      </ul>
-      <p>All third parties we share data with are required to keep it confidential and to use it only for the specific purpose for which it was shared.</p>
-    </div>
+    <!-- CONTENT -->
+    <main class="content">
 
-    <div class="section-block" id="s6">
-      <span class="section-number">06</span>
-      <h2 class="section-title">International <em>Transfers</em></h2>
-      <p>KinnSoul operates retreats in Thailand. Delivering the KinnSoul CNX programme requires us to share certain booking and health data with local venue and practitioner partners based in Chiang Mai.</p>
-      <p>Thailand is not currently recognised by the UK as providing an equivalent level of data protection to the UK. Where we transfer data internationally, we put in place appropriate safeguards, including contractual obligations on the receiving party to protect your data to a standard equivalent to UK GDPR.</p>
-      <div class="highlight-box">
-        <p>By booking a KinnSoul CNX retreat, you acknowledge that limited personal data will be shared with Thai-based partners solely for the purpose of delivering your retreat. You may contact us at any time to request details of the safeguards in place.</p>
+      <div class="section-block" id="s1">
+        <span class="section-number">01</span>
+        <h2 class="section-title">Who <em>We Are</em></h2>
+        <p>KinnSoul ("we", "us", "our") is a wellness retreat company offering immersive retreat programmes including
+          KinnSoul CNX (Chiang Mai, Thailand) and KinnSoul Mini (UK/Europe). We are based in North Devon, UK and Chiang
+          Mai, Thailand, and operate under the domain <strong>kinnsoul.asia</strong>.</p>
+        <p>For the purposes of UK data protection law, KinnSoul is the <strong>data controller</strong> — meaning we
+          determine how and why your personal data is processed. We are committed to handling your information with
+          care, honesty, and in accordance with the UK General Data Protection Regulation (UK GDPR) and the Data
+          Protection Act 2018.</p>
+        <p>If you have any questions about this Policy or how we handle your data, please contact us at <a
+            href="mailto:info@kinnsoul.asia"
+            style="color: var(--terracotta); text-decoration: none; font-weight: 500;">info@kinnsoul.asia</a>.</p>
       </div>
-    </div>
 
-    <div class="section-block" id="s7">
-      <span class="section-number">07</span>
-      <h2 class="section-title">How Long We <em>Keep It</em></h2>
-      <p>We retain personal data only for as long as necessary for the purpose it was collected, or as required by law.</p>
+      <div class="section-block" id="s2">
+        <span class="section-number">02</span>
+        <h2 class="section-title">Data We <em>Collect</em></h2>
+        <p>We only collect information that is necessary for us to deliver our retreats and communicate with you
+          effectively. This includes:</p>
 
-      <div class="term-grid">
-        <div class="term-row">
-          <div class="term-label">Booking Records</div>
-          <div class="term-value">Retained for <strong>7 years</strong> from the date of your retreat, as required for tax and accounting compliance under UK law.</div>
+        <div class="term-grid">
+          <div class="term-row">
+            <div class="term-label">Identity Data</div>
+            <div class="term-value">Your full name, preferred name, nationality, and date of birth (where relevant to
+              visa or participation requirements).</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Contact Data</div>
+            <div class="term-value">Email address, phone number, and postal address.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Booking Data</div>
+            <div class="term-value">Retreat selection, room preferences, deposit and payment records, booking
+              confirmation details.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Health Data</div>
+            <div class="term-value">Medical conditions, physical limitations, allergies, dietary requirements, and any
+              other health information you disclose to ensure your safe participation. This is <strong>special category
+                data</strong> under UK GDPR and is handled with additional care.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Communication Data</div>
+            <div class="term-value">Emails, messages, and enquiries you send to us, including any personal information
+              contained within them.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Marketing Preferences</div>
+            <div class="term-value">Whether you have opted into our waitlist, newsletter, or other communications, and
+              your stated interests.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Technical Data</div>
+            <div class="term-value">IP address, browser type, and basic analytics data collected when you visit
+              kinnsoul.asia (see Section 9: Cookies).</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Photography / Video</div>
+            <div class="term-value">Images or footage taken during retreats for promotional use, subject to your consent
+              (see Section 3).</div>
+          </div>
         </div>
-        <div class="term-row">
-          <div class="term-label">Health Data</div>
-          <div class="term-value">Retained for the duration of your retreat and deleted within <strong>12 months</strong> of your retreat end date, unless you have an ongoing relationship with us.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Marketing Data</div>
-          <div class="term-value">Retained until you withdraw consent or unsubscribe. We may carry out periodic list reviews to remove inactive contacts.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Enquiry Data</div>
-          <div class="term-value">Retained for <strong>2 years</strong> from your last contact if you did not proceed to book, and then securely deleted.</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Photography / Video</div>
-          <div class="term-value">Retained indefinitely for promotional use unless you withdraw consent, at which point we will remove identifiable images from active use where reasonably practicable.</div>
-        </div>
-      </div>
-    </div>
 
-    <div class="section-block" id="s8">
-      <span class="section-number">08</span>
-      <h2 class="section-title">Your <em>Rights</em></h2>
-      <p>Under UK GDPR, you have the following rights in relation to your personal data. To exercise any of these rights, please contact us at <a href="mailto:info@kinnsoul.asia" style="color: var(--terracotta); text-decoration: none; font-weight: 500;">info@kinnsoul.asia</a>. We will respond within one calendar month.</p>
-
-      <div class="rights-grid">
-        <div class="rights-row">
-          <div class="rights-right-name">Access</div>
-          <div class="rights-right-desc">Request a copy of the personal data we hold about you (a Subject Access Request).</div>
-        </div>
-        <div class="rights-row">
-          <div class="rights-right-name">Rectification</div>
-          <div class="rights-right-desc">Ask us to correct inaccurate or incomplete data we hold about you.</div>
-        </div>
-        <div class="rights-row">
-          <div class="rights-right-name">Erasure</div>
-          <div class="rights-right-desc">Request deletion of your data where there is no compelling reason for us to continue processing it. Note this right may be limited by legal retention obligations.</div>
-        </div>
-        <div class="rights-row">
-          <div class="rights-right-name">Restriction</div>
-          <div class="rights-right-desc">Ask us to restrict processing of your data in certain circumstances — for example while a complaint is being resolved.</div>
-        </div>
-        <div class="rights-row">
-          <div class="rights-right-name">Portability</div>
-          <div class="rights-right-desc">Request your data in a structured, commonly used, machine-readable format where processing is based on consent or contract.</div>
-        </div>
-        <div class="rights-row">
-          <div class="rights-right-name">Objection</div>
-          <div class="rights-right-desc">Object to processing based on legitimate interests, including direct marketing. We will stop unless we have compelling legitimate grounds.</div>
-        </div>
-        <div class="rights-row">
-          <div class="rights-right-name">Withdraw Consent</div>
-          <div class="rights-right-desc">Where processing is based on your consent (e.g. marketing), you may withdraw at any time. This does not affect the lawfulness of processing before withdrawal.</div>
+        <div class="highlight-box">
+          <p>We do not collect payment card details directly. All deposit and balance payments are processed securely
+            through our third-party payment provider, who is subject to their own data protection obligations.</p>
         </div>
       </div>
 
-      <div class="alert-box" style="margin-top: 24px;">
-        <p>You also have the right to lodge a complaint with the UK Information Commissioner's Office (ICO) if you believe your data has been mishandled. Visit <strong>ico.org.uk</strong> or call 0303 123 1113. We would always appreciate the opportunity to address your concern directly first.</p>
+      <div class="section-block" id="s3">
+        <span class="section-number">03</span>
+        <h2 class="section-title">How We <em>Use It</em></h2>
+        <p>We use your personal data only for the purposes described below. We will never use it for anything that would
+          surprise you or that you haven't consented to where consent is required.</p>
+        <ul class="terms-list">
+          <li><strong>To manage and fulfil your booking</strong> — processing your deposit, confirming your place,
+            sending pre-retreat information, and delivering the retreat programme itself.</li>
+          <li><strong>To ensure your safety and wellbeing</strong> — sharing relevant health and dietary information
+            with retreat teachers and venue staff so that the programme can be appropriately tailored.</li>
+          <li><strong>To communicate with you</strong> — responding to enquiries, sending booking confirmations,
+            pre-arrival guides, and post-retreat follow-up.</li>
+          <li><strong>To send you marketing communications</strong> — seasonal updates, retreat announcements, recipes,
+            and wellness content, but only if you have opted in. You may unsubscribe at any time.</li>
+          <li><strong>To improve our retreats</strong> — using feedback and general patterns to refine our programmes
+            and communications.</li>
+          <li><strong>To use photographs and video</strong> — promoting KinnSoul across our website and social channels.
+            If you do not wish to appear in any materials, please inform us at the time of booking or at any point
+            before or during the retreat.</li>
+          <li><strong>To comply with legal obligations</strong> — retaining records as required by UK law, including for
+            tax and accounting purposes.</li>
+        </ul>
       </div>
-    </div>
 
-    <div class="section-block" id="s9">
-      <span class="section-number">09</span>
-      <h2 class="section-title"><em>Cookies</em></h2>
-      <p>Our website at kinnsoul.asia uses cookies — small text files placed on your device — to ensure the site functions correctly and to understand how visitors use it.</p>
-      <ul class="terms-list">
-        <li><strong>Essential cookies</strong> — necessary for the website to function. These cannot be disabled.</li>
-        <li><strong>Analytics cookies</strong> — help us understand how visitors navigate our site (e.g. which pages are most visited). We use anonymised, aggregated data only. No individual is identified.</li>
-        <li><strong>Preference cookies</strong> — remember choices you have made (e.g. language or form state) to improve your experience.</li>
-      </ul>
-      <p>We do not use advertising or tracking cookies. You can control or delete cookies through your browser settings at any time. Disabling cookies may affect some functionality of the site.</p>
-    </div>
+      <div class="section-block" id="s4">
+        <span class="section-number">04</span>
+        <h2 class="section-title">Lawful <em>Basis</em></h2>
+        <p>Under UK GDPR, we are required to have a lawful basis for processing your personal data. The bases we rely on
+          are:</p>
 
-    <div class="section-block" id="s10">
-      <span class="section-number">10</span>
-      <h2 class="section-title"><em>Children</em></h2>
-      <p>KinnSoul retreats are designed for adults aged 18 and over. We do not knowingly collect personal data from anyone under the age of 18.</p>
-      <p>If you believe a minor has provided us with personal data without appropriate parental consent, please contact us immediately at <a href="mailto:info@kinnsoul.asia" style="color: var(--terracotta); text-decoration: none; font-weight: 500;">info@kinnsoul.asia</a> and we will delete it promptly.</p>
-    </div>
-
-    <div class="section-block" id="s11">
-      <span class="section-number">11</span>
-      <h2 class="section-title"><em>Changes</em> to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time — for example, if our data practices change or if there are updates to UK data protection law. The current version will always be available at <strong>kinnsoul.asia</strong>.</p>
-      <p>If we make material changes that significantly affect how we use your data, we will notify active guests and mailing list subscribers by email before the changes take effect.</p>
-      <div class="term-grid" style="margin-top: 20px;">
-        <div class="term-row">
-          <div class="term-label">Current Version</div>
-          <div class="term-value">1.0 — Effective May 2026</div>
+        <div class="term-grid">
+          <div class="term-row">
+            <div class="term-label">Contract</div>
+            <div class="term-value">Processing your identity, contact, and booking data is necessary to fulfil the
+              contract we have with you when you book a retreat.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Legitimate Interests</div>
+            <div class="term-value">We have a legitimate interest in communicating with prospective guests, improving
+              our services, and using retreat photographs for promotional purposes — balanced against your rights and
+              expectations.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Consent</div>
+            <div class="term-value">We rely on your explicit consent for marketing communications. You may withdraw
+              consent at any time by emailing us or clicking "unsubscribe" in any email.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Legal Obligation</div>
+            <div class="term-value">Some processing is required to comply with our legal obligations, such as
+              maintaining financial records.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Vital Interests / Explicit Consent</div>
+            <div class="term-value">Health and dietary data (special category data) is processed on the basis of your
+              explicit consent, given when completing our booking form, and in some cases to protect your vital
+              interests.</div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="section-divider"></div>
+      <div class="section-block" id="s5">
+        <span class="section-number">05</span>
+        <h2 class="section-title">Who We <em>Share With</em></h2>
+        <p>We do not sell your data. We do not share your data with any party for their own marketing purposes. We share
+          your data only where necessary to deliver our services:</p>
+        <ul class="terms-list">
+          <li><strong>Retreat venues and accommodation providers</strong> — to arrange your stay, meals, and room
+            allocation.</li>
+          <li><strong>Retreat teachers and practitioners</strong> — to share relevant health or dietary information so
+            sessions can be safely tailored.</li>
+          <li><strong>Transport providers</strong> — for airport transfers on arrival and departure days, where
+            applicable.</li>
+          <li><strong>Payment processors</strong> — to securely handle deposit and balance payments. These providers
+            operate under their own privacy policies and are subject to UK/international data protection standards.</li>
+          <li><strong>Email and communications platforms</strong> — we may use third-party tools to manage our
+            newsletter and communications. These are contractually bound to protect your data.</li>
+          <li><strong>Legal and regulatory authorities</strong> — where required by law.</li>
+        </ul>
+        <p>All third parties we share data with are required to keep it confidential and to use it only for the specific
+          purpose for which it was shared.</p>
+      </div>
 
-    <div class="section-block" id="s12">
-      <span class="section-number">12</span>
-      <h2 class="section-title">Contact <em>Us</em></h2>
-      <p>If you have any questions about this Privacy Policy, wish to exercise any of your rights, or have a concern about how your data has been handled, please get in touch. We are a small, human team and we will always reply personally.</p>
-      <div class="term-grid" style="margin-top:20px;">
-        <div class="term-row">
-          <div class="term-label">Email</div>
-          <div class="term-value"><a href="mailto:info@kinnsoul.asia" style="color:var(--terracotta); text-decoration:none; font-weight:500;">info@kinnsoul.asia</a></div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Website</div>
-          <div class="term-value"><a href="https://kinnsoul.asia" style="color:var(--terracotta); text-decoration:none; font-weight:500;">kinnsoul.asia</a></div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">Based in</div>
-          <div class="term-value">North Devon, UK &amp; Chiang Mai, Thailand</div>
-        </div>
-        <div class="term-row">
-          <div class="term-label">ICO (UK Regulator)</div>
-          <div class="term-value"><a href="https://ico.org.uk" target="_blank" rel="noopener" style="color:var(--terracotta); text-decoration:none; font-weight:500;">ico.org.uk</a> · 0303 123 1113</div>
+      <div class="section-block" id="s6">
+        <span class="section-number">06</span>
+        <h2 class="section-title">International <em>Transfers</em></h2>
+        <p>KinnSoul operates retreats in Thailand. Delivering the KinnSoul CNX programme requires us to share certain
+          booking and health data with local venue and practitioner partners based in Chiang Mai.</p>
+        <p>Thailand is not currently recognised by the UK as providing an equivalent level of data protection to the UK.
+          Where we transfer data internationally, we put in place appropriate safeguards, including contractual
+          obligations on the receiving party to protect your data to a standard equivalent to UK GDPR.</p>
+        <div class="highlight-box">
+          <p>By booking a KinnSoul CNX retreat, you acknowledge that limited personal data will be shared with
+            Thai-based partners solely for the purpose of delivering your retreat. You may contact us at any time to
+            request details of the safeguards in place.</p>
         </div>
       </div>
-    </div>
 
-  </main>
-</div>
+      <div class="section-block" id="s7">
+        <span class="section-number">07</span>
+        <h2 class="section-title">How Long We <em>Keep It</em></h2>
+        <p>We retain personal data only for as long as necessary for the purpose it was collected, or as required by
+          law.</p>
 
-<!-- FOOTER -->
-<footer class="footer-band">
-  <div class="footer-band-inner">
-    <div>
-      <img src="logo-new.png" alt="KinnSoul logo" style="height:40px; width:auto; display:block; margin-bottom:8px;">
-      <div class="footer-note">Wellness rooted in nature, lived with intention.</div>
-    </div>
-    <nav class="footer-links">
-      <a href="kinnsoul-home.html">Home</a>
-      <a href="kinnsoul-cnx-retreat_4.html">CNX Retreat</a>
-      <a href="kinnsoul-booking-terms-2.html">Booking Terms</a>
-      <a href="mailto:info@kinnsoul.asia">Contact</a>
-    </nav>
+        <div class="term-grid">
+          <div class="term-row">
+            <div class="term-label">Booking Records</div>
+            <div class="term-value">Retained for <strong>7 years</strong> from the date of your retreat, as required for
+              tax and accounting compliance under UK law.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Health Data</div>
+            <div class="term-value">Retained for the duration of your retreat and deleted within <strong>12
+                months</strong> of your retreat end date, unless you have an ongoing relationship with us.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Marketing Data</div>
+            <div class="term-value">Retained until you withdraw consent or unsubscribe. We may carry out periodic list
+              reviews to remove inactive contacts.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Enquiry Data</div>
+            <div class="term-value">Retained for <strong>2 years</strong> from your last contact if you did not proceed
+              to book, and then securely deleted.</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Photography / Video</div>
+            <div class="term-value">Retained indefinitely for promotional use unless you withdraw consent, at which
+              point we will remove identifiable images from active use where reasonably practicable.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="s8">
+        <span class="section-number">08</span>
+        <h2 class="section-title">Your <em>Rights</em></h2>
+        <p>Under UK GDPR, you have the following rights in relation to your personal data. To exercise any of these
+          rights, please contact us at <a href="mailto:info@kinnsoul.asia"
+            style="color: var(--terracotta); text-decoration: none; font-weight: 500;">info@kinnsoul.asia</a>. We will
+          respond within one calendar month.</p>
+
+        <div class="rights-grid">
+          <div class="rights-row">
+            <div class="rights-right-name">Access</div>
+            <div class="rights-right-desc">Request a copy of the personal data we hold about you (a Subject Access
+              Request).</div>
+          </div>
+          <div class="rights-row">
+            <div class="rights-right-name">Rectification</div>
+            <div class="rights-right-desc">Ask us to correct inaccurate or incomplete data we hold about you.</div>
+          </div>
+          <div class="rights-row">
+            <div class="rights-right-name">Erasure</div>
+            <div class="rights-right-desc">Request deletion of your data where there is no compelling reason for us to
+              continue processing it. Note this right may be limited by legal retention obligations.</div>
+          </div>
+          <div class="rights-row">
+            <div class="rights-right-name">Restriction</div>
+            <div class="rights-right-desc">Ask us to restrict processing of your data in certain circumstances — for
+              example while a complaint is being resolved.</div>
+          </div>
+          <div class="rights-row">
+            <div class="rights-right-name">Portability</div>
+            <div class="rights-right-desc">Request your data in a structured, commonly used, machine-readable format
+              where processing is based on consent or contract.</div>
+          </div>
+          <div class="rights-row">
+            <div class="rights-right-name">Objection</div>
+            <div class="rights-right-desc">Object to processing based on legitimate interests, including direct
+              marketing. We will stop unless we have compelling legitimate grounds.</div>
+          </div>
+          <div class="rights-row">
+            <div class="rights-right-name">Withdraw Consent</div>
+            <div class="rights-right-desc">Where processing is based on your consent (e.g. marketing), you may withdraw
+              at any time. This does not affect the lawfulness of processing before withdrawal.</div>
+          </div>
+        </div>
+
+        <div class="alert-box" style="margin-top: 24px;">
+          <p>You also have the right to lodge a complaint with the UK Information Commissioner's Office (ICO) if you
+            believe your data has been mishandled. Visit <strong>ico.org.uk</strong> or call 0303 123 1113. We would
+            always appreciate the opportunity to address your concern directly first.</p>
+        </div>
+      </div>
+
+      <div class="section-block" id="s9">
+        <span class="section-number">09</span>
+        <h2 class="section-title"><em>Cookies</em></h2>
+        <p>Our website at kinnsoul.asia uses cookies — small text files placed on your device — to ensure the site
+          functions correctly and to understand how visitors use it.</p>
+        <ul class="terms-list">
+          <li><strong>Essential cookies</strong> — necessary for the website to function. These cannot be disabled.</li>
+          <li><strong>Analytics cookies</strong> — help us understand how visitors navigate our site (e.g. which pages
+            are most visited). We use anonymised, aggregated data only. No individual is identified.</li>
+          <li><strong>Preference cookies</strong> — remember choices you have made (e.g. language or form state) to
+            improve your experience.</li>
+        </ul>
+        <p>We do not use advertising or tracking cookies. You can control or delete cookies through your browser
+          settings at any time. Disabling cookies may affect some functionality of the site.</p>
+      </div>
+
+      <div class="section-block" id="s10">
+        <span class="section-number">10</span>
+        <h2 class="section-title"><em>Children</em></h2>
+        <p>KinnSoul retreats are designed for adults aged 18 and over. We do not knowingly collect personal data from
+          anyone under the age of 18.</p>
+        <p>If you believe a minor has provided us with personal data without appropriate parental consent, please
+          contact us immediately at <a href="mailto:info@kinnsoul.asia"
+            style="color: var(--terracotta); text-decoration: none; font-weight: 500;">info@kinnsoul.asia</a> and we
+          will delete it promptly.</p>
+      </div>
+
+      <div class="section-block" id="s11">
+        <span class="section-number">11</span>
+        <h2 class="section-title"><em>Changes</em> to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time — for example, if our data practices change or if there
+          are updates to UK data protection law. The current version will always be available at
+          <strong>kinnsoul.asia</strong>.</p>
+        <p>If we make material changes that significantly affect how we use your data, we will notify active guests and
+          mailing list subscribers by email before the changes take effect.</p>
+        <div class="term-grid" style="margin-top: 20px;">
+          <div class="term-row">
+            <div class="term-label">Current Version</div>
+            <div class="term-value">1.0 — Effective May 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="section-block" id="s12">
+        <span class="section-number">12</span>
+        <h2 class="section-title">Contact <em>Us</em></h2>
+        <p>If you have any questions about this Privacy Policy, wish to exercise any of your rights, or have a concern
+          about how your data has been handled, please get in touch. We are a small, human team and we will always reply
+          personally.</p>
+        <div class="term-grid" style="margin-top:20px;">
+          <div class="term-row">
+            <div class="term-label">Email</div>
+            <div class="term-value"><a href="mailto:info@kinnsoul.asia"
+                style="color:var(--terracotta); text-decoration:none; font-weight:500;">info@kinnsoul.asia</a></div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Website</div>
+            <div class="term-value"><a href="https://kinnsoul.asia"
+                style="color:var(--terracotta); text-decoration:none; font-weight:500;">kinnsoul.asia</a></div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">Based in</div>
+            <div class="term-value">North Devon, UK &amp; Chiang Mai, Thailand</div>
+          </div>
+          <div class="term-row">
+            <div class="term-label">ICO (UK Regulator)</div>
+            <div class="term-value"><a href="https://ico.org.uk" target="_blank" rel="noopener"
+                style="color:var(--terracotta); text-decoration:none; font-weight:500;">ico.org.uk</a> · 0303 123 1113
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
   </div>
-  <div class="footer-band-inner">
-    <div class="footer-copy">© 2026 KinnSoul. All rights reserved. · Privacy Policy v1.0</div>
-  </div>
-</footer>
 
-<script>
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  });
+  <!-- FOOTER -->
+  <footer class="footer-band">
+    <div class="footer-band-inner">
+      <div>
+        <img src="logo-new.png" alt="KinnSoul logo" style="height:40px; width:auto; display:block; margin-bottom:8px;">
+        <div class="footer-note">Wellness rooted in nature, lived with intention.</div>
+      </div>
+      <nav class="footer-links">
+        <a href="kinnsoul-home.html">Home</a>
+        <a href="kinnsoul-cnx-retreat_4.html">CNX Retreat</a>
+        <a href="kinnsoul-booking-terms-2.html">Booking Terms</a>
+        <a href="mailto:info@kinnsoul.asia">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-band-inner">
+      <div class="footer-copy">© 2026 KinnSoul. All rights reserved. · Privacy Policy v1.0</div>
+    </div>
+  </footer>
 
-  // Scroll reveal
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
     });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.section-block').forEach(el => io.observe(el));
 
-  // Active sidebar link
-  const sections = document.querySelectorAll('.section-block[id]');
-  const links = document.querySelectorAll('.sidebar-nav a');
-  const sio = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        links.forEach(l => l.classList.remove('active'));
-        const link = document.querySelector(`.sidebar-nav a[href="#${e.target.id}"]`);
-        if (link) link.classList.add('active');
-      }
-    });
-  }, { threshold: 0.4 });
-  sections.forEach(s => sio.observe(s));
-</script>
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.section-block').forEach(el => io.observe(el));
+
+    // Active sidebar link
+    const sections = document.querySelectorAll('.section-block[id]');
+    const links = document.querySelectorAll('.sidebar-nav a');
+    const sio = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.remove('active'));
+          const link = document.querySelector(`.sidebar-nav a[href="#${e.target.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => sio.observe(s));
+  </script>
 </body>
+
 </html>
