@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Your Place · Kinnsoul CNX Retreat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --jungle:        #0D2B1A;
+    --jungle-mid:    #1A4228;
+    --jungle-soft:   #2D6644;
+    --leaf:          #3D8C5A;
+    --leaf-light:    #5BAF78;
+    --leaf-pale:     #A8D5B5;
+    --gold:          #C9A84C;
+    --gold-light:    #E8C87A;
+    --gold-pale:     #F5E9C4;
+    --cream:         #FAF5EC;
+    --cream-warm:    #F5EDDD;
+    --sand:          #E8DCC4;
+    --sand-dark:     #D4C4A3;
+    --terracotta:    #B8623D;
+    --clay-pale:     #F0E0D0;
+    --text-dark:     #1C1008;
+    --text-mid:      #4A4038;
+    --text-soft:     #7A6F64;
+    --border-soft:   #E5DCC8;
+    --ff-display:    'Playfair Display', serif;
+    --ff-body:       'Jost', sans-serif;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* grain */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+    opacity: 0.3;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.14 0 0 0 0 0.11 0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 12px 32px;
+    background: var(--jungle);
+    border-bottom: 1px solid rgba(232,220,196,.12);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo {
+  font-family: var(--ff-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+  .logo img {
+    height: 40px;
+    width: auto;
+    display: block;
+    transition: height 0.3s ease;
+  }
+  .nav-back {
+    font-size: 0.82rem; color: var(--sand);
+    text-decoration: none; letter-spacing: 0.06em;
+    display: flex; align-items: center; gap: 6px;
+    transition: color .2s;
+  }
+  .nav-back:hover { color: var(--gold-light); }
+  .nav-back svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  /* ── PAGE LAYOUT ── */
+  .page {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    padding: 110px 24px 80px;
+  }
+
+  .page-header {
+    max-width: 700px; margin: 0 auto 60px; text-align: center;
+  }
+  .eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--leaf);
+    font-weight: 500; display: inline-block;
+    margin-bottom: 16px;
+  }
+  .eyebrow::before { content: "—— "; letter-spacing: 0; }
+
+  .page-header h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 300; line-height: 1.08;
+    color: var(--jungle-mid);
+    margin-bottom: 18px;
+  }
+  .page-header h1 em { font-style: italic; color: var(--terracotta); }
+  .page-header p {
+    font-size: 1rem; color: var(--text-soft); max-width: 480px; margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── CARDS ── */
+  .cards-wrap {
+    max-width: 860px; margin: 0 auto;
+    display: flex; gap: 28px; flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card {
+    flex: 1; min-width: 280px; max-width: 400px;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    position: relative;
+    transition: transform .3s ease, box-shadow .3s ease;
+    cursor: default;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Solo card */
+  .card-solo {
+    background: var(--cream);
+    border: 1.5px solid var(--sand-dark);
+    box-shadow: 0 6px 32px rgba(13,43,26,.08);
+  }
+  .card-solo:hover {
+    box-shadow: 0 14px 48px rgba(13,43,26,.13);
+    border-color: var(--leaf);
+  }
+
+  /* Couple card */
+  .card-couple {
+    background: var(--jungle);
+    border: 1.5px solid var(--jungle-soft);
+    box-shadow: 0 6px 32px rgba(13,43,26,.22);
+  }
+  .card-couple:hover {
+    box-shadow: 0 14px 56px rgba(13,43,26,.38);
+    border-color: var(--leaf-light);
+  }
+
+  /* Badge */
+  .badge {
+    position: absolute; top: -1px; right: 24px;
+    background: var(--gold);
+    color: var(--jungle);
+    font-size: 0.6rem; letter-spacing: 0.22em;
+    text-transform: uppercase; font-weight: 700;
+    padding: 5px 14px 4px;
+    border-radius: 0 0 4px 4px;
+  }
+
+  /* Card top accent bar */
+  .card-accent {
+    height: 4px;
+    background: linear-gradient(90deg, var(--leaf), var(--gold));
+  }
+  .card-couple .card-accent {
+    background: linear-gradient(90deg, var(--gold), var(--leaf-light));
+  }
+
+  .card-body {
+    padding: 32px 30px 28px;
+    display: flex; flex-direction: column; gap: 0; flex: 1;
+  }
+
+  .card-label {
+    font-size: 0.68rem; letter-spacing: 0.26em;
+    text-transform: uppercase; font-weight: 500;
+    color: var(--leaf); margin-bottom: 10px;
+  }
+  .card-couple .card-label { color: var(--leaf-pale); }
+
+  .card-price {
+    font-family: var(--ff-display);
+    font-size: clamp(2.6rem, 5vw, 3.2rem);
+    font-weight: 300; line-height: 1;
+    color: var(--jungle-mid); margin-bottom: 4px;
+  }
+  .card-couple .card-price { color: var(--gold-light); }
+
+  .card-price sup {
+    font-size: 1.2rem; vertical-align: super;
+    font-family: var(--ff-body); font-weight: 400;
+  }
+
+  .card-sub {
+    font-size: 0.8rem; color: var(--text-soft); margin-bottom: 24px;
+  }
+  .card-couple .card-sub { color: var(--leaf-pale); }
+
+  .card-divider {
+    border: none; border-top: 1px solid var(--border-soft);
+    margin-bottom: 20px;
+  }
+  .card-couple .card-divider { border-color: rgba(232,220,196,.15); }
+
+  .card-features {
+    list-style: none; display: flex; flex-direction: column;
+    gap: 10px; margin-bottom: 28px;
+  }
+  .card-features li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 0.875rem; color: var(--text-mid); line-height: 1.4;
+  }
+  .card-couple .card-features li { color: var(--sand); }
+
+  .feat-check {
+    flex-shrink: 0; width: 16px; height: 16px;
+    margin-top: 1px;
+  }
+  .feat-check circle { fill: rgba(61,140,90,.15); }
+  .feat-check path { stroke: var(--leaf); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card-couple .feat-check circle { fill: rgba(201,168,76,.15); }
+  .card-couple .feat-check path { stroke: var(--gold-light); }
+
+  /* Saving note */
+  .saving-note {
+    font-size: 0.76rem; background: rgba(201,168,76,.12);
+    color: var(--gold); border-radius: 3px;
+    padding: 6px 12px; text-align: center;
+    margin-bottom: 20px; font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* Book button – solo */
+  .btn-book {
+    display: block; width: 100%; text-align: center;
+    padding: 15px 24px;
+    font-family: var(--ff-body); font-size: 0.88rem;
+    font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background .25s ease, color .25s ease, transform .15s ease, box-shadow .25s ease;
+  }
+  .btn-book:active { transform: scale(0.98); }
+
+  .btn-book-solo {
+    background: var(--jungle);
+    color: var(--gold-light);
+    border: 1.5px solid var(--jungle);
+  }
+  .btn-book-solo:hover {
+    background: var(--jungle-mid);
+    box-shadow: 0 4px 18px rgba(13,43,26,.25);
+  }
+
+  .btn-book-couple {
+    background: var(--gold);
+    color: var(--jungle);
+    border: 1.5px solid var(--gold);
+  }
+  .btn-book-couple:hover {
+    background: var(--gold-light);
+    box-shadow: 0 4px 18px rgba(201,168,76,.4);
+  }
+
+  .deposit-note {
+    font-size: 0.74rem; color: var(--text-soft);
+    text-align: center; margin-top: 10px;
+  }
+  .card-couple .deposit-note { color: var(--leaf-pale); }
+
+  /* ── TRUST ROW ── */
+  .trust-row {
+    max-width: 860px; margin: 52px auto 0;
+    display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; color: var(--text-soft);
+    padding: 8px 16px;
+    background: rgba(255,255,255,.55);
+    border: 1px solid var(--border-soft);
+    border-radius: 100px;
+    backdrop-filter: blur(4px);
+  }
+  .trust-item svg { width: 14px; height: 14px; stroke: var(--leaf); fill: none; stroke-width: 2; }
+
+  /* ── BOTTOM STRIP ── */
+  .bottom-strip {
+    max-width: 860px; margin: 48px auto 0;
+    background: var(--jungle);
+    border-radius: 6px;
+    padding: 28px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+  }
+  .bottom-strip p {
+    font-size: 0.9rem; color: var(--sand); line-height: 1.6;
+  }
+  .bottom-strip p strong { color: var(--gold-light); }
+  .btn-email {
+    flex-shrink: 0;
+    padding: 11px 24px;
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    font-family: var(--ff-body); font-weight: 500;
+    text-decoration: none; border-radius: 3px;
+    transition: background .2s, color .2s;
+    white-space: nowrap;
+  }
+  .btn-email:hover { background: var(--gold); color: var(--jungle); }
+
+  /* ── FOOTER MINI ── */
+  footer {
+    max-width: 860px; margin: 40px auto 0;
+    text-align: center; padding-bottom: 40px;
+    font-size: 0.75rem; color: var(--text-soft);
+  }
+  footer a { color: inherit; text-decoration: underline; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .page-header  { animation: fadeUp .7s ease both; }
+  .card-solo    { animation: fadeUp .7s .15s ease both; }
+  .card-couple  { animation: fadeUp .7s .28s ease both; }
+  .trust-row    { animation: fadeUp .6s .4s  ease both; }
+  .bottom-strip { animation: fadeUp .6s .5s  ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { padding: 12px 16px; }
+    .page { padding: 96px 16px 60px; }
+    .card-body { padding: 26px 22px 22px; }
+    .bottom-strip { padding: 22px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="kinnsoul-home.html" class="logo" aria-label="Go to homepage">
+      <img src="logo-new.png" alt="KinnSoul logo">
+    </a>
+    <a href="kinnsoul-cnx-retreat_4.html" class="nav-back">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Retreat
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<main class="page">
+
+  <!-- HEADER -->
+  <header class="page-header">
+    <span class="eyebrow">Kinnsoul CNX · Chiang Mai</span>
+    <h1>Choose your<br><em>place in the retreat</em></h1>
+    <p>One price, everything included. Select the option that suits you and secure your place with a £350 deposit.</p>
+  </header>
+
+  <!-- CARDS -->
+  <div class="cards-wrap">
+
+    <!-- SOLO CARD -->
+    <article class="card card-solo">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-label">Solo Traveller</div>
+        <div class="card-price"><sup>£</sup>1,995</div>
+        <div class="card-sub">per person · private room · 12 days all-inclusive</div>
+
+        <hr class="card-divider">
+
+        <ul class="card-features">
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            Private ensuite room
+          </li>
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            All meals, workshops &amp; excursions
+          </li>
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            Airport transfers both ways
+          </li>
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            One signature Thai massage
+          </li>
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            Take-home apothecary kit
+          </li>
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            Daily yoga, meditation &amp; herbal walks
+          </li>
+        </ul>
+
+        <a href="https://buy.stripe.com/test_aFa4gz1h07ti4Ux0VZgUM05" class="btn-book btn-book-solo">Book Now</a>
+        <p class="deposit-note">£350 deposit · balance due 30 days before</p>
+      </div>
+    </article>
+
+    <!-- COUPLE CARD -->
+    <article class="card card-couple">
+      <div class="badge">Best Value</div>
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-label">Couple</div>
+        <div class="card-price"><sup>£</sup>3,590</div>
+        <div class="card-sub">per couple · private room · 12 days all-inclusive</div>
+
+        <div class="saving-note">Save £400 vs. two solo bookings</div>
+
+        <hr class="card-divider">
+
+        <ul class="card-features">
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            Shared private room for two
+          </li>
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            All meals, workshops &amp; excursions ×2
+          </li>
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            Airport transfers both ways ×2
+          </li>
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            Two signature Thai massages
+          </li>
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            Two take-home apothecary kits
+          </li>
+          <li>
+            <svg class="feat-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.5l2.5 2.5 4.5-5"/></svg>
+            Daily yoga, meditation &amp; herbal walks
+          </li>
+        </ul>
+
+        <a href="https://buy.stripe.com/test_14A6oH6Bk3d20Eh6gjgUM06" class="btn-book btn-book-couple">Book Now</a>
+        <p class="deposit-note">£350 deposit · balance due 30 days before</p>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- TRUST ROW -->
+  <div class="trust-row">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Secure booking
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+      Deposit only to reserve
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Payment plans available
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Personal response guaranteed
+    </div>
+  </div>
+
+  <!-- BOTTOM STRIP -->
+  <div class="bottom-strip">
+    <p>Not sure which option is right for you? <strong>We'll answer personally.</strong><br>Email us and we'll help you decide.</p>
+    <a href="mailto:hello@kinnsoul.com" class="btn-email">hello@kinnsoul.com</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Kinnsoul · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Cancellation Policy</a></p>
+  </footer>
+
+</main>
+
+</body>
+</html>
