@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KinnSoul — Book Your Retreat</title>
+<meta name="description" content="Reserve your place on a KinnSoul wellness retreat. UK/Europe or Chiang Mai. Get in touch today — spaces are limited.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --jungle:        #0D2B1A;
+  --jungle-mid:    #1A4228;
+  --jungle-soft:   #2D6644;
+  --gold:          #C9A84C;
+  --gold-light:    #E8C87A;
+  --gold-pale:     #F5E9C4;
+  --cream:         #FAF5EC;
+  --cream-warm:    #F5EDDD;
+  --sand:          #E8DCC4;
+  --sand-dark:     #D4C4A3;
+  --terracotta:    #B8623D;
+  --text-dark:     #1C1008;
+  --text-mid:      #4A4038;
+  --text-soft:     #7A6F64;
+  --border-soft:   #E5DCC8;
+  --olive:         #556B2F;
+  --olive-light:   #7A9440;
+  --olive-pale:    #C8D89A;
+  --ff-display:    'Playfair Display', serif;
+  --ff-body:       'Jost', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--jungle);
+  border-bottom: 1px solid rgba(232,220,196,.12);
+  padding: 0 48px; height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--ff-display); font-size: 21px;
+  color: var(--gold-light); text-decoration: none; letter-spacing: .06em;
+}
+.nav-logo-img {
+  height: 44px;
+  width: auto;
+}
+.nav-badge {
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold); background: rgba(201,168,76,.12);
+  padding: 4px 12px; border: 1px solid rgba(201,168,76,.3); border-radius: 2px;
+  font-family: var(--ff-body); font-weight: 500;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--jungle);
+  padding: clamp(72px,10vw,120px) 24px clamp(64px,8vw,100px);
+  text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 110%, rgba(85,107,47,.22) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 20% 20%, rgba(201,168,76,.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+/* decorative leaf silhouettes */
+.hero::after {
+  content: '';
+  position: absolute; bottom: -20px; right: -20px;
+  width: 280px; height: 280px;
+  background: radial-gradient(ellipse at 70% 70%, rgba(85,107,47,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; text-align: center; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-bottom: 32px;
+}
+.eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+.eyebrow span {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); font-weight: 400;
+}
+
+.hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(38px, 5.5vw, 66px);
+  font-weight: 400; line-height: 1.08;
+  color: var(--cream); letter-spacing: -.01em;
+  margin-bottom: 24px;
+}
+.hero-title em { font-style: italic; color: var(--gold-light); }
+
+.hero-sub {
+  font-size: clamp(15px,1.8vw,17px); line-height: 1.75;
+  color: var(--sand-dark); font-weight: 300;
+  max-width: 540px; margin: 0 auto 40px;
+}
+
+/* urgency pill */
+.urgency-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(184,98,61,.15); border: 1px solid rgba(184,98,61,.4);
+  color: #E8A882; border-radius: 40px;
+  font-size: 12px; letter-spacing: .06em; font-weight: 500;
+  padding: 7px 18px; margin-bottom: 48px;
+}
+.urgency-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #E8A882; animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .5; transform: scale(.7); }
+}
+
+/* scroll cue */
+.scroll-cue {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px; margin-top: 0;
+}
+.scroll-cue span { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--sand-dark); opacity: .6; }
+.scroll-arrow { width: 1px; height: 36px; background: rgba(232,220,196,.25); position: relative; }
+.scroll-arrow::after {
+  content: ''; position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  border: solid rgba(232,220,196,.5); border-width: 0 1px 1px 0;
+  display: inline-block; padding: 3px; transform: translateX(-50%) rotate(45deg);
+}
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: var(--cream-warm);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 20px 24px;
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 32px;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; letter-spacing: .06em;
+  color: var(--text-mid); font-weight: 400;
+}
+.trust-icon { color: var(--olive); font-size: 15px; }
+
+/* ── SECTION WRAPPER ── */
+.section { padding: clamp(56px,7vw,88px) 24px; }
+.section-inner { max-width: 900px; margin: 0 auto; }
+
+.section-tag {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+}
+.section-tag-line { width: 36px; height: 1px; background: var(--gold); }
+.section-tag span {
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500;
+}
+
+.section-heading {
+  font-family: var(--ff-display);
+  font-size: clamp(28px,3.5vw,42px);
+  font-weight: 400; line-height: 1.15;
+  color: var(--text-dark); margin-bottom: 14px;
+}
+.section-heading em { font-style: italic; color: var(--olive); }
+
+.section-body {
+  font-size: 15px; line-height: 1.8;
+  color: var(--text-mid); font-weight: 300;
+  max-width: 560px; margin-bottom: 48px;
+}
+
+/* ── PROGRAMMES PILLS ── */
+.programme-pills {
+  display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 52px;
+}
+.pill {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--jungle); color: var(--sand);
+  border-radius: 3px; padding: 12px 22px;
+  font-size: 13px; letter-spacing: .04em; font-weight: 400;
+}
+.pill-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+}
+
+/* ── CONTACT CARDS ── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.contact-card {
+  display: flex; flex-direction: column;
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px; padding: 32px 28px 28px;
+  text-decoration: none; color: inherit;
+  position: relative; overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  animation: riseIn .5s ease both;
+}
+.contact-card:nth-child(1) { animation-delay: .05s; }
+.contact-card:nth-child(2) { animation-delay: .12s; }
+.contact-card:nth-child(3) { animation-delay: .19s; }
+.contact-card:nth-child(4) { animation-delay: .26s; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.contact-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--olive), var(--gold));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s ease;
+}
+.contact-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(13,43,26,.10); border-color: var(--olive-pale); }
+.contact-card:hover::after { transform: scaleX(1); }
+
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+.card-icon-wrap {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--jungle);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.card-icon-wrap svg {
+  width: 20px; height: 20px;
+  stroke: var(--gold-light); fill: none;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.card-icon-wrap svg.fill { fill: var(--gold-light); stroke: none; }
+
+.card-response {
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--olive); font-weight: 500;
+  background: rgba(85,107,47,.08); border: 1px solid rgba(85,107,47,.2);
+  padding: 3px 8px; border-radius: 2px; white-space: nowrap;
+}
+
+.card-channel {
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--text-soft); font-weight: 500; margin-bottom: 6px;
+}
+.card-name {
+  font-family: var(--ff-display); font-size: 18px; font-weight: 400;
+  color: var(--text-dark); line-height: 1.25; margin-bottom: 8px;
+}
+.card-desc {
+  font-size: 12px; color: var(--text-soft); line-height: 1.6;
+  font-weight: 300; flex: 1;
+}
+.card-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 20px; font-size: 12px; letter-spacing: .08em;
+  font-weight: 500; color: var(--olive); text-transform: uppercase;
+  transition: gap .2s;
+}
+.contact-card:hover .card-cta { gap: 10px; }
+.card-cta-arrow { font-size: 14px; transition: transform .2s; }
+.contact-card:hover .card-cta-arrow { transform: translateX(3px); }
+
+/* WhatsApp highlight */
+.card-featured {
+  background: var(--jungle);
+  border-color: var(--jungle);
+}
+.card-featured .card-channel,
+.card-featured .card-desc { color: var(--sand-dark); }
+.card-featured .card-name { color: var(--cream); }
+.card-featured .card-cta { color: var(--gold-light); }
+.card-featured .card-response { color: var(--gold); background: rgba(201,168,76,.12); border-color: rgba(201,168,76,.3); }
+.card-featured .card-icon-wrap { background: rgba(255,255,255,.08); }
+.card-featured:hover { box-shadow: 0 12px 40px rgba(13,43,26,.25); border-color: var(--jungle-soft); }
+
+/* ── HOW IT WORKS ── */
+.how-section {
+  background: var(--cream-warm);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0;
+  margin-top: 48px;
+}
+.step {
+  padding: 32px 28px;
+  border-right: 1px solid var(--border-soft);
+  position: relative;
+}
+.step:last-child { border-right: none; }
+.step-num {
+  font-family: var(--ff-display); font-size: 48px; font-weight: 400;
+  color: var(--olive-pale); line-height: 1; margin-bottom: 16px;
+  letter-spacing: -.02em;
+}
+.step-title {
+  font-size: 14px; font-weight: 500; color: var(--text-dark);
+  margin-bottom: 8px; letter-spacing: .02em;
+}
+.step-body {
+  font-size: 13px; color: var(--text-soft); line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ── REASSURANCE ── */
+.reassurance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px; margin-top: 48px;
+}
+.reassurance-item {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.reassurance-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(85,107,47,.1);
+  display: flex; align-items: center; justify-content: center;
+}
+.reassurance-icon svg {
+  width: 16px; height: 16px; stroke: var(--olive); fill: none;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.reassurance-title { font-size: 14px; font-weight: 500; color: var(--text-dark); }
+.reassurance-body { font-size: 13px; color: var(--text-soft); line-height: 1.6; font-weight: 300; }
+
+/* ── QUOTE ── */
+.quote-block {
+  background: var(--jungle);
+  padding: clamp(56px,6vw,80px) 24px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.quote-block::before {
+  content: '"';
+  position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+  font-family: var(--ff-display); font-size: 220px; line-height: 1;
+  color: rgba(201,168,76,.07); pointer-events: none; user-select: none;
+}
+.quote-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+.quote-text {
+  font-family: var(--ff-display); font-size: clamp(20px,2.8vw,28px);
+  font-style: italic; font-weight: 400;
+  color: var(--cream); line-height: 1.5; margin-bottom: 20px;
+}
+.quote-attr {
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold); font-weight: 400;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--jungle);
+  border-top: 1px solid rgba(232,220,196,.08);
+  padding: 36px 24px;
+  text-align: center;
+}
+.footer-top { position: relative; padding-top: 0; }
+.footer-top::before {
+  content: '';
+  display: block; width: 80px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 28px;
+}
+.footer-logo-text {
+  font-family: var(--ff-display); font-size: 20px;
+  color: var(--gold-light); letter-spacing: .06em; margin-bottom: 8px;
+}
+.footer-tagline {
+  font-size: 12px; color: var(--sand-dark); font-weight: 300;
+  letter-spacing: .06em; margin-bottom: 24px;
+}
+.footer-social { display: flex; justify-content: center; gap: 14px; margin-bottom: 24px; }
+.footer-social a {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid rgba(232,220,196,.18);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--sand-dark); text-decoration: none; transition: all .2s;
+}
+.footer-social a:hover { border-color: var(--gold); color: var(--gold-light); }
+.footer-social svg {
+  width: 14px; height: 14px; stroke: currentColor; fill: none;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.footer-copy { font-size: 11px; color: #4A4038; letter-spacing: .06em; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  nav { padding: 0 20px; }
+  .nav-badge { display: none; }
+  .steps { grid-template-columns: 1fr; }
+  .step { border-right: none; border-bottom: 1px solid var(--border-soft); }
+  .step:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="kinnsoul-home.html">
+    <img src="logo-new.png" alt="KinnSoul logo" class="nav-logo-img">
+  </a>
+  <span class="nav-badge">Bookings Open</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span>Reserve Your Place</span>
+      <div class="eyebrow-line"></div>
+    </div>
+
+    <h1 class="hero-title">
+      Your retreat begins<br>with <em>one message.</em>
+    </h1>
+
+    <p class="hero-sub">
+      UK/Europe or Chiang Mai — both programmes are open for bookings. Reach us through any channel below and we'll guide you every step of the way.
+    </p>
+
+    <div class="urgency-pill">
+      <span class="urgency-dot"></span>
+      Limited spaces available — we respond within 24 hours
+    </div>
+
+    <div class="scroll-cue">
+      <span>Choose your channel</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">✦</span> UK/Europe Weekend Retreat</div>
+  <div class="trust-item"><span class="trust-icon">✦</span> Chiang Mai 12-Day Immersion</div>
+  <div class="trust-item"><span class="trust-icon">✦</span> Private & Corporate Groups</div>
+  <div class="trust-item"><span class="trust-icon">✦</span> Response within 24 hours</div>
+</div>
+
+<!-- BOOKING SECTION -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-tag">
+      <div class="section-tag-line"></div>
+      <span>Book your retreat</span>
+    </div>
+    <h2 class="section-heading">Choose your preferred<br>way to <em>connect with us.</em></h2>
+    <p class="section-body">
+      We're happy to answer questions, send you programme details, or confirm your spot. Pick the channel that feels most natural — every message is received personally by our team.
+    </p>
+
+    <!-- Programme pills -->
+    <div class="programme-pills">
+      <div class="pill"><span class="pill-dot"></span> UK &amp; Europe — Weekend Wellness Retreat</div>
+      <div class="pill"><span class="pill-dot"></span> Chiang Mai — 12-Day Immersion</div>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards-grid">
+
+      <!-- WhatsApp -->
+      <a class="contact-card card-featured" href="https://wa.me/447407552303" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="card-icon-wrap">
+            <svg class="fill" viewBox="0 0 24 24"><path d="M12.005 2.04C6.483 2.04 2.04 6.483 2.04 12.005c0 1.997.52 3.857 1.414 5.455L2 22l4.731-1.435c1.507.825 3.204 1.271 4.741 1.271 5.522 0 9.966-4.444 9.966-9.966S17.527 2.04 12.005 2.04zm5.468 12.342c-.297-.149-1.758-.867-2.03-.967-.272-.099-.47-.148-.668.149-.198.297-.768.967-.942 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.668-1.611-.915-2.215-.242-.582-.487-.503-.668-.513l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.064 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
+          </div>
+          <span class="card-response">Fastest reply</span>
+        </div>
+        <div class="card-channel">WhatsApp</div>
+        <div class="card-name">+44 7407 552 303</div>
+        <div class="card-desc">Chat directly with our team. Best for quick questions, availability checks, and securing your spot.</div>
+        <div class="card-cta">Message us now <span class="card-cta-arrow">→</span></div>
+      </a>
+
+      <!-- Email -->
+      <a class="contact-card" href="mailto:info@kinnsoul.asia" >
+        <div class="card-top">
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          </div>
+          <span class="card-response">Within 24 hrs</span>
+        </div>
+        <div class="card-channel">Email</div>
+        <div class="card-name">info@kinnsoul.asia</div>
+        <div class="card-desc">Ideal for detailed enquiries, programme questions, and private group requests.</div>
+        <div class="card-cta">Send an email <span class="card-cta-arrow">→</span></div>
+      </a>
+
+      <!-- Facebook -->
+      <a class="contact-card" href="https://www.facebook.com/KinnAsia" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </div>
+          <span class="card-response">Within 24 hrs</span>
+        </div>
+        <div class="card-channel">Facebook</div>
+        <div class="card-name">Kinnsoul</div>
+        <div class="card-desc">Send us a message on Facebook. Follow for updates, stories, and programme announcements.</div>
+        <div class="card-cta">Visit our page <span class="card-cta-arrow">→</span></div>
+      </a>
+
+      <!-- Instagram -->
+      <a class="contact-card" href="https://www.instagram.com/Kinnsoul.asia" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E8C87A" stroke="none"/></svg>
+          </div>
+          <span class="card-response">Within 24 hrs</span>
+        </div>
+        <div class="card-channel">Instagram</div>
+        <div class="card-name">@kinnsoul.asia</div>
+        <div class="card-desc">DM us on Instagram. See retreat glimpses, guest stories, and behind-the-scenes moments.</div>
+        <div class="card-cta">Open Instagram <span class="card-cta-arrow">→</span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section">
+  <div class="section-inner">
+    <div class="section-tag">
+      <div class="section-tag-line"></div>
+      <span>How booking works</span>
+    </div>
+    <h2 class="section-heading">Simple, <em>personal,</em> no pressure.</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Say hello</div>
+        <div class="step-body">Reach out through any channel. Tell us which retreat interests you or simply ask a question — no commitment required.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">We respond personally</div>
+        <div class="step-body">A real member of the KinnSoul team replies within 24 hours with programme details, dates, and next steps.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Reserve your place</div>
+        <div class="step-body">When you're ready, we'll confirm your spot and guide you through everything — from deposit to what to pack.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Arrive & transform</div>
+        <div class="step-body">Show up as you are. We take care of the rest — nourishment, nature, and the quiet magic of intentional living.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REASSURANCE -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-tag">
+      <div class="section-tag-line"></div>
+      <span>Why book with us</span>
+    </div>
+    <h2 class="section-heading">You're in <em>good hands.</em></h2>
+
+    <div class="reassurance-grid">
+      <div class="reassurance-item">
+        <div class="reassurance-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="reassurance-title">Personal attention</div>
+        <div class="reassurance-body">Every message is read by a human. We take time to understand what you're looking for.</div>
+      </div>
+      <div class="reassurance-item">
+        <div class="reassurance-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="reassurance-title">Response within 24 hours</div>
+        <div class="reassurance-body">We reply promptly — usually much sooner. No chasing required.</div>
+      </div>
+      <div class="reassurance-item">
+        <div class="reassurance-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="reassurance-title">No pressure, ever</div>
+        <div class="reassurance-body">Questions are welcome. Take the time you need — retreat should feel right, not rushed.</div>
+      </div>
+      <div class="reassurance-item">
+        <div class="reassurance-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="reassurance-title">Small, intimate groups</div>
+        <div class="reassurance-body">Spaces are intentionally limited so every guest receives genuine care and attention.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-block">
+  <div class="quote-inner">
+    <p class="quote-text">
+      "Wellness rooted in nature, lived with intention — Thai culinary heritage, mindful living, and the quiet magic of being exactly where you are."
+    </p>
+    <p class="quote-attr">— KinnSoul · Est. 2024</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo-text">KinnSoul</div>
+    <p class="footer-tagline">Chiang Mai, Thailand &amp; UK / Europe</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/Kinnsoul.asia" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.facebook.com/KinnAsia" aria-label="Facebook" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="https://wa.me/447407552303" aria-label="WhatsApp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12.005 2.04C6.483 2.04 2.04 6.483 2.04 12.005c0 1.997.52 3.857 1.414 5.455L2 22l4.731-1.435c1.507.825 3.204 1.271 4.741 1.271 5.522 0 9.966-4.444 9.966-9.966S17.527 2.04 12.005 2.04z"/></svg>
+      </a>
+      <a href="mailto:info@kinnsoul.asia" aria-label="Email">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      </a>
+    </div>
+    <p class="footer-copy">© 2026 KinnSoul. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
