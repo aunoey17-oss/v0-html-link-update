@@ -1896,63 +1896,68 @@ nav {
 
 /* FOOTER */
 footer {
-  background: var(--deep);
-  padding: 72px 48px 32px;
-  color: var(--leaf-pale);
-  border-top: 1px solid rgba(107, 155, 107, 0.15);
+  background: var(--jungle);
+  border-top: 1px solid rgba(232, 220, 196, 0.1);
+  padding: 60px 60px 32px;
 }
 
-.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
 
-.footer-top {
+.footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 48px;
-  margin-bottom: 56px;
-  padding-bottom: 48px;
-  border-bottom: 1px solid rgba(107, 155, 107, 0.15);
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(232, 220, 196, 0.12);
+  margin-bottom: 28px;
 }
 
-.footer-brand {
+.footer-logo {
   font-family: var(--ff-display);
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 400;
+  letter-spacing: 0.06em;
   color: var(--gold-light);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo img {
+  height: 96px;
+  width: auto;
+}
+
+.footer-tagline {
+  font-size: 13px;
+  color: var(--sand);
+  line-height: 1.7;
+  max-width: 300px;
+  font-style: italic;
+}
+
+.footer-col-head {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   margin-bottom: 16px;
 }
 
-.footer-brand em { font-style: italic; }
+.footer-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 
-.footer-tagline {
-  font-size: 14px;
-  color: var(--leaf-pale);
-  line-height: 1.6;
-  max-width: 320px;
-  font-weight: 300;
-}
-
-.footer-col h5 {
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold-warm);
-  margin-bottom: 20px;
-  font-weight: 500;
-}
-
-.footer-col ul { list-style: none; }
-
-.footer-col li { margin-bottom: 12px; }
-
-.footer-col a {
-  font-size: 14px;
-  color: var(--leaf-pale);
+.footer-list a {
+  font-size: 13px;
+  color: var(--sand);
   text-decoration: none;
-  font-weight: 300;
-  transition: color 0.3s;
+  transition: color 0.2s;
 }
 
-.footer-col a:hover { color: var(--gold-light); }
+.footer-list a:hover { color: var(--gold-light); }
 
 .footer-bottom {
   display: flex;
@@ -1968,28 +1973,51 @@ footer {
   letter-spacing: 0.04em;
 }
 
-.footer-socials { display: flex; gap: 16px; }
+.footer-social {
+  display: flex;
+  gap: 14px;
+}
 
-.footer-socials a {
+.footer-social a {
   width: 36px;
   height: 36px;
+  border: 1px solid rgba(232, 220, 196, 0.15);
   border-radius: 50%;
-  background: rgba(180, 203, 168, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.3s;
+  transition: border-color 0.2s, background 0.2s;
 }
 
-.footer-socials a:hover { background: var(--gold-warm); }
+.footer-social a:hover { border-color: var(--gold); background: rgba(201, 168, 76, 0.1); }
 
-.footer-socials svg {
-  width: 16px;
-  height: 16px;
-  fill: var(--leaf-pale);
+.footer-social svg { width: 14px; height: 14px; stroke: var(--sand); fill: none; stroke-width: 1.5; }
+
+.footer-social a:hover svg { stroke: var(--gold-light); }
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(232, 220, 196, 0.12);
 }
 
-.footer-socials a:hover svg { fill: var(--deep); }
+.footer-contact-item {
+  font-size: 13px;
+  color: var(--sand);
+}
+
+.footer-contact-item a {
+  color: var(--gold-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-contact-item a:hover {
+  color: var(--gold);
+}
 
 /* ANIMATIONS */
 @keyframes fadeUp {
@@ -2080,9 +2108,8 @@ body {
   .forwho-grid { grid-template-columns: 1fr; gap: 16px; }
   .forwho-card { padding: 20px; border-radius: 12px; }
   
-  .footer-top { grid-template-columns: 1fr; gap: 32px; text-align: center; }
-  .footer-links { justify-content: center; }
-  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
   
   .location-chips { flex-wrap: wrap; justify-content: center; gap: 12px; }
   .section-title { font-size: clamp(24px, 6vw, 32px); line-height: 1.15; }
@@ -2694,51 +2721,51 @@ body {
 
 <footer>
   <div class="footer-inner">
-    <div class="footer-top">
+    <div class="footer-grid">
       <div>
-        <div class="footer-brand">Kinn<em>Soul</em></div>
-        <p class="footer-tagline">A 3-day Thai wellness retreat inspired by Northern Thailand's healing traditions — designed for modern life.</p>
+        <div class="footer-logo"><img src="logo-new.png" alt="KinnSoul logo"></div>
+        <p class="footer-tagline">Wellness rooted in nature, lived with intention. Thai culinary heritage, mindful living, and the quiet magic of being exactly where you are.</p>
       </div>
-      <div class="footer-col">
-        <h5>Explore</h5>
-        <ul>
-          <li><a href="#story">The philosophy</a></li>
-          <li><a href="#itinerary">The itinerary</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#locations">Locations</a></li>
+      <div>
+        <div class="footer-col-head">Retreats</div>
+        <ul class="footer-list">
+          <li><a href="kinnsoulmini-landing_2.html">UK &amp; Europe weekend</a></li>
+          <li><a href="kinnsoul-cnx-retreat_4.html">Chiang Mai immersion</a></li>
+          <li><a href="#contact">Private &amp; corporate</a></li>
+          <li><a href="#programs">All programmes</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h5>Connect</h5>
-        <ul>
-          <li><a href="mailto:hello@kinnsoul.com">Contact</a></li>
-          <li><a href="https://www.instagram.com/Kinnsoul.asia" target="_blank">Instagram</a></li>
-          <li><a href="https://www.facebook.com/KinnAsia" target="_blank">Facebook</a></li>
-          <li><a href="mailto:hello@kinnsoul.com">Get in touch</a></li>
+      <div>
+        <div class="footer-col-head">Explore</div>
+        <ul class="footer-list">
+          <li><a href="kinnsoul-home.html#about">Our story</a></li>
+          <li><a href="kinnsoul-home.html#philosophy">Philosophy</a></li>
+          <li><a href="kinnsoul-home.html#testimonials">Guest voices</a></li>
+          <li><a href="kinnsoul-home.html#contact">Contact</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h5>Info</h5>
-        <ul>
-          <li><a href="#">Terms & conditions</a></li>
-          <li><a href="#">Privacy policy</a></li>
-          <li><a href="#">Cancellation</a></li>
+      <div>
+        <div class="footer-col-head">Info</div>
+        <ul class="footer-list">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="kinnsoul-booking-terms-2.html">Booking terms</a></li>
+          <li><a href="kinnsoul-privacy-policy.html">Privacy policy</a></li>
+          <li><a href="#">Sustainability</a></li>
         </ul>
       </div>
     </div>
-
     <div class="footer-bottom">
-      <span class="footer-copy">© 2026 KinnSoul. All rights reserved. Crafted with care in the UK.</span>
-      <div class="footer-socials">
-        <a href="https://www.instagram.com/Kinnsoul.asia" target="_blank" aria-label="Instagram">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.332.014 7.052.072 2.695.272.273 2.69.073 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.332 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-        </a>
-        <a href="https://www.facebook.com/KinnAsia" target="_blank" aria-label="Facebook">
-          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        </a>
-        <a href="mailto:hello@kinnsoul.com" aria-label="Email">
-          <svg viewBox="0 0 24 24"><path d="M12 12.713l-11.985-9.713h23.971l-11.986 9.713zm-5.425-1.822l-6.575-5.329v12.501l6.575-7.172zm10.85 0l6.575 7.172v-12.501l-6.575 5.329zm-1.557 1.261l-3.868 3.135-3.868-3.135-8.11 8.848h23.956l-8.11-8.848z"/></svg>
-        </a>
+      <div class="footer-copy">© 2026 KinnSoul. All rights reserved.</div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/Kinnsoul.asia" aria-label="Instagram" target="_blank"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/KinnAsia" aria-label="Facebook" target="_blank"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://wa.me/+66641756566" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.47-.148-.668.149-.198.297-.768.967-.942 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.668-1.611-.915-2.215-.242-.582-.487-.503-.668-.513l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.064 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.074-.124-.272-.198-.57-.347z"/><path d="M12.005 2.04C6.483 2.04 2.04 6.483 2.04 12.005c0 1.997.52 3.857 1.414 5.455L2 22l4.731-1.435c1.507.825 3.204 1.271 4.741 1.271 5.522 0 9.966-4.444 9.966-9.966S17.527 2.04 12.005 2.04z"/></svg></a>
+        <a href="mailto:info@kinnsoul.asia" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></a>
+      </div>
+      <div class="footer-contact">
+        <div class="footer-contact-item">Instagram: <a href="https://www.instagram.com/Kinnsoul.asia" target="_blank">Kinnsoul.asia</a></div>
+        <div class="footer-contact-item">Facebook: <a href="https://www.facebook.com/KinnAsia" target="_blank">Kinnsoul</a></div>
+        <div class="footer-contact-item">Gmail: <a href="mailto:info@kinnsoul.asia">info@kinnsoul.asia</a></div>
       </div>
     </div>
   </div>
