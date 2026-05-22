@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cornwall Retreat Venue &mdash; KinnSoul</title>
+<meta name="description" content="Discover the KinnSoul Cornwall retreat venue — a characterful converted barn set among ancient Cornish countryside, with a hot tub, lush gardens, and beautifully appointed rooms.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --jungle: #0D2B1A;
+  --jungle-mid: #1A4228;
+  --jungle-soft: #2D6644;
+  --leaf: #3D8C5A;
+  --leaf-light: #5BAF78;
+  --leaf-pale: #A8D5B5;
+  --gold: #C9A84C;
+  --gold-light: #E8C87A;
+  --gold-pale: #F5E9C4;
+  --cream: #FAF5EC;
+  --cream-warm: #F5EDDD;
+  --sand: #E8DCC4;
+  --sand-dark: #D4C4A3;
+  --mist: #EEF5EE;
+  --bark: #1C1008;
+  --charcoal: #2B241D;
+  --text-deep: #1C1008;
+  --text-mid: #4A4038;
+  --text-soft: #7A6F64;
+  --text-body: #4A4038;
+  --border-soft: #E5DCC8;
+  --border-green: #C2DEC8;
+  --ff-display: 'Playfair Display', serif;
+  --ff-body: 'Jost', sans-serif;
+  --deep: #1A4228;
+  --moss: #3D8C5A;
+  --gold-warm: #C9A84C;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--text-deep);
+  overflow-x: hidden;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* ── NAVIGATION ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--jungle);
+  border-bottom: 1px solid rgba(232, 220, 196, 0.12);
+  padding: 0 60px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-logo-img {
+  height: 88px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--sand);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+
+.nav-dropdown { position: relative; }
+
+.nav-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.nav-dropdown-toggle::after {
+  content: '';
+  border: solid var(--sand);
+  border-width: 0 1.5px 1.5px 0;
+  display: inline-block;
+  padding: 3px;
+  transform: rotate(45deg);
+  transition: transform 0.2s, border-color 0.2s;
+  margin-top: -2px;
+}
+
+.nav-dropdown:hover .nav-dropdown-toggle::after {
+  transform: rotate(-135deg);
+  border-color: var(--gold-light);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--jungle);
+  min-width: 200px;
+  padding: 12px 0;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s, transform 0.25s;
+  z-index: 200;
+  border: 1px solid rgba(232, 220, 196, 0.12);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown-menu li { list-style: none; }
+
+.nav-dropdown-menu a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--sand);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-dropdown-menu a:hover {
+  background: rgba(201, 168, 76, 0.1);
+  color: var(--gold-light);
+}
+
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--jungle) !important;
+  padding: 10px 24px;
+  border-radius: 2px;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  transition: background 0.2s !important;
+}
+
+.nav-cta:hover { background: var(--gold-light) !important; }
+
+.nav-toggle { display: none; background: none; border: none; color: var(--gold-light); font-size: 20px; cursor: pointer; }
+
+/* ── HERO ── */
+.venue-hero {
+  position: relative;
+  height: min(82vh, 760px);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.venue-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  display: block;
+}
+
+.venue-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13, 43, 26, 0.86) 0%,
+    rgba(13, 43, 26, 0.36) 48%,
+    rgba(13, 43, 26, 0.04) 100%
+  );
+}
+
+.venue-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 80px 72px;
+  width: 100%;
+}
+
+.venue-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 18px;
+}
+
+.venue-hero-label::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.venue-hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+.venue-hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.venue-hero-dates {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.venue-hero-dates-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201, 168, 76, 0.18);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+}
+
+.venue-hero-dates-pill svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0.85;
+}
+
+.venue-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--jungle);
+  padding: 14px 32px;
+  border-radius: 2px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.btn-primary:hover { background: var(--gold-light); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--sand);
+  border: 1px solid rgba(232, 220, 196, 0.4);
+  padding: 13px 28px;
+  border-radius: 2px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-ghost:hover {
+  border-color: rgba(232, 220, 196, 0.8);
+  color: var(--cream);
+}
+
+/* ── BREADCRUMB ── */
+.breadcrumb {
+  padding: 18px 80px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.breadcrumb a {
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumb a:hover { color: var(--moss); }
+.breadcrumb-sep { opacity: 0.45; }
+.breadcrumb-current { color: var(--text-mid); }
+
+/* ── INTRO STRIP ── */
+.venue-intro {
+  padding: 72px 80px 64px;
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.venue-intro-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 16px;
+}
+
+.section-eyebrow::before {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: var(--leaf);
+}
+
+.venue-intro-title {
+  font-family: var(--ff-display);
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 400;
+  color: var(--text-deep);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+.venue-intro-title em {
+  font-style: italic;
+  color: var(--jungle-soft);
+}
+
+.venue-intro-body {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--text-body);
+  font-weight: 300;
+  max-width: 580px;
+}
+
+.venue-intro-body p + p { margin-top: 14px; }
+
+.venue-intro-aside {
+  flex-shrink: 0;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.venue-stat {
+  padding: 22px 24px;
+  background: var(--cream-warm);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+
+.venue-stat-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 5px;
+}
+
+.venue-stat-value {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text-deep);
+  line-height: 1.2;
+}
+
+/* ── GALLERY GRID ── */
+.gallery-section {
+  padding: 0 80px 96px;
+}
+
+.gallery-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  gap: 20px;
+}
+
+.gallery-section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 400;
+  color: var(--text-deep);
+  line-height: 1.2;
+}
+
+.gallery-section-title em {
+  font-style: italic;
+  color: var(--jungle-soft);
+}
+
+.gallery-section-sub {
+  font-size: 13px;
+  color: var(--text-soft);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  padding-bottom: 4px;
+}
+
+/* 5-image mosaic */
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 1fr;
+  grid-template-rows: 340px 280px;
+  gap: 10px;
+}
+
+.gm-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--sand);
+  cursor: zoom-in;
+}
+
+.gm-item--hero {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.gm-item--tr { grid-column: 2; grid-row: 1; }
+.gm-item--mr { grid-column: 3; grid-row: 1; }
+.gm-item--bl { grid-column: 2; grid-row: 2; }
+.gm-item--br { grid-column: 3; grid-row: 2; }
+
+.gm-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.gm-item:hover img { transform: scale(1.05); }
+
+.gm-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 43, 26, 0);
+  transition: background 0.35s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gm-item:hover .gm-item-overlay { background: rgba(13, 43, 26, 0.22); }
+
+.gm-zoom-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(250, 245, 236, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gm-zoom-icon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--jungle);
+}
+
+.gm-item:hover .gm-zoom-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Second gallery row (remaining 2 images) */
+.gallery-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gallery-row-2 .gm-item { height: 360px; }
+
+/* ── HIGHLIGHTS STRIP ── */
+.highlights-strip {
+  background: var(--cream-warm);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 52px 80px;
+  margin-bottom: 0;
+}
+
+.highlights-strip-title {
+  font-family: var(--ff-display);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 400;
+  color: var(--text-deep);
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.highlights-strip-title em {
+  font-style: italic;
+  color: var(--jungle-soft);
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.highlight-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.highlight-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--mist);
+  border: 1px solid var(--border-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.highlight-icon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--moss);
+}
+
+.highlight-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-deep);
+  letter-spacing: 0.02em;
+}
+
+.highlight-desc {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+/* ── LIGHTBOX ── */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 10, 10, 0.94);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+.lightbox.is-open { display: flex; }
+
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 88vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: var(--cream);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  transition: background 0.2s;
+}
+
+.lightbox-close:hover { background: rgba(255,255,255,0.16); }
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: var(--cream);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.lightbox-nav:hover { background: rgba(255,255,255,0.16); }
+.lightbox-prev { left: 28px; }
+.lightbox-next { right: 28px; }
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ── BOOK STRIP ── */
+.book-strip {
+  background: var(--jungle);
+  padding: 72px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.book-strip-eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.book-strip-title {
+  font-family: var(--ff-display);
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.book-strip-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.book-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* ── FOOTER ── */
+.venue-footer {
+  background: var(--bark);
+  padding: 40px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.venue-footer-copy {
+  font-size: 12px;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+}
+
+.venue-footer-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sand-dark);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+
+.venue-footer-back svg { width: 14px; height: 14px; }
+.venue-footer-back:hover { color: var(--gold-light); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 0 32px; }
+  .nav-links { gap: 20px; }
+  .venue-hero-content { padding: 0 48px 56px; }
+  .breadcrumb { padding: 16px 48px; }
+  .venue-intro { padding: 56px 48px 48px; gap: 48px; }
+  .gallery-section { padding: 0 48px 72px; }
+  .highlights-strip { padding: 44px 48px; }
+  .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+  .book-strip { padding: 56px 48px; }
+  .venue-footer { padding: 36px 48px; }
+
+  .gallery-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 260px 260px;
+  }
+
+  .gm-item--hero { grid-column: 1 / 3; grid-row: 1; }
+  .gm-item--tr   { grid-column: 1;     grid-row: 2; }
+  .gm-item--mr   { grid-column: 2;     grid-row: 2; }
+  .gm-item--bl   { grid-column: 1;     grid-row: 3; }
+  .gm-item--br   { grid-column: 2;     grid-row: 3; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .venue-hero { height: 65vh; min-height: 400px; }
+  .venue-hero-content { padding: 0 24px 40px; }
+  .breadcrumb { padding: 14px 24px; }
+  .venue-intro { flex-direction: column; padding: 40px 24px 36px; gap: 32px; }
+  .venue-intro-aside { width: 100%; flex-direction: row; flex-wrap: wrap; }
+  .venue-stat { flex: 1; min-width: 140px; }
+  .gallery-section { padding: 0 24px 56px; }
+  .highlights-strip { padding: 40px 24px; }
+  .highlights-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .gallery-mosaic {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .gm-item--hero,
+  .gm-item--tr,
+  .gm-item--mr,
+  .gm-item--bl,
+  .gm-item--br { grid-column: 1; grid-row: auto; height: 240px; }
+  .gallery-row-2 { grid-template-columns: 1fr; }
+  .gallery-row-2 .gm-item { height: 240px; }
+  .book-strip { flex-direction: column; padding: 48px 24px; text-align: center; }
+  .book-strip-actions { justify-content: center; }
+  .venue-footer { flex-direction: column; padding: 32px 24px; text-align: center; }
+  .lightbox-nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a href="kinnsoul-home.html" class="nav-logo">
+    <img src="logo-new.png" alt="KinnSoul logo" class="nav-logo-img">
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="kinnsoul-home.html#about">About</a></li>
+    <li class="nav-dropdown">
+      <a href="kinnsoul-home.html#programs" class="nav-dropdown-toggle">Retreats</a>
+      <ul class="nav-dropdown-menu">
+        <li><a href="kinnsoul-cnx-retreat_4.html">Chiang Mai Retreat</a></li>
+        <li><a href="kinnsoulmini-landing_2.html">(UK) Retreats</a></li>
+        <li><a href="kinnsoul-home.html#programs">View All Retreats</a></li>
+      </ul>
+    </li>
+    <li><a href="kinnsoul-home.html#philosophy">Philosophy</a></li>
+    <li><a href="kinnsoul-home.html#gallery">Gallery</a></li>
+    <li><a href="kinnsoul-home.html#testimonials">Voices</a></li>
+    <li><a href="kinnsoul-home.html#contact">Contact</a></li>
+    <li><a href="/kinnsoul-booking.html" class="nav-cta">Book a retreat</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="venue-hero" aria-label="Cornwall venue hero">
+  <img
+    src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1-HP20DM6bw2aOzSO9T1uuOGImePVOPE.png"
+    alt="A Cornish stone barn complex with a clock tower and weathervane under a vivid blue sky"
+    class="venue-hero-img"
+  >
+  <div class="venue-hero-overlay" aria-hidden="true"></div>
+  <div class="venue-hero-content">
+    <p class="venue-hero-label">Cornwall, UK</p>
+    <h1 class="venue-hero-title">Ancient stone,<br><em>still air</em></h1>
+    <div class="venue-hero-dates">
+      <span class="venue-hero-dates-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        25th &ndash; 27th
+      </span>
+      <span class="venue-hero-dates-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        Cornwall
+      </span>
+    </div>
+    <div class="venue-hero-actions">
+      <a href="/kinnsoul-booking.html" class="btn-primary">
+        Book this retreat
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="kinnsoulmini-landing_2.html#gather" class="btn-ghost">View all dates</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── BREADCRUMB ── -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="kinnsoul-home.html">Home</a>
+  <span class="breadcrumb-sep" aria-hidden="true">/</span>
+  <a href="kinnsoulmini-landing_2.html">UK Retreats</a>
+  <span class="breadcrumb-sep" aria-hidden="true">/</span>
+  <span class="breadcrumb-current">Cornwall</span>
+</nav>
+
+<!-- ── INTRO ── -->
+<section class="venue-intro">
+  <div class="venue-intro-text">
+    <p class="section-eyebrow">The venue</p>
+    <h2 class="venue-intro-title">Cornish character,<br><em>deep restoration</em></h2>
+    <div class="venue-intro-body">
+      <p>Set among the rolling hills of Cornwall, this beautifully converted barn complex is a place apart. The landmark clock tower, the wide gravel courtyard, and the lush walled garden with its outdoor hot tub all create an atmosphere of quiet abundance — somewhere to arrive and truly let go.</p>
+      <p>Inside, vaulted beamed ceilings, warm kitchens, and thoughtfully decorated rooms make every corner feel like home. Bedrooms range from cosy doubles to airy twin rooms, all styled with care. Everything here is designed to hold the group gently — comfortable enough to rest deeply, beautiful enough to inspire.</p>
+    </div>
+  </div>
+  <aside class="venue-intro-aside" aria-label="Venue details">
+    <div class="venue-stat">
+      <p class="venue-stat-label">Retreat dates</p>
+      <p class="venue-stat-value">25th &ndash; 27th</p>
+    </div>
+    <div class="venue-stat">
+      <p class="venue-stat-label">Location</p>
+      <p class="venue-stat-value">Cornwall, UK</p>
+    </div>
+    <div class="venue-stat">
+      <p class="venue-stat-label">Group size</p>
+      <p class="venue-stat-value">Intimate</p>
+    </div>
+    <div class="venue-stat">
+      <p class="venue-stat-label">Setting</p>
+      <p class="venue-stat-value">Converted barn estate</p>
+    </div>
+  </aside>
+</section>
+
+<!-- ── HIGHLIGHTS ── -->
+<div class="highlights-strip">
+  <h3 class="highlights-strip-title">What makes this place <em>special</em></h3>
+  <div class="highlights-grid">
+    <div class="highlight-item">
+      <div class="highlight-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <p class="highlight-label">Outdoor hot tub</p>
+      <p class="highlight-desc">Soak under open skies in a private hot tub set within a lush tropical garden.</p>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <p class="highlight-label">Vaulted barn living</p>
+      <p class="highlight-desc">Dramatic black timber-beamed ceilings and chandelier light in the open communal space.</p>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+        </svg>
+      </div>
+      <p class="highlight-label">Sun-drenched garden</p>
+      <p class="highlight-desc">Wide lawn, sun loungers, and a palm-filled garden made for long, easy mornings.</p>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+      </div>
+      <p class="highlight-label">Characterful bedrooms</p>
+      <p class="highlight-desc">King, double, and twin rooms — each styled with warmth and individual personality.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── GALLERY ── -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-section-header">
+    <div>
+      <h2 class="gallery-section-title">Inside the <em>venue</em></h2>
+    </div>
+    <p class="gallery-section-sub">Click any image to view</p>
+  </div>
+
+  <!-- 5-image mosaic: hero + 4 -->
+  <div class="gallery-mosaic">
+
+    <!-- Hero: exterior clock tower barn -->
+    <div class="gm-item gm-item--hero" data-index="0" role="button" tabindex="0" aria-label="View full image: Exterior of the Cornwall barn with clock tower">
+      <img
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1-HP20DM6bw2aOzSO9T1uuOGImePVOPE.png"
+        alt="Exterior of the Cornwall stone barn complex with its distinctive clock tower under blue sky"
+        loading="lazy"
+      >
+      <div class="gm-item-overlay">
+        <span class="gm-zoom-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- TR: hot tub garden -->
+    <div class="gm-item gm-item--tr" data-index="1" role="button" tabindex="0" aria-label="View full image: Outdoor hot tub and garden">
+      <img
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2-gWnunbqjQBAvGYSFbdmInhSQlv3974.png"
+        alt="Outdoor hot tub bubbling in a lush tropical garden with sun loungers and palm tree"
+        loading="lazy"
+      >
+      <div class="gm-item-overlay">
+        <span class="gm-zoom-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- MR: vaulted barn living -->
+    <div class="gm-item gm-item--mr" data-index="2" role="button" tabindex="0" aria-label="View full image: Vaulted barn living and dining space">
+      <img
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/3-S5DkhJNtaTwjTlYupPOtUiBy4FdxI3.png"
+        alt="Grand open-plan living and dining room with dramatic black vaulted timber beams and chandelier"
+        loading="lazy"
+      >
+      <div class="gm-item-overlay">
+        <span class="gm-zoom-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- BL: colourful living room -->
+    <div class="gm-item gm-item--bl" data-index="3" role="button" tabindex="0" aria-label="View full image: Bright living room with teal sofa">
+      <img
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/4-FypcrsR2Cr8tirm7icho6a8DhAklFq.png"
+        alt="Bright open-plan living room with teal velvet sofa, cream sofa, and warm wood kitchen"
+        loading="lazy"
+      >
+      <div class="gm-item-overlay">
+        <span class="gm-zoom-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- BR: double bedroom green cushions -->
+    <div class="gm-item gm-item--br" data-index="4" role="button" tabindex="0" aria-label="View full image: Double bedroom with green velvet cushions">
+      <img
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/5-ECrMoBi7Yhe29iG1SObTvxrBvBYZzq.png"
+        alt="Double bedroom with taupe headboard, green velvet cushions, gold lamp, and poppy-print curtains"
+        loading="lazy"
+      >
+      <div class="gm-item-overlay">
+        <span class="gm-zoom-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Row 2: remaining 2 images -->
+  <div class="gallery-row-2">
+
+    <!-- King bedroom poppy drapes -->
+    <div class="gm-item" data-index="5" role="button" tabindex="0" aria-label="View full image: King bedroom with poppy curtains">
+      <img
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/6-EXyyXbivUxYVjIdZq7jnEDf4PqH0zF.png"
+        alt="Stylish king bedroom with tufted grey headboard, poppy-print curtains, and gold bedside lamp"
+        loading="lazy"
+      >
+      <div class="gm-item-overlay">
+        <span class="gm-zoom-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- Twin bedroom botanical art -->
+    <div class="gm-item" data-index="6" role="button" tabindex="0" aria-label="View full image: Twin bedroom with botanical prints">
+      <img
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/7-hVzwNwx816CUmhWifms2oTMeZmgF5A.png"
+        alt="Twin bedroom with linen headboard, warm lamps, geometric cushions, and large botanical prints"
+        loading="lazy"
+      >
+      <div class="gm-item-overlay">
+        <span class="gm-zoom-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── BOOK STRIP ── -->
+<div class="book-strip">
+  <div class="book-strip-text">
+    <p class="book-strip-eyebrow">Cornwall &mdash; 25th to 27th</p>
+    <h2 class="book-strip-title">Ready to <em>gather here?</em></h2>
+  </div>
+  <div class="book-strip-actions">
+    <a href="/kinnsoul-booking.html" class="btn-primary">
+      Book this retreat
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    <a href="kinnsoulmini-landing_2.html#gather" class="btn-ghost">View all dates</a>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="venue-footer">
+  <p class="venue-footer-copy">&copy; 2025 KinnSoul. All rights reserved.</p>
+  <a href="kinnsoulmini-landing_2.html" class="venue-footer-back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Back to UK Retreats
+  </a>
+</footer>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">&#8250;</button>
+  <p class="lightbox-counter" id="lightboxCounter" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  var images = [
+    {
+      src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1-HP20DM6bw2aOzSO9T1uuOGImePVOPE.png',
+      alt: 'Exterior of the Cornwall stone barn complex with clock tower under blue sky'
+    },
+    {
+      src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2-gWnunbqjQBAvGYSFbdmInhSQlv3974.png',
+      alt: 'Outdoor hot tub in a lush tropical garden with sun loungers and palm tree'
+    },
+    {
+      src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/3-S5DkhJNtaTwjTlYupPOtUiBy4FdxI3.png',
+      alt: 'Open-plan living and dining room with dramatic black vaulted timber beams and chandelier'
+    },
+    {
+      src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/4-FypcrsR2Cr8tirm7icho6a8DhAklFq.png',
+      alt: 'Bright living room with teal velvet sofa, cream sofa, and warm wood kitchen'
+    },
+    {
+      src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/5-ECrMoBi7Yhe29iG1SObTvxrBvBYZzq.png',
+      alt: 'Double bedroom with taupe headboard, green velvet cushions, and poppy-print curtains'
+    },
+    {
+      src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/6-EXyyXbivUxYVjIdZq7jnEDf4PqH0zF.png',
+      alt: 'King bedroom with tufted grey headboard, poppy drapes, and gold bedside lamp'
+    },
+    {
+      src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/7-hVzwNwx816CUmhWifms2oTMeZmgF5A.png',
+      alt: 'Twin bedroom with linen headboard, warm lamps, and large botanical prints'
+    }
+  ];
+
+  var lightbox      = document.getElementById('lightbox');
+  var lightboxImg   = document.getElementById('lightboxImg');
+  var lightboxClose = document.getElementById('lightboxClose');
+  var lightboxPrev  = document.getElementById('lightboxPrev');
+  var lightboxNext  = document.getElementById('lightboxNext');
+  var lightboxCtr   = document.getElementById('lightboxCounter');
+  var current       = 0;
+
+  function open(index) {
+    current = ((index % images.length) + images.length) % images.length;
+    lightboxImg.src = images[current].src;
+    lightboxImg.alt = images[current].alt;
+    lightboxCtr.textContent = (current + 1) + ' / ' + images.length;
+    lightbox.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    lightbox.classList.remove('is-open');
+    lightboxImg.src = '';
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.gm-item').forEach(function (item) {
+    var idx = parseInt(item.getAttribute('data-index'), 10);
+    item.addEventListener('click', function () { open(idx); });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(idx); }
+    });
+  });
+
+  lightboxClose.addEventListener('click', close);
+  lightboxPrev.addEventListener('click', function (e) { e.stopPropagation(); open(current - 1); });
+  lightboxNext.addEventListener('click', function (e) { e.stopPropagation(); open(current + 1); });
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft')  open(current - 1);
+    if (e.key === 'ArrowRight') open(current + 1);
+  });
+
+  var navToggle = document.getElementById('navToggle');
+  var navLinks  = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', function () {
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    });
+  }
+})();
+</script>
+</body>
+</html>
