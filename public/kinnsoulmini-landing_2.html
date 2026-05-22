@@ -2607,10 +2607,16 @@ body {
 
       <!-- Slot 1: North Devon -->
       <div class="location-card">
+        <a href="north-devon-venue.html" class="location-card-img-link" tabindex="-1" aria-hidden="true">
+          <div class="location-card-img">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2-vUlgcpRi3hdQP3UfPShwBS3DfOU3fu.png" alt="Stone farmstead with terraced gardens, North Devon">
+          </div>
+        </a>
         <div class="location-card-header">
           <div class="location-dates">
             <span class="location-dates-label">Dates</span>
             <span class="location-dates-value">18th &ndash; 20th</span>
+            <span class="location-dates-month">September 2026</span>
           </div>
           <div class="location-availability">
             <span class="availability-dot availability-dot--open"></span>
@@ -2631,10 +2637,16 @@ body {
 
       <!-- Slot 2: Cornwall -->
       <div class="location-card">
+        <a href="cornwall-venue.html" class="location-card-img-link" tabindex="-1" aria-hidden="true">
+          <div class="location-card-img">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1-HP20DM6bw2aOzSO9T1uuOGImePVOPE.png" alt="Stone barn with clock tower and gravel courtyard, Cornwall">
+          </div>
+        </a>
         <div class="location-card-header">
           <div class="location-dates">
             <span class="location-dates-label">Dates</span>
             <span class="location-dates-value">25th &ndash; 27th</span>
+            <span class="location-dates-month">September 2026</span>
           </div>
           <div class="location-availability">
             <span class="availability-dot availability-dot--open"></span>
@@ -2710,6 +2722,39 @@ body {
         grid-template-columns: repeat(4, 1fr);
         gap: 20px;
         margin-top: 56px;
+      }
+
+      /* Preview image */
+      .location-card-img-link {
+        display: block;
+        text-decoration: none;
+      }
+
+      .location-card-img {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .location-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+
+      .location-card:hover .location-card-img img {
+        transform: scale(1.05);
+      }
+
+      /* Month label beneath the date range */
+      .location-dates-month {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: var(--text-soft);
+        font-weight: 400;
+        margin-top: 1px;
       }
 
       .location-card {
