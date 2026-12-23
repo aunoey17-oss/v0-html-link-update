@@ -2027,8 +2027,8 @@ footer {
 }
 
 .footer-social a {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(232, 220, 196, 0.15);
   border-radius: 50%;
   display: flex;
@@ -2106,7 +2106,8 @@ body {
   .nav-links li { width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(232, 220, 196, 0.1); }
   .nav-links li:last-child { border-bottom: none; }
   .nav-cta { display: inline-block; margin-top: 8px; }
-  .nav-toggle { display: block; font-size: 22px; }
+  .nav-toggle { display: block; font-size: 22px; min-width: 44px; min-height: 44px; }
+  .footer-social a { width: 44px; height: 44px; }
   /* Mobile dropdown */
   .nav-dropdown-menu {
     position: static;
@@ -2765,6 +2766,18 @@ body {
         display: flex;
         flex-direction: column;
         transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      }
+
+      /* Keep image, dates, name and button rows aligned across cards even when
+         one card's dates wrap onto more lines (e.g. North Devon's two dates + note) */
+      .location-card {
+        grid-row: span 4;
+      }
+
+      .location-card:has(> .location-card-img-link) {
+        display: grid;
+        grid-template-rows: subgrid;
+        row-gap: 0;
       }
 
       .location-card:hover {

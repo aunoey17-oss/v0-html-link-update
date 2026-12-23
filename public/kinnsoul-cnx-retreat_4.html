@@ -1445,9 +1445,9 @@
     gap: 14px;
   }
 
-  .footer-social a {
-    width: 36px;
-    height: 36px;
+.footer-social a {
+  width: 44px;
+  height: 44px;
     border: 1px solid rgba(232, 220, 196, 0.15);
     border-radius: 50%;
     display: flex;
@@ -1505,7 +1505,8 @@
     .nav-links li { width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(232, 220, 196, 0.1); }
     .nav-links li:last-child { border-bottom: none; }
     .nav-cta { display: inline-block; margin-top: 8px; }
-    .nav-toggle { display: block; font-size: 22px; }
+    .nav-toggle { display: block; font-size: 22px; min-width: 44px; min-height: 44px; }
+  .footer-social a { width: 44px; height: 44px; }
     .nav-dropdown-menu { position: static; transform: none; background: transparent; box-shadow: none; border: none; padding: 8px 0 0 16px; opacity: 1; visibility: visible; min-width: auto; }
     .nav-dropdown-menu a { padding: 8px 0; }
     .nav-dropdown-toggle::after { display: none; }
@@ -1532,6 +1533,8 @@
     .testimonials-slider { flex-direction: column; gap: 24px; }
     .testimonial-card { border-radius: 16px; }
     .cta-btn, .btn-primary { width: 100%; text-align: center; justify-content: center; }
+    .hero-ctas .btn-primary,
+    .your-way-footer .btn-primary { width: auto; }
   }
   
   @media (max-width: 560px) {
@@ -1549,6 +1552,7 @@
     .hero-ctas { flex-direction: column; gap: 12px; width: 100%; }
     .hero-ctas .btn-primary,
     .hero-ctas .btn-secondary { width: 100%; justify-content: center; text-align: center; }
+    .your-way-footer .btn-primary { width: 100%; }
     .hero-visual { height: auto; aspect-ratio: 4/3; }
     .hero-card-1 { width: 100%; height: 100%; border-radius: 12px; }
     .hero-card-2, .hero-card-3 { display: none; }
