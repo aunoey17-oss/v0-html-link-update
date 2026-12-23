@@ -2615,8 +2615,8 @@ body {
         <div class="location-card-header">
           <div class="location-dates">
             <span class="location-dates-label">Dates</span>
-            <span class="location-dates-value">18th &ndash; 20th</span>
-            <span class="location-dates-month">September 2026</span>
+            <span class="location-dates-value" data-retreat="north-devon" data-retreat-format="lines"></span>
+            <span class="location-dates-month" data-retreat="north-devon" data-retreat-format="year"></span>
           </div>
           <div class="location-availability">
             <span class="availability-dot availability-dot--open"></span>
@@ -2645,8 +2645,8 @@ body {
         <div class="location-card-header">
           <div class="location-dates">
             <span class="location-dates-label">Dates</span>
-            <span class="location-dates-value">25th &ndash; 27th</span>
-            <span class="location-dates-month">September 2026</span>
+            <span class="location-dates-value" data-retreat="cornwall" data-retreat-format="lines"></span>
+            <span class="location-dates-month" data-retreat="cornwall" data-retreat-format="year"></span>
           </div>
           <div class="location-availability">
             <span class="availability-dot availability-dot--open"></span>
@@ -3237,5 +3237,6 @@ navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 </script>
 
+<script src="retreat-dates.js"></script>
 </body>
 </html>
