@@ -760,6 +760,7 @@ nav {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   font-size: 12px;
   color: var(--sand-dark);
   text-decoration: none;
@@ -798,7 +799,7 @@ nav {
 @media (max-width: 768px) {
   nav { padding: 0 20px; }
   .nav-links { display: none; }
-  .nav-toggle { display: block; }
+  .nav-toggle { display: block; min-width: 44px; min-height: 44px; }
   .venue-hero { height: 65vh; min-height: 400px; }
   .venue-hero-content { padding: 0 24px 40px; }
   .breadcrumb { padding: 14px 24px; }
@@ -1090,7 +1091,7 @@ nav {
 <!-- ── BOOK STRIP ── -->
 <div class="book-strip">
   <div class="book-strip-text">
-    <p class="book-strip-eyebrow">Cornwall &mdash; 25th to 27th</p>
+    <p class="book-strip-eyebrow">Cornwall &mdash; <span data-retreat="cornwall" data-retreat-format="summary"></span></p>
     <h2 class="book-strip-title">Ready to <em>gather here?</em></h2>
   </div>
   <div class="book-strip-actions">
@@ -1205,5 +1206,6 @@ nav {
   }
 })();
 </script>
+<script src="retreat-dates.js"></script>
 </body>
 </html>

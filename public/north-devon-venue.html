@@ -706,6 +706,7 @@ nav {
   text-decoration: none;
   letter-spacing: 0.06em;
   transition: color 0.2s;
+  min-height: 44px;
 }
 
 .venue-footer-back svg {
@@ -741,7 +742,7 @@ nav {
 @media (max-width: 768px) {
   nav { padding: 0 20px; }
   .nav-links { display: none; }
-  .nav-toggle { display: block; }
+  .nav-toggle { display: block; min-width: 44px; min-height: 44px; }
   .venue-hero { height: 65vh; min-height: 400px; }
   .venue-hero-content { padding: 0 24px 40px; }
   .breadcrumb { padding: 14px 24px; }
@@ -987,7 +988,8 @@ nav {
 <!-- ── BOOK STRIP ── -->
 <section class="book-strip">
   <div class="book-strip-text">
-    <p class="book-strip-eyebrow">18th &ndash; 20th &bull; North Devon</p>
+    <p class="book-strip-eyebrow"><span data-retreat="north-devon" data-retreat-format="summary"></span> &bull; North Devon</p>
+    <p class="book-strip-eyebrow" data-retreat="north-devon" data-retreat-format="status"></p>
     <h2 class="book-strip-title">Ready to claim<br><em>your space?</em></h2>
   </div>
   <div class="book-strip-actions">
@@ -1088,5 +1090,6 @@ nav {
   }
 })();
 </script>
+<script src="retreat-dates.js"></script>
 </body>
 </html>

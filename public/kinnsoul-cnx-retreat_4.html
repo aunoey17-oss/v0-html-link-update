@@ -770,6 +770,37 @@
     .audience-grid { grid-template-columns: 1fr; }
   }
 
+  /* ============ PRIVATE & BESPOKE ============ */
+  .your-way {
+    padding: 120px 32px;
+    background: var(--cream-warm);
+  }
+  .your-way-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .your-way .audience-card { background: var(--cream); }
+  .your-way-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin-top: 56px;
+    text-align: center;
+  }
+  .your-way-meta {
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    line-height: 1.6;
+  }
+  @media (max-width: 880px) {
+    .your-way { padding: 80px 24px; }
+    .your-way-grid { grid-template-columns: 1fr; }
+  }
+
   /* ============ INCLUSIONS ============ */
   .inclusions {
     padding: 140px 32px;
@@ -1302,6 +1333,12 @@
     font-weight: 300;
   }
   .final-cta h2 .accent { color: var(--leaf-light); font-style: italic; }
+  .final-cta p.final-dates {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 24px;
+  }
   .final-cta p {
     font-size: 1.08rem;
     line-height: 1.7;
@@ -1408,9 +1445,9 @@
     gap: 14px;
   }
 
-  .footer-social a {
-    width: 36px;
-    height: 36px;
+.footer-social a {
+  width: 44px;
+  height: 44px;
     border: 1px solid rgba(232, 220, 196, 0.15);
     border-radius: 50%;
     display: flex;
@@ -1468,7 +1505,8 @@
     .nav-links li { width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(232, 220, 196, 0.1); }
     .nav-links li:last-child { border-bottom: none; }
     .nav-cta { display: inline-block; margin-top: 8px; }
-    .nav-toggle { display: block; font-size: 22px; }
+    .nav-toggle { display: block; font-size: 22px; min-width: 44px; min-height: 44px; }
+  .footer-social a { width: 44px; height: 44px; }
     .nav-dropdown-menu { position: static; transform: none; background: transparent; box-shadow: none; border: none; padding: 8px 0 0 16px; opacity: 1; visibility: visible; min-width: auto; }
     .nav-dropdown-menu a { padding: 8px 0; }
     .nav-dropdown-toggle::after { display: none; }
@@ -1495,6 +1533,8 @@
     .testimonials-slider { flex-direction: column; gap: 24px; }
     .testimonial-card { border-radius: 16px; }
     .cta-btn, .btn-primary { width: 100%; text-align: center; justify-content: center; }
+    .hero-ctas .btn-primary,
+    .your-way-footer .btn-primary { width: auto; }
   }
   
   @media (max-width: 560px) {
@@ -1512,6 +1552,7 @@
     .hero-ctas { flex-direction: column; gap: 12px; width: 100%; }
     .hero-ctas .btn-primary,
     .hero-ctas .btn-secondary { width: 100%; justify-content: center; text-align: center; }
+    .your-way-footer .btn-primary { width: 100%; }
     .hero-visual { height: auto; aspect-ratio: 4/3; }
     .hero-card-1 { width: 100%; height: 100%; border-radius: 12px; }
     .hero-card-2, .hero-card-3 { display: none; }
@@ -1626,7 +1667,7 @@
         </div>
         <div>
           <span class="hero-meta-label">Next cohort</span>
-          <span class="hero-meta-value">6 – 17 Nov 2026</span>
+          <span class="hero-meta-value" data-retreat="chiang-mai" data-retreat-format="next"></span>
         </div>
       </div>
       <div class="hero-ctas">
@@ -1911,6 +1952,39 @@
       </div>
     </div>
     </div><!-- end itinerary-content -->
+  </div>
+</section>
+
+<!-- PRIVATE & BESPOKE -->
+<section class="your-way" id="your-way">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Private &amp; Bespoke</span>
+        <h2>Your retreat, your way.</h2>
+      </div>
+      <div class="section-head-text">
+        <p>Prefer your own dates, or a retreat shared only with a partner, friend or family? Lhong hosts private and bespoke retreats in Chiang Mai, shaped around you.</p>
+      </div>
+    </div>
+
+    <div class="your-way-grid">
+      <div class="audience-card reveal">
+        <span class="audience-card-label">5–7 nights</span>
+        <h4>Private Retreat</h4>
+        <p>A shorter, personal retreat hosted by Lhong, drawing on the mindfulness, Thai cooking and herbal traditions of the programme, at a pace set around you.</p>
+      </div>
+      <div class="audience-card reveal">
+        <span class="audience-card-label">7–12 nights</span>
+        <h4>Bespoke Retreat</h4>
+        <p>A fully tailored journey hosted by Lhong, built around your interests, intentions and dates, from deeper herbal study to quiet rest in the North.</p>
+      </div>
+    </div>
+
+    <div class="your-way-footer reveal">
+      <p class="your-way-meta"><span data-retreat="chiang-mai-private" data-retreat-format="window"></span> &middot; Subject to availability &middot; Price upon enquiry</p>
+      <a href="mailto:info@kinnsoul.asia?subject=Private%20or%20Bespoke%20Retreat%20Enquiry" class="btn-primary">Enquire now <span class="btn-arrow">→</span></a>
+    </div>
   </div>
 </section>
 
@@ -2247,6 +2321,7 @@
   <div class="final-cta-inner">
     <span class="eyebrow">The Next Cohort</span>
     <h2>Twelve days.<br>An <span class="accent">intimate</span> circle.<br>Your place is still open.</h2>
+        <p class="final-dates" data-retreat="chiang-mai" data-retreat-format="list"></p>
         <p>Cohorts fill quietly, usually months in advance. Reserve your space with a deposit today — the rest of the details will flow to you over email, and we'll be there at CNX to welcome you in.</p>
         <a href="/kinnsoul-booking.html" class="btn-primary">Book Now <span class="btn-arrow">→</span></a>
     <p class="final-note">Or email <a href="mailto:[EMAIL]" style="color: inherit; text-decoration: underline;">[EMAIL]</a> — we'll answer personally.</p>
@@ -2431,5 +2506,6 @@ navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => na
 
 </script>
 
+<script src="retreat-dates.js"></script>
 </body>
 </html>
