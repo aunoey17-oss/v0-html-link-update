@@ -2367,10 +2367,10 @@ body {
       <div>
         <div class="footer-col-head">Info</div>
         <ul class="footer-list">
-          <li><a href="#">FAQ</a></li>
+          <li><a href="kinnsoul-cnx-retreat_4.html#faq">FAQ</a></li>
           <li><a href="kinnsoul-booking-terms-2.html">Booking terms</a></li>
           <li><a href="kinnsoul-privacy-policy.html">Privacy policy</a></li>
-          <li><a href="#">Sustainability</a></li>
+          <li><a href="kinnsoul-home.html#philosophy">Sustainability</a></li>
         </ul>
       </div>
     </div>
@@ -2406,6 +2406,13 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+function sendToKinnSoul(data) {
+  return fetch('https://formsubmit.co/ajax/info@kinnsoul.asia', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(r => r.json().then(j => { if (!r.ok || String(j.success) !== 'true') throw new Error(); }));
+}
+
 // Newsletter form
 const nForm = document.getElementById('newsletterForm');
 const nStatus = document.getElementById('newsletterStatus');
@@ -2416,9 +2423,10 @@ nForm.addEventListener('submit', (e) => {
     nStatus.textContent = 'Please enter a valid email address.';
     return;
   }
-  // Replace with real backend call (e.g., Mailchimp, ConvertKit, Formspree)
-  nStatus.textContent = 'Thank you — you are on the waitlist. A welcome note is on its way.';
-  nForm.reset();
+  nStatus.textContent = 'Sending...';
+  sendToKinnSoul({ _subject: 'KinnSoul waitlist sign-up', email: email })
+    .then(() => { nStatus.textContent = 'Thank you — you are on the waitlist.'; nForm.reset(); })
+    .catch(() => { nStatus.textContent = 'Sorry, that did not send. Please email info@kinnsoul.asia.'; });
 });
 
 // Contact form
@@ -2434,10 +2442,11 @@ cForm.addEventListener('submit', (e) => {
     cStatus.style.color = '#C9A84C';
     return;
   }
-  // Replace with real backend (Formspree, Netlify, SendGrid, etc.)
-  cStatus.style.color = '#3D8C5A';
-  cStatus.textContent = 'Message sent — we will be in touch within 48 hours.';
-  cForm.reset();
+  cStatus.textContent = 'Sending...';
+  sendToKinnSoul({ _subject: 'KinnSoul website enquiry', name: name, email: email, message: message,
+      retreat: (cForm.querySelector('select') || {}).value })
+    .then(() => { cStatus.textContent = 'Message sent — we will be in touch within 48 hours.'; cForm.reset(); })
+    .catch(() => { cStatus.textContent = 'Sorry, that did not send. Please email info@kinnsoul.asia.'; });
 });
 
 // Gallery Lightbox
